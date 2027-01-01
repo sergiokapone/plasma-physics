@@ -8,8 +8,8 @@
 	}
 	\draw[very thick] (-0.5, 2.6) -- node[sloped] {\midarrow} (a1-1.north)
 	-- node[sloped] {\midarrow} (a2-3.south)
-	-- node[sloped, below=1pt] {$\ell$} node[sloped] {\midarrow} (a3-2.north)
-	-- node[sloped] {\midarrow} (a4-3.south)
+	-- node[sloped] {\midarrow} (a3-2.north)
+	-- node[sloped, below=1pt] {$\ell$} node[sloped] {\midarrow} (a4-3.south)
 	-- node[sloped] {\midarrow} ++(-30:3);
 	\fill (-0.5, 2.6) circle (2pt);
 \end{tikzpicture}

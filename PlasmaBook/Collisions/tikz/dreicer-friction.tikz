@@ -24,8 +24,8 @@
   \fill[red!75!black] (4.204,1.15) circle (2.2pt);
   % підписи та стрілки
   \node[blue!70!black, anchor=south west] at (2.15,2.95) {$F_{\mathrm{fr}}(v)$};
-  \node[blue!70!black, font=\footnotesize] at (6.15,0.82) {$\propto v^{-2}$};
-  \node[font=\scriptsize, gray!70!black, align=center] at (1.88,1.82) {гальмування\\($F_{\mathrm{fr}}>eE$)};
-  \node[red!70!black, font=\footnotesize, align=center] at (5.65,2.75) {область втікання\\($eE>F_{\mathrm{fr}}$)};
+  \node[blue!70!black, font=\footnotesize] at (5.55,0.34) {$\propto v^{-2}$};
+  \node[font=\scriptsize, gray!70!black, align=center, fill=white, inner sep=1pt] at (1.85,1.66) {гальмування\\($F_{\mathrm{fr}}>eE$)};
+  \node[red!70!black, font=\scriptsize, align=center] at (5.65,2.75) {область втікання\\($eE>F_{\mathrm{fr}}$)};
   \draw[->, red!75!black, thick] (4.85,1.80) -- (6.45,1.80) node[midway, above, font=\scriptsize] {прискорення};
 \end{tikzpicture}
