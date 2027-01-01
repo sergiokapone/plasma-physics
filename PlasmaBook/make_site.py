@@ -151,7 +151,30 @@ TEMPLATE = """<!DOCTYPE html>
     <link rel="stylesheet" href="assets/styles.css">
     <link rel="stylesheet" href="assets/designs.css">
     <style>
-        .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;position:relative;z-index:1}
+        .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem .5rem;position:relative;z-index:1}
+        .hero-actions .pdf-button.pdf-sm{background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:.28rem .8rem;font-size:.78rem;gap:.4rem;opacity:.78;filter:none}
+        .hero-actions .pdf-button.pdf-sm:hover,.hero-actions .pdf-button.pdf-sm:focus-visible{opacity:1;color:inherit;border-color:currentColor;background:rgba(127,127,127,.2);filter:none}
+        .hero-actions .pdf-button.pdf-sm .btn-icon{font-size:.78rem}
+        .hero-toggle{display:none}
+        @media (max-width:560px){
+            .hero-actions{flex-direction:column;align-items:center;gap:0;width:100%;max-width:260px;margin:0 auto}
+            .hero-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;background:var(--paper,#080b1c);color:inherit;border:1px solid currentColor;border-radius:10px;padding:.55rem .9rem;font:500 .88rem var(--font-ui,inherit);cursor:pointer}
+            .hero-toggle::after{content:'▾';opacity:.7;transition:transform .2s}
+            .hero-actions.open .hero-toggle{border-radius:10px 10px 0 0}
+            .hero-actions.open .hero-toggle::after{transform:rotate(180deg)}
+            .hero-actions .pdf-button.pdf-sm{display:none;width:100%;box-sizing:border-box;justify-content:flex-start;background:var(--paper,#080b1c);border:1px solid currentColor;border-top:0;border-radius:0;padding:.6rem .9rem;font-size:.85rem;opacity:1}
+            .hero-actions.open .pdf-button.pdf-sm{display:flex}
+            .hero-actions.open .pdf-button.pdf-sm:last-child{border-radius:0 0 10px 10px}
+            .hero-actions .pdf-button.pdf-sm:hover{background:rgba(127,127,127,.18)}
+        }
+        .about .about-lead{font-size:1.12rem;line-height:1.6;color:var(--text);text-align:left;font-family:var(--font-display)}
+        .about .about-lead strong{color:var(--gold)}
+        .about .about-sub{font-size:1rem;text-align:left}
+        .about-grid{list-style:none;margin:1.3rem 0 1.1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+        .about-grid li{background:var(--page);border:1px solid var(--border);border-top:2px solid var(--gold);padding:.9rem 1rem 1rem;position:relative}
+        .about-grid h3{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--heading);margin:0 0 .35rem;padding-right:1.8rem}
+        .about .about-grid p{font-size:.88rem;line-height:1.5;text-align:left;margin:0}
+        .about-ico{position:absolute;top:.7rem;right:.85rem;font-size:1.25rem;color:var(--gold);opacity:.85}
         .pdf-button-primary{background:var(--gold);border-color:var(--gold);color:#1b0e0c}
         .pdf-button-primary .btn-icon{color:inherit}
         .pdf-button-primary:hover{background:var(--gold-bright);border-color:var(--gold-bright);color:#1b0e0c}
@@ -172,15 +195,19 @@ TEMPLATE = """<!DOCTYPE html>
         <h1>Фізика плазми</h1>
         <div class="subtitle">Навчальний посібник</div>
         <div class="hero-rule"></div>
-        <div class="hero-actions">
-            <a href="@PDF@" class="pdf-button pdf-button-primary">
+        <div class="hero-actions" id="hero-links">
+            <button type="button" class="hero-toggle" aria-expanded="false" aria-controls="hero-links" onclick="var b=this.parentNode;var o=b.classList.toggle('open');this.setAttribute('aria-expanded',o);">&#9776; Матеріали</button>
+            <a href="@PDF@" class="pdf-button pdf-sm">
                 <span class="btn-icon">&#8595;</span> Завантажити посібник (PDF)
             </a>
-            <a href="online/" class="pdf-button">
-                <span class="btn-icon">&#9776;</span> Читати онлайн
+            <a href="online/" class="pdf-button pdf-sm">
+                <span class="btn-icon">&#128214;</span> Читати онлайн
             </a>
-            <a href="simulations.html" class="pdf-button">
+            <a href="simulations.html" class="pdf-button pdf-sm">
                 <span class="btn-icon">&#9657;</span> Інтерактивні симуляції
+            </a>
+            <a href="Syllabus/Syllabus_plasma_E6.pdf" class="pdf-button pdf-sm">
+                <span class="btn-icon">&#9998;</span> Силабус дисципліни (PDF)
             </a>
         </div>
         <p class="pdf-note">Повна версія у форматі PDF; ту саму книгу можна читати онлайн. Пункти змісту нижче відкривають PDF на потрібному місці.</p>
@@ -208,10 +235,43 @@ TEMPLATE = """<!DOCTYPE html>
         </div>
 
         <!-- Про посібник -->
-        <div class="preface">
+        <div class="preface about">
             <h2>Про посібник</h2>
-            <p>Навчальний посібник з курсу <strong>«Фізика плазми»</strong> розрахований на студентів-прикладних фізиків, які вже знають загальну й теоретичну фізику. Він веде від умов, за яких іонізований газ стає плазмою (іонізація, дебаївське екранування, колективність), через хвилі, рух частинок, зіткнення, рідинний і кінетичний опис до нестійкостей, магнітного утримання, термоядерного синтезу й газового розряду.</p>
-            <p>Викладення спирається на оцінки величин: у розділах є рамки <em>Estimate</em> з числовими прикладами, блоки «Як це вимірюють» про діагностику плазми, задачі з розв'язками й контрольні питання, а також посилання на інтерактивні симуляції. Використано гауссову систему одиниць, температуру подано в енергетичних одиницях ($k_B=1$); у додатку є перехід до СІ.</p>
+            <p class="about-lead">Плазма — це полярне сяйво й блискавка, сонячний вітер і зірки, неонова реклама і плазмове травлення мікросхем. Це переважна частина видимої речовини Всесвіту — і, цілком можливо, <strong>джерело енергії майбутнього</strong>. Цей посібник пояснює, <strong>як вона влаштована і чому поводиться саме так</strong>.</p>
+            <p class="about-sub">Для студентів-прикладних фізиків: від першого питання «що таке плазма?» до токамака, критерію Лоусона та газового розряду — без стрибків і «неважко показати».</p>
+
+            <ul class="about-grid">
+                <li>
+                    <span class="about-ico" aria-hidden="true">≈</span>
+                    <h3>Спершу оцінка, потім формула</h3>
+                    <p>Рамки <em>Estimate</em> з реальними числами: скільки це в тесла, електрон-вольтах і метрах — і чи взагалі розумно.</p>
+                </li>
+                <li>
+                    <span class="about-ico" aria-hidden="true">◎</span>
+                    <h3>«Як це вимірюють»</h3>
+                    <p>Теорія не висить у повітрі: зонд Ленгмюра, томсонівське розсіяння, котушки Мірнова, нейтронна діагностика — що саме бачить прилад.</p>
+                </li>
+                <li>
+                    <span class="about-ico" aria-hidden="true">∿</span>
+                    <h3>Симуляції, які можна крутити</h3>
+                    <p>Дрейфи, дзеркала, хвилі, нестійкості — змініть параметр і подивіться, що станеться.</p>
+                </li>
+                <li>
+                    <span class="about-ico" aria-hidden="true">✓</span>
+                    <h3>Задачі з розв'язками</h3>
+                    <p>Задачі різної складності, контрольні питання, а в кінці — відповіді, щоб перевірити себе.</p>
+                </li>
+                <li>
+                    <span class="about-ico" aria-hidden="true">⌖</span>
+                    <h3>Карта масштабів і моделей</h3>
+                    <p>Окремий розділ про те, коли яку модель брати: кінетику, МГД чи дворідинний опис. А ще шпаргалка, словник і покажчик.</p>
+                </li>
+                <li>
+                    <span class="about-ico" aria-hidden="true">⇄</span>
+                    <h3>Читайте як зручно</h3>
+                    <p>PDF для друку, онлайн-версія з навігацією для екрана й телефона, світла й темна теми.</p>
+                </li>
+            </ul>
         </div>
 
         <!-- ── Зміст ─────────────────────────────────────────────────── -->
@@ -250,8 +310,6 @@ def main() -> int:
         return 1
     html = (TEMPLATE.replace("@TOC@", render_toc(chapters, extra))
             .replace("@PDF@", PDF).replace("@SITE@", SITE))
-    # $k_B=1$ у тексті «Про посібник» — без MathJax виглядає як формула у доларах; прибираємо
-    html = html.replace("($k_B=1$)", "(<i>k</i><sub>B</sub> = 1)")
     OUT.write_text(html, encoding="utf-8", newline="\n")
     nsub = sum(len(c["subs"]) for c in chapters)
     print("index.html: %d розділів, %d підрозділів -> %s" % (len(chapters), nsub, OUT))

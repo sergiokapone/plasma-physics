@@ -795,7 +795,8 @@ $v_\varphi^2=\dfrac{\omega_{pe}^2+3k^2v_{Te}^2}{k^2}$, одержуємо $\dfra
 враховує поправку Бома--Гросса до $v_\varphi$. Експоненціальна залежність від
 $1/k^2\lambda_{De}^2$ показує, що довгі хвилі ($k\lambda_{De}\ll1$) практично не
 загасають, бо $v_\varphi\gg v_{Te}$ і~в~\enquote{хвості} розподілу майже немає частинок. Типові числа:
-$k\lambda_{De}=0{,}3$ дає $|\gamma|/\omega_{pe}\approx0{,}02$, а~$k\lambda_{De}=0{,}5$~---
+при $k\lambda_{De}=0{,}3$ точний корінь $\varepsilon(\omega,k)=0$ дає $|\gamma|/\omega_{pe}\approx0{,}013$
+(формула~\eqref{eq:landau-gamma} завищує його до $0{,}02$), а~при $k\lambda_{De}=0{,}5$~---
 $\approx0{,}15$ (така хвиля живе лише близько одного періоду, і~розклад за малим $\gamma$ втрачає силу).
 
 \begin{figure}[ht]\centering
@@ -1089,8 +1090,8 @@ $0{,}044$ ($T_e/T_i=10$) і~$0{,}0152$ ($T_e/T_i=20$, де вже переваж
 Оцініть частоту коливань захопленої частинки $\omega_b=\sqrt{ek^2\varphi_0/m_e}$ для хвилі з~$e\varphi_0/T_e=10^{-3}$
 при $k\lambda_{De}=0{,}3$ і~порівняйте з~$|\gamma|$. Чи встигне відбутися захоплення?
 	\begin{solution}
-		$\omega_b\approx0{,}01\,\omega_{pe}$, $|\gamma|\approx0{,}02\,\omega_{pe}$: хвиля загасає швидше, ніж
-починається захоплення.
+		$\omega_b\approx0{,}01\,\omega_{pe}$, $|\gamma|\approx0{,}013\,\omega_{pe}$ (за~\eqref{eq:landau-gamma} $0{,}02\,\omega_{pe}$). Період коливань $2\pi/\omega_b\approx660/\omega_{pe}$ набагато
+довший за час загасання $1/|\gamma|\approx80/\omega_{pe}$, тож захоплення не встигає відбутися.
 	\end{solution}
 \end{problem}
 
