@@ -854,13 +854,16 @@ fyz/.style={fill=cyan},yz face/.code={\tikzset{parallelepiped/fyz/.style={#1}}}
 \titleformat{name=\section,numberless}
 {\normalsize\bfseries}{}{0pt}{#1}
 
-% Заголовок підсекції: у підбір з текстом ("runin"), закінчується крапкою
+% Заголовок підсекції: у підбір з текстом ("runin"), закінчується крапкою,
+% якщо сам не закінчується на "?" чи "!"
+\ExplSyntaxOn
+\NewDocumentCommand\subsectionenddot{m}{\regex_match:nnF{[?!]\s*\Z}{#1}{.}}
+\ExplSyntaxOff
 \titleformat{\subsection}[runin]
 {\normalsize\bfseries}
 {\thesubsection.}
 {1em}
-{#1}
-[.]
+{#1\subsectionenddot{#1}}
 
 % Антивідрив заголовків: run-in підзаголовок не має вертикального відступу, тому
 % titlesec не ставить перед ним штраф і він може лишитися єдиним рядком унизу

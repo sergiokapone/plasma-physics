@@ -19,7 +19,7 @@
 
 	% (б) Im omega = 0
 	\begin{scope}[xshift=5.1cm]
-		\node[font=\footnotesize] at (0.15,1.65) {(б)~$\operatorname{Im}\omega=0$};
+		\node[font=\footnotesize] at (0.15,1.65) {(б)~$\operatorname{Im}\omega\to0^+$};
 		\draw[->, black!65] (-1.65,0) -- (2.05,0) node[below, font=\scriptsize] {$\operatorname{Re}v$};
 		\draw[->, black!65] (0,-1.32) -- (0,1.32) node[right, font=\scriptsize] {$\operatorname{Im}v$};
 		% контур з обходом полюса знизу півколом
