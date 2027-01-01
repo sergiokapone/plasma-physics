@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Симуляції | Фізика плазми</title>
-    <meta name="description" content="Інтерактивні симуляції до навчального посібника з фізики плазми: екранування, зонд Ленгмюра, хвилі, магнітне дзеркало, МГД-хвилі.">
+    <meta name="description" content="Інтерактивні симуляції до навчального посібника з фізики плазми: екранування, зонд Ленгмюра, хвилі, дрейфи, магнітне дзеркало, вмороженість поля, МГД-хвилі, загасання Ландау, орбіти в токамаку.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://sergiokapone.github.io/plasma-physics/simulations.html">
     <meta property="og:title" content="Симуляції | Фізика плазми">
@@ -35,17 +35,20 @@
         </div>
         <a class="sims-back" href="index.html">← До навчального посібника</a>
         <h1>Симуляції</h1>
-        <p class="sims-lead">13 інтерактивних моделей до розділів посібника. Кожна показує одну ідею: змінюйте параметри й дивіться, як змінюється картина. Натисніть картку, щоб побачити, що спостерігати, і відкрити симуляцію.</p>
+        <p class="sims-lead">17 інтерактивних моделей до розділів посібника. Кожна показує одну ідею: змінюйте параметри й дивіться, як змінюється картина. Натисніть картку, щоб побачити, що спостерігати, і відкрити симуляцію.</p>
     </header>
 
     <div class="sims-bar">
         <div class="sims-filters" role="group" aria-label="Фільтр за розділом">
-                <button type="button" class="chip" data-filter="all" aria-pressed="true">Усі<span class="n">13</span></button>
+                <button type="button" class="chip" data-filter="all" aria-pressed="true">Усі<span class="n">17</span></button>
                 <button type="button" class="chip" data-filter="0" aria-pressed="false">Розд. 0 · Плазма довкола нас<span class="n">1</span></button>
                 <button type="button" class="chip" data-filter="1" aria-pressed="false">Розд. 1 · Плазма<span class="n">6</span></button>
                 <button type="button" class="chip" data-filter="2" aria-pressed="false">Розд. 2 · Хвилі<span class="n">4</span></button>
-                <button type="button" class="chip" data-filter="3" aria-pressed="false">Розд. 3 · Рух частинки<span class="n">1</span></button>
+                <button type="button" class="chip" data-filter="3" aria-pressed="false">Розд. 3 · Рух частинки<span class="n">2</span></button>
+                <button type="button" class="chip" data-filter="5" aria-pressed="false">Розд. 5 · Рідинний опис<span class="n">1</span></button>
                 <button type="button" class="chip" data-filter="6" aria-pressed="false">Розд. 6 · МГД-хвилі<span class="n">1</span></button>
+                <button type="button" class="chip" data-filter="7" aria-pressed="false">Розд. 7 · Кінетика<span class="n">1</span></button>
+                <button type="button" class="chip" data-filter="9" aria-pressed="false">Розд. 9 · Утримання<span class="n">1</span></button>
                 <button type="button" class="chip" data-filter="lab" aria-pressed="false">Лабораторні<span class="n">2</span></button>
         </div>
         <span class="sims-count" id="sims-count" aria-live="polite"></span>
@@ -68,7 +71,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/nature_plasma_map.html" target="_blank" rel="noopener">
                             <img src="assets/sims/nature_plasma_map.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -83,7 +86,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Статична діаграма в логарифмічних координатах з фотографіями об'єктів; параметри обчислюються за формулами розд. 1.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/nature_plasma_map.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/nature_plasma_map.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=ch0">У посібнику, розд. 0</a>
                             </div>
                         </div>
@@ -105,7 +108,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/basics_debye.html" target="_blank" rel="noopener">
                             <img src="assets/sims/basics_debye.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -120,7 +123,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Одновимірна листова модель: N електронних площин на тлі нерухомих іонів, пробна площина в x = 0. Поле листа точне за теоремою Гаусса, рух за схемою «стрибок жаби», температуру тримає термостат Ланжевена.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/basics_debye.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/basics_debye.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s1.4">У посібнику, §1.4</a>
                             </div>
                         </div>
@@ -142,7 +145,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/basics_debye_sphere.html" target="_blank" rel="noopener">
                             <img src="assets/sims/basics_debye_sphere.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -157,7 +160,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">3D-плазма в кубі з періодичними межами, показано проєкцію на площину. Сила з усіченням на L/2, м'яка сердцевина усуває колапс пар, температуру тримає термостат Ланжевена.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/basics_debye_sphere.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/basics_debye_sphere.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s1.5">У посібнику, §1.5</a>
                             </div>
                         </div>
@@ -179,7 +182,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/basics_sheath.html" target="_blank" rel="noopener">
                             <img src="assets/sims/basics_sheath.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -194,7 +197,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Стаціонарний 1D-шар: холодні іони без зіткнень і больцманівські електрони. Розв'язується перший інтеграл рівняння Пуассона.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/basics_sheath.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/basics_sheath.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s1.8">У посібнику, §1.8</a>
                             </div>
                         </div>
@@ -216,7 +219,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/basics_probe.html" target="_blank" rel="noopener">
                             <img src="assets/sims/basics_probe.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -231,7 +234,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Плоский зонд, тонкий шар, B = 0. Іонний струм за потоком Бома, електрони максвеллівські з можливим гарячим хвостом.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/basics_probe.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/basics_probe.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s1.8">У посібнику, §1.8</a>
                             </div>
                         </div>
@@ -253,7 +256,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/basics_probe_lab.html" target="_blank" rel="noopener">
                             <img src="assets/sims/basics_probe_lab.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind lab">Лабораторна</span>
-                            <span class="play">Відкрити лабораторна <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити лабораторну <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -268,7 +271,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Схема лабораторної з електронами в дроті. Ядро перевірене на відомих параметрах: T<sub>e</sub> у межах ±1 %.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/basics_probe_lab.html" target="_blank" rel="noopener">Відкрити лабораторна <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/basics_probe_lab.html" target="_blank" rel="noopener">Відкрити лабораторну <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s1.8">У посібнику, §1.8</a>
                             </div>
                         </div>
@@ -290,7 +293,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/waves_plasma_oscillations.html" target="_blank" rel="noopener">
                             <img src="assets/sims/waves_plasma_oscillations.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -304,7 +307,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Одновимірна листова модель: 300 заряджених площин, поле з теореми Гаусса, схема «стрибок жаби».</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/waves_plasma_oscillations.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/waves_plasma_oscillations.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s1.3">У посібнику, §1.3</a>
                             </div>
                         </div>
@@ -326,7 +329,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/waves_incident_wave.html" target="_blank" rel="noopener">
                             <img src="assets/sims/waves_incident_wave.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -341,7 +344,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Одновимірне числове розв'язання рівнянь Максвелла (FDTD) зі струмом електронів, c/ω<sub>p</sub> = 10 комірок, падаюча хвиля вводиться методом повного й розсіяного поля.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/waves_incident_wave.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/waves_incident_wave.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s2.5">У посібнику, §2.5</a>
                             </div>
                         </div>
@@ -363,7 +366,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/waves_thermal_jitter.html" target="_blank" rel="noopener">
                             <img src="assets/sims/waves_thermal_jitter.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span><span class="sim-kind draft">чернетка</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -377,7 +380,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Одновимірна модель заряджених листів у періодичному ящику L = 40λ<sub>D</sub>, N = 40N<sub>D</sub>.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/waves_thermal_jitter.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/waves_thermal_jitter.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=ch2">У посібнику, розд. 2</a>
                             </div>
                         </div>
@@ -399,7 +402,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/waves_thermal_jitter_2d.html" target="_blank" rel="noopener">
                             <img src="assets/sims/waves_thermal_jitter_2d.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span><span class="sim-kind draft">чернетка</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -413,7 +416,7 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Двовимірна плазма заряджених ліній у періодичному квадраті L = 24λ<sub>D</sub>. Поле рахується методом частинка — сітка (сітка 64², ШПФ).</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/waves_thermal_jitter_2d.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/waves_thermal_jitter_2d.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=ch2">У посібнику, розд. 2</a>
                             </div>
                         </div>
@@ -435,7 +438,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/waves_interferometry_lab.html" target="_blank" rel="noopener">
                             <img src="assets/sims/waves_interferometry_lab.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind lab">Лабораторна</span>
-                            <span class="play">Відкрити лабораторна <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити лабораторну <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -450,8 +453,45 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Плоский шар n = n<sub>0</sub>(1 − s²)<sup>p</sup>. Ядро перевірене: x<sub>c</sub> у межах ±0,5 % при f<sub>1</sub> = 1 ГГц.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/waves_interferometry_lab.html" target="_blank" rel="noopener">Відкрити лабораторна <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/waves_interferometry_lab.html" target="_blank" rel="noopener">Відкрити лабораторну <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s2.7">У посібнику, §2.7</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="sim" id="motion_drifts" data-ch="3" data-kind="sim">
+                <button class="sim-head" type="button" aria-expanded="false" aria-controls="motion_drifts-body">
+                    <span class="sim-shot"><img src="assets/sims/motion_drifts.jpg" alt="Знімок симуляції: Дрейфи: одне правило для всіх сил" loading="lazy" width="980" height="612"><span class="sim-kind">Симуляція</span></span>
+                    <span class="sim-meta">
+                        <span class="sim-eyebrow">Розд. 3 <span class="sec">§3.2–3.3</span></span>
+                        <span class="sim-title">Дрейфи: одне правило для всіх сил</span>
+                        <span class="sim-lead">Іон та електрон поруч під дією тієї самої сили: видно, куди вони дрейфують і коли виникає струм.</span>
+                        <span class="sim-foot"><span class="sim-key">v<sub>d</sub> = cF×B/(qB²)</span><span class="sim-more"><span class="t-more">Докладніше</span><span class="t-less">Згорнути</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></span>
+                    </span>
+                </button>
+                <div class="sim-body" id="motion_drifts-body" role="region" aria-label="Знімок симуляції: Дрейфи: одне правило для всіх сил">
+                    <div class="sim-cols">
+                        <a class="sim-big" href="PlasmaBook/sims/motion_drifts.html" target="_blank" rel="noopener">
+                            <img src="assets/sims/motion_drifts.jpg" alt="" loading="lazy" width="980" height="612">
+                            <span class="sim-kind">Симуляція</span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
+                        </a>
+                        <div class="sim-text">
+                            <h3>Що спостерігати</h3>
+                            <ul>
+                        <li>Сила напрямлена вздовж вертикалі, а дрейф іде горизонтально: частинка зсувається не вздовж сили, а впоперек.</li>
+                        <li>Електричне поле: іон та електрон дрейфують разом, струму немає.</li>
+                        <li>Тяжіння, градієнт і кривина поля: дрейфи протилежні, виникає струм і розділення зарядів.</li>
+                        <li>Змінне E: зсув уздовж поля є лише доти, доки поле змінюється.</li>
+                            </ul>
+                            <h3>Ключові формули</h3>
+                            <div class="sim-formulas"><code>v<sub>d</sub> = cF×B/(qB²)</code><code>v<sub>E</sub> = cE×B/B²</code></div>
+                            <h3>Модель</h3>
+                            <p class="sim-model">Точне рівняння руху в заданих полях (схема Боріса), без дрейфового наближення; формули книги накладено пунктиром. Відношення мас зменшено до 16, щоб було видно орбіту електрона.</p>
+                            <div class="sim-actions">
+                                <a class="sbtn primary" href="PlasmaBook/sims/motion_drifts.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s3.2">У посібнику, §3.2–3.3</a>
                             </div>
                         </div>
                     </div>
@@ -472,7 +512,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/motion_mirror.html" target="_blank" rel="noopener">
                             <img src="assets/sims/motion_mirror.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -486,8 +526,45 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Схема Боріса: у статичному B енергія зберігається точно, μ лише адіабатично. Поле параксіальне, div B = 0.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/motion_mirror.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/motion_mirror.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s3.5">У посібнику, §3.5</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="sim" id="fluid_frozen" data-ch="5" data-kind="sim">
+                <button class="sim-head" type="button" aria-expanded="false" aria-controls="fluid_frozen-body">
+                    <span class="sim-shot"><img src="assets/sims/fluid_frozen.jpg" alt="Знімок симуляції: Вмороженість і дифузія магнітного поля" loading="lazy" width="980" height="612"><span class="sim-kind">Симуляція</span></span>
+                    <span class="sim-meta">
+                        <span class="sim-eyebrow">Розд. 5 <span class="sec">§5.9</span></span>
+                        <span class="sim-title">Вмороженість і дифузія магнітного поля</span>
+                        <span class="sim-lead">Течія розтягує, стискає й намотує силові лінії, а скінченна провідність дає плазмі прослизати крізь поле.</span>
+                        <span class="sim-foot"><span class="sim-key">R<sub>m</sub> = 4πσvL/c²</span><span class="sim-more"><span class="t-more">Докладніше</span><span class="t-less">Згорнути</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></span>
+                    </span>
+                </button>
+                <div class="sim-body" id="fluid_frozen-body" role="region" aria-label="Знімок симуляції: Вмороженість і дифузія магнітного поля">
+                    <div class="sim-cols">
+                        <a class="sim-big" href="PlasmaBook/sims/fluid_frozen.html" target="_blank" rel="noopener">
+                            <img src="assets/sims/fluid_frozen.jpg" alt="" loading="lazy" width="980" height="612">
+                            <span class="sim-kind">Симуляція</span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
+                        </a>
+                        <div class="sim-text">
+                            <h3>Що спостерігати</h3>
+                            <ul>
+                        <li>Суцільні криві — силові лінії, штрихові — лінії плазми, які на початку з ними збігалися. За ідеальної провідності вони не розходяться.</li>
+                        <li>Зменшуйте R<sub>m</sub>: лінії плазми відстають від силових, потік крізь контур змінюється.</li>
+                        <li>Зсув розтягує лінії, і поле росте без жодних котушок.</li>
+                        <li>Вихор спершу намотує поле й підсилює його, а потім виштовхує назовні.</li>
+                            </ul>
+                            <h3>Ключові формули</h3>
+                            <div class="sim-formulas"><code>R<sub>m</sub> = 4πσvL/c²</code><code>τ<sub>d</sub> = 4πσL²/c²</code></div>
+                            <h3>Модель</h3>
+                            <p class="sim-model">Двовимірне рівняння індукції із заданою течією, сітка 128 × 128, періодичні межі. Зворотної дії поля на плазму немає.</p>
+                            <div class="sim-actions">
+                                <a class="sbtn primary" href="PlasmaBook/sims/fluid_frozen.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s5.9">У посібнику, §5.9</a>
                             </div>
                         </div>
                     </div>
@@ -508,7 +585,7 @@
                         <a class="sim-big" href="PlasmaBook/sims/waves_mhd_psim.html" target="_blank" rel="noopener">
                             <img src="assets/sims/waves_mhd_psim.jpg" alt="" loading="lazy" width="980" height="612">
                             <span class="sim-kind">Симуляція</span>
-                            <span class="play">Відкрити симуляція <span aria-hidden="true">↗</span></span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
                         </a>
                         <div class="sim-text">
                             <h3>Що спостерігати</h3>
@@ -523,8 +600,82 @@
                             <h3>Модель</h3>
                             <p class="sim-model">Ідеальна МГД, лінеаризація над однорідним станом, γ = 5/3.</p>
                             <div class="sim-actions">
-                                <a class="sbtn primary" href="PlasmaBook/sims/waves_mhd_psim.html" target="_blank" rel="noopener">Відкрити симуляція <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn primary" href="PlasmaBook/sims/waves_mhd_psim.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
                                 <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s6.4">У посібнику, §6.4–6.5</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="sim" id="kinetics_landau" data-ch="7" data-kind="sim">
+                <button class="sim-head" type="button" aria-expanded="false" aria-controls="kinetics_landau-body">
+                    <span class="sim-shot"><img src="assets/sims/kinetics_landau.jpg" alt="Знімок симуляції: Загасання Ландау і нестійкість пучка" loading="lazy" width="980" height="612"><span class="sim-kind">Симуляція</span></span>
+                    <span class="sim-meta">
+                        <span class="sim-eyebrow">Розд. 7 <span class="sec">§7.8</span></span>
+                        <span class="sim-title">Загасання Ландау і нестійкість пучка</span>
+                        <span class="sim-lead">Фазова площина електронів: чому хвиля загасає без зіткнень, коли загасання припиняється і коли вона росте.</span>
+                        <span class="sim-foot"><span class="sim-key">γ ∝ F′(v<sub>φ</sub>)</span><span class="sim-more"><span class="t-more">Докладніше</span><span class="t-less">Згорнути</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></span>
+                    </span>
+                </button>
+                <div class="sim-body" id="kinetics_landau-body" role="region" aria-label="Знімок симуляції: Загасання Ландау і нестійкість пучка">
+                    <div class="sim-cols">
+                        <a class="sim-big" href="PlasmaBook/sims/kinetics_landau.html" target="_blank" rel="noopener">
+                            <img src="assets/sims/kinetics_landau.jpg" alt="" loading="lazy" width="980" height="612">
+                            <span class="sim-kind">Симуляція</span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
+                        </a>
+                        <div class="sim-text">
+                            <h3>Що спостерігати</h3>
+                            <ul>
+                        <li>Мала хвиля: поле спадає, а збурення розподілу не зникає, його смуги лише тоншають.</li>
+                        <li>Довга хвиля майже не загасає: частинок зі швидкістю, близькою до v<sub>φ</sub>, дуже мало.</li>
+                        <li>Сильна хвиля захоплює частинки у вихор, на розподілі виникає плато, і загасання припиняється.</li>
+                        <li>Пучок на хвості: F′(v<sub>φ</sub>) &gt; 0, і хвиля росте, доки вихор не розмиє пучок.</li>
+                            </ul>
+                            <h3>Ключові формули</h3>
+                            <div class="sim-formulas"><code>γ ∝ F′(v<sub>φ</sub>)</code><code>ω<sub>b</sub> = √(ek²φ<sub>0</sub>/m<sub>e</sub>)</code></div>
+                            <h3>Модель</h3>
+                            <p class="sim-model">Одновимірні рівняння Власова — Пуассона для електронів на фоні нерухомих іонів, сітка 96 × 300. Виміряний декремент збігається з точним коренем ε(ω, k) = 0 у межах ±1 %.</p>
+                            <div class="sim-actions">
+                                <a class="sbtn primary" href="PlasmaBook/sims/kinetics_landau.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s7.8">У посібнику, §7.8</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="sim" id="confinement_orbits" data-ch="9" data-kind="sim">
+                <button class="sim-head" type="button" aria-expanded="false" aria-controls="confinement_orbits-body">
+                    <span class="sim-shot"><img src="assets/sims/confinement_orbits.jpg" alt="Знімок симуляції: Орбіти в токамаку: навіщо закручувати поле" loading="lazy" width="980" height="612"><span class="sim-kind">Симуляція</span></span>
+                    <span class="sim-meta">
+                        <span class="sim-eyebrow">Розд. 9 <span class="sec">§9.7–9.8</span></span>
+                        <span class="sim-title">Орбіти в токамаку: навіщо закручувати поле</span>
+                        <span class="sim-lead">Без закрутки поля частинка дрейфує до стінки, із закруткою її орбіта замикається: пролітна або «бананова».</span>
+                        <span class="sim-foot"><span class="sim-key">Δ<sub>b</sub> ~ q r<sub>L</sub>/√ε</span><span class="sim-more"><span class="t-more">Докладніше</span><span class="t-less">Згорнути</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></span>
+                    </span>
+                </button>
+                <div class="sim-body" id="confinement_orbits-body" role="region" aria-label="Знімок симуляції: Орбіти в токамаку: навіщо закручувати поле">
+                    <div class="sim-cols">
+                        <a class="sim-big" href="PlasmaBook/sims/confinement_orbits.html" target="_blank" rel="noopener">
+                            <img src="assets/sims/confinement_orbits.jpg" alt="" loading="lazy" width="980" height="612">
+                            <span class="sim-kind">Симуляція</span>
+                            <span class="play">Відкрити симуляцію <span aria-hidden="true">↗</span></span>
+                        </a>
+                        <div class="sim-text">
+                            <h3>Що спостерігати</h3>
+                            <ul>
+                        <li>Без закрутки іон дрейфує вгору, електрон униз, і обидва доходять до стінки.</li>
+                        <li>Із закруткою дрейф той самий, але вгорі й унизу перерізу він діє протилежно, і зсув компенсується.</li>
+                        <li>Частинка з малою v<sub>∥</sub> відбивається від сильнішого поля і описує «банан» із зовнішнього боку.</li>
+                        <li>Збільшуйте q: банан ширшає пропорційно до q.</li>
+                            </ul>
+                            <h3>Ключові формули</h3>
+                            <div class="sim-formulas"><code>Δ<sub>b</sub> ~ q r<sub>L</sub>/√ε</code></div>
+                            <h3>Модель</h3>
+                            <p class="sim-model">Рух дрейфового центра без зіткнень і електричного поля, метод Рунге — Кутти 4-го порядку. Магнітні поверхні — концентричні кола, q однаковий на всіх; r<sub>L</sub> узято великим, щоб орбіту було видно.</p>
+                            <div class="sim-actions">
+                                <a class="sbtn primary" href="PlasmaBook/sims/confinement_orbits.html" target="_blank" rel="noopener">Відкрити симуляцію <span aria-hidden="true">↗</span></a>
+                                <a class="sbtn" href="PlasmaBook/main.pdf#nameddest=s9.7">У посібнику, §9.7–9.8</a>
                             </div>
                         </div>
                     </div>
