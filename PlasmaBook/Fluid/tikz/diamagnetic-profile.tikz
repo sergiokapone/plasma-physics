@@ -13,6 +13,6 @@
     \node[left] at (-2.2,2) {$B_0$};
     \draw (-1,0.05) -- (-1,-0.05) node[below] {$-a$};
     \draw (1,0.05) -- (1,-0.05) node[below] {$a$};
-    \node[anchor=south] at (0,2.15) {$\Delta\Phi\propto\int p\,dS$};
+    \node[anchor=south west] at (0.05,2.15) {$\Delta\Phi\propto\int p\,dS$};
     \node[font=\scriptsize, anchor=north] at (0,-0.1) {плазма};
 \end{tikzpicture}

@@ -1,7 +1,7 @@
 \begin{tikzpicture}[>=latex', scale=1.15]
 	% градієнт концентрації: праворуч частинок більше
-	\shade[left color=white, right color=blue!25] (-2.2,-1.8) rectangle (2.2,1.8);
-	\draw[->] (-2.2,-1.8) -- (2.6,-1.8) node[right] {$x$};
+	\shade[left color=white, right color=blue!25] (-2.2,-1.8) rectangle (2.6,1.8);
+	\draw[->] (-2.2,-1.8) -- (3.0,-1.8) node[right] {$x$};
 	\draw[->] (-2.2,-1.8) -- (-2.2,2.05) node[above] {$y$};
 	% магнітне поле B (напрямлене на нас, з площини рисунка)
 	\node[circle, draw, thick, inner sep=2.2pt, fill=white] (Bsym) at (-1.65,1.35) {};
@@ -22,7 +22,7 @@
 	% стрілки потоків
 	\draw[->, very thick, blue!70!black] (0.15,0.9) -- (0.15,1.5);
 	\draw[->, very thick, red!70!black] (-0.15,0.7) -- (-0.15,0.3);
-	\node[font=\footnotesize, align=center] at (1.65,1.35) {більше\\частинок};
-	\node[font=\footnotesize, align=center] at (-1.55,-1.35) {менше\\частинок};
+	\node[font=\scriptsize, align=center] at (1.83,1.4) {більше\\частинок};
+	\node[font=\scriptsize, align=center] at (-1.3,-1.4) {менше\\частинок};
 	\draw[->, very thick] (1.75,-0.6) -- (1.75,0.6) node[midway, right, font=\footnotesize] {$j_y$};
 \end{tikzpicture}

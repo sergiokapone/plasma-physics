@@ -47,7 +47,7 @@
     % Осі координат
     \draw[gray!70, ->, thick] (X) -- (\dx+0.8, 0, 0) node[below left, black] {$x$};
     \draw[gray!70, ->, thick] (Y) -- (0, \dy+0.8, 0) node[below right, black] {$y$};
-    \draw[gray!70, ->, thick] (Z) -- (0, 0, \dz+0.6) node[above, black] {$z$};
+    \draw[gray!70, ->, thick] (Z) -- (0, 0, \dz+0.6) node[left, black] {$z$};
 
     % ========================================================
 
@@ -70,11 +70,11 @@
         \draw[red!75!black, ultra thick, ->] (\dx/2, \dy/2, -0.9) -- (Cz1)
         node[pos=0, below, font=\small, inner sep=2pt] {$p\,dx\,dy$};
     \end{scope}
-    \node[above right, font=\small, text=red!75!black, inner sep=1pt] at (-1.1, \dy/2, \dz/2) {$p\,dy\,dz$};
+    \node[above right, xshift=6mm, yshift=2mm, font=\small, text=red!75!black, inner sep=1pt] at (-1.1, \dy/2, \dz/2) {$p\,dy\,dz$};
 
     % Грань x = dx (напрямок -x)
     \draw[red!75!black, ultra thick, ->] (\dx+1.1, \dy/2, \dz/2) -- (Cx2)
-    node[pos=0, below left, font=\small, inner sep=1pt] {$\left(p + \frac{\partial p}{\partial x}dx\right)dy\,dz$};
+    node[pos=0, below left, xshift=-7mm, font=\small, inner sep=1pt] {$\left(p + \frac{\partial p}{\partial x}dx\right)dy\,dz$};
 
 
     % Грань y = dy (напрямок -y)
