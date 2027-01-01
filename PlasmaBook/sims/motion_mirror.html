@@ -12,7 +12,7 @@
 <body>
 <header class="top">
   <h1>Магнітне дзеркало і конус втрат</h1>
-  <span class="ref">Розд. 2.5, ф-ла (2.9)</span>
+  <span class="ref">Розд. 3.5, ф-ла (3.9)</span>
   <span id="theme-slot"></span>
 </header>
 <div id="app">
@@ -33,7 +33,7 @@
       <p>Схема Боріса, крок <i class="m">Δt = 0,08/(Rω<sub>c0</sub>)</i>: у статичному <i class="m">B</i> енергія зберігається точно, <i class="m">μ</i> — лише адіабатично.
       Поле параксіальне: <i class="m">B<sub>z</sub>(z) = B<sub>0</sub>[1 + (R−1)sin²(πz/2L)]</i>, <i class="m">B<sub>r</sub> = −(r/2)dB<sub>z</sub>/dz</i>
       (div <b>B</b> = 0 точно, rot <b>B</b> ∝ r/L²). Одиниці: <i class="m">q/m = B<sub>0</sub> = 1</i>, довжини в <i class="m">v<sub>0</sub>/ω<sub>c0</sub></i>.</p>
-      <p>Книга: розд. 2.5 «Магнітне дзеркало і конус втрат», умова захоплення (2.9) <i class="m">sin²θ ≥ B<sub>min</sub>/B<sub>max</sub></i>.</p>
+      <p>Книга: розд. 3.5 «Магнітне дзеркало і конус втрат», умова захоплення (3.9) <i class="m">sin²θ ≥ B<sub>min</sub>/B<sub>max</sub></i>.</p>
     </section>
   </div>
   <div id="stage" class="grid3">
@@ -226,7 +226,7 @@
   // ---------- величини ----------
   var set = PSim.readout('#s-out', [
     ['t', 't·ω<sub>c0</sub>'], ['rho', 'ρ<sub>L</sub>/L'], ['tc', 'θ<sub>c</sub>'], ['th', 'пітч-кут θ'],
-    ['fc', 'прогноз за (2.9)'], ['st', 'стан'], ['nb', 'відбиттів'], ['zm', 'z<sub>m</sub>: вимір / теорія'],
+    ['fc', 'прогноз за (3.9)'], ['st', 'стан'], ['nb', 'відбиттів'], ['zm', 'z<sub>m</sub>: вимір / теорія'],
     ['dmu', 'max|μ/μ₀ − 1|'], ['dE', 'max|E/E₀ − 1|'], ['loss', 'частка втрат (ізотропно)']
   ]);
   function updateOut() {

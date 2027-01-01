@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дрейфи заряджених частинок</title>
+<script src="shared/theme.js"></script>
+<link rel="stylesheet" href="shared/sim.css">
+<script src="shared/sim.js"></script>
+<script src="shared/physics.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Дрейфи: одне правило для всіх сил</h1>
+  <span class="ref">Розд. 3, §3.2–3.3, ф-ли (3.2)–(3.6)</span>
+  <span id="theme-slot"></span>
+</header>
+<div id="app">
+  <div id="panel">
+    <section id="s-loop"></section>
+    <section><h2>Що діє на частинку</h2><div id="s-pre"></div></section>
+    <section class="note" id="s-desc"></section>
+    <section><h2>Параметри</h2><div id="s-ctl"></div></section>
+    <section><h2>Величини</h2><div id="s-out"></div></section>
+    <details class="observe" open><summary><h2>Що спостерігати</h2></summary>
+      <ol>
+        <li><b>Одне правило.</b> Сила завжди напрямлена вздовж вертикалі екрана, а дрейф іде горизонтально: <i class="m">v<sub>d</sub> = cF×B/(qB²)</i>. Частинка зсувається не вздовж сили, а впоперек.</li>
+        <li><b>Поле E.</b> Сили на іон та електрон протилежні, але й обертаються вони в протилежні боки. Тому дрейф однаковий за напрямком і швидкістю, струму немає.</li>
+        <li><b>Решта сил</b> не залежить від знака заряду, тому іон та електрон розходяться: виникає струм і розділення зарядів.</li>
+        <li><b>Градієнт B.</b> Там, де поле слабше, радіус орбіти більший, тому петлі не замикаються. За однакової енергії іон та електрон дрейфують з однаковою швидкістю, хоч радіуси їхніх орбіт різні.</li>
+        <li><b>Тяжіння.</b> Швидкість дрейфу пропорційна масі, тому електрон майже стоїть на місці.</li>
+        <li><b>Змінне E.</b> Зсув уздовж поля є лише доти, доки поле змінюється. Коли воно стає сталим, лишається тільки спільний дрейф <i class="m">v<sub>E</sub></i>.</li>
+      </ol>
+    </details>
+    <details class="note"><summary><h2>Модель і чисельна схема</h2></summary>
+      <p>Точне рівняння руху в заданих полях (схема Боріса), без дрейфового наближення. Теорія — формули (3.2)–(3.6), пунктир. Дрейфовий центр обчислено з координати й швидкості: <i class="m">r<sub>c</sub> = r + (mc/qB²)(v − v<sub>E</sub>)×B</i>.</p>
+      <p>Одиниці: маса й заряд іона, <i class="m">B<sub>0</sub></i> та <i class="m">v<sub>Ti</sub></i> дорівнюють 1, тож довжина вимірюється в ларморівських радіусах теплового іона, а час — у <i class="m">1/ω<sub>ci</sub></i>. Енергія електрона така сама, як в іона.</p>
+      <p>Відношення мас зменшено (типово 16 замість 1836), інакше орбіту електрона не було б видно поруч з іонною.</p>
+      <p>«Викривлене поле» — вакуумне поле тора <i class="m">B ∝ 1/R</i>; по горизонталі відкладено вісь тора, по вертикалі — великий радіус <i class="m">R</i>.</p>
+    </details>
+  </div>
+  <div id="stage" class="grid3">
+    <div class="view" id="v-orb"></div>
+    <div class="view" id="v-gc"></div>
+    <div class="view" id="v-vec"></div>
+  </div>
+</div>
+<script>
+/* Дрейфи в полі B, напрямленому до глядача. Одиниці: m_i = |q| = B0 = c = v_Ti = 1. Екранні осі: x — праворуч, y — вгору.
+   Сила напрямлена вгору, тож v_d = F×B/(qB²) для іона завжди праворуч. */
+(function () {
+  var C = PSim.C, fmt = PSim.fmt, ph = PSim.phys, TAU = 2 * Math.PI;
+  var P = { mode: 'E', eps: 0.15, vp: 1, vl: 0, M: 16, spf: 2 };
+  var DT = 0.03, TR = 3 * TAU, TMAX = 150;
+
+  // ---------- режими: поле, сила, теорія ----------
+  var MODES = {
+    E: { name: 'стале електричне поле', both: true, sm: 'v<sub>E</sub>/v<sub>Ti</sub>',
+      html: '<b>Стале поле E.</b> <i class="m">F = qE</i>, <i class="m">v<sub>E</sub> = cE×B/B²</i> (3.2). Не залежить ні від заряду, ні від маси, ні від енергії.',
+      v: function () { return P.eps; } },
+    g: { name: 'тяжіння', sm: 'g/(ω<sub>ci</sub>v<sub>Ti</sub>)',
+      html: '<b>Тяжіння.</b> <i class="m">F = mg</i>, <i class="m">v<sub>g</sub> = (mc/qB²)g×B</i>. Напрям <i class="m">g</i> вибрано вгору екрана, щоб порівнювати з іншими силами.',
+      v: function (s) { return s.m / s.q * P.eps; } },
+    G: { name: 'градієнт поля', sm: 'r<sub>L</sub>/L<sub>B</sub> теплового іона',
+      html: '<b>Неоднорідне поле.</b> Поле слабшає вгору. <i class="m">F = −μ∇B</i>, <i class="m">v<sub>∇B</sub> = (cμ/qB²)B×∇B</i> (3.4), <i class="m">L<sub>B</sub> = B/|∇B|</i>.',
+      v: function () { return 0; } },
+    R: { name: 'викривлене поле', sm: 'r<sub>L</sub>/R<sub>c</sub> теплового іона',
+      html: '<b>Викривлене поле (тор).</b> До <i class="m">−μ∇B</i> додається відцентрова сила: <i class="m">v<sub>d</sub> = (mc/qBR<sub>c</sub>)(v<sub>∥</sub>² + v<sub>⊥</sub>²/2)</i> (3.5). Іон іде вздовж осі тора в один бік, електрон — у протилежний.',
+      v: function () { return 0; } },
+    P: { name: 'змінне електричне поле', both: true, sm: 'найбільше v<sub>E</sub>/v<sub>Ti</sub>',
+      html: '<b>Змінне поле E.</b> Поле рівномірно зростає протягом трьох обертів іона, далі стале. Поки воно росте, <i class="m">v<sub>pol</sub> = (mc²/qB²)∂E/∂t</i> (3.6): іон зсувається вздовж <i class="m">E</i>, електрон — проти.',
+      v: function () { return 0; } }
+  };
+  MODES.G.v = function (s) { return 0.5 * s.m * s.vp * s.vp * P.eps / s.q; };
+  MODES.R.v = function (s) { return s.m / s.q * (s.vl * s.vl + 0.5 * s.vp * s.vp) * P.eps; };
+  MODES.P.v = function () { return Efield(S.t); };
+  function Efield(t) { return P.mode === 'E' ? P.eps : P.mode === 'P' ? P.eps * Math.min(1, t / TR) : 0; }
+  function vpol(s) { return S.t < TR ? s.m / s.q * P.eps / TR : 0; }
+
+  // ---------- рух ----------
+  var S = { t: 0, X: 5 }, B = [0, 0, 1], E = [0, 0, 0];
+  var I = { q: 1, tr: PSim.Ring(12000, 2), gc: PSim.Ring(6000, 3) }, L = { q: -1, tr: PSim.Ring(60000, 2), gc: PSim.Ring(6000, 3) };
+
+  // Режим R рахується в декартових координатах: вісь тора = екранна x, великий радіус = екранна y.
+  function push(s, t, h) {
+    var x = s.x;
+    if (P.mode === 'R') {
+      var R0 = 1 / P.eps, R = Math.max(0.05, Math.hypot(x[1], x[2])), b = R0 / R;
+      B[0] = 0; B[1] = -b * x[2] / R; B[2] = b * x[1] / R;        // φ̂: для точки (y = R, z = 0) напрямлено до глядача
+      E[1] = 0;
+    } else {
+      B[0] = 0; B[1] = 0; B[2] = P.mode === 'G' ? 1 - P.eps * x[1] : 1;
+      E[1] = Efield(t + h / 2) + (P.mode === 'g' ? s.m / s.q * P.eps : 0);   // сила mg еквівалентна полю mg/q
+    }
+    ph.boris(x, s.v, s.q / s.m, E, B, h);
+  }
+  function screen(s) {
+    if (P.mode !== 'R') return [s.x[0], s.x[1]];
+    return [s.x[0], Math.hypot(s.x[1], s.x[2]) - 1 / P.eps];
+  }
+  function center(s) {
+    var x = s.x, v = s.v;
+    if (P.mode === 'R') {
+      var R0 = 1 / P.eps, R = Math.hypot(x[1], x[2]), b = R0 / R, vR = (v[1] * x[1] + v[2] * x[2]) / R;
+      return [x[0] + s.m / (s.q * b) * vR, R - R0 - s.m / (s.q * b) * v[0]];
+    }
+    var bz = P.mode === 'G' ? 1 - P.eps * x[1] : 1, vE = Efield(S.t);
+    return [x[0] + s.m / (s.q * bz) * v[1], x[1] - s.m / (s.q * bz) * (v[0] - vE)];
+  }
+  function init(s, m, x0) {
+    var k = 1 / Math.sqrt(m), y0 = 0;
+    s.m = m; s.vp = P.vp * k; s.vl = (P.mode === 'R' ? P.vl : 0) * k; s.rL = m * s.vp;
+    y0 = s.q * s.rL;                                             // дрейфовий центр на y = 0
+    if (P.mode === 'R') { s.x = [x0, 1 / P.eps + y0, 0]; s.v = [s.vp, 0, s.vl]; }
+    else { s.x = [x0, y0, 0]; s.v = [s.vp + Efield(0), 0, 0]; }
+    s.tr.clear(); s.gc.clear(); s.mark = null; s.meas = NaN; s.pth = [0, 0];
+    s.c0 = center(s); s.pos = screen(s); s.c = s.c0;
+    s.tr.push(s.pos[0], s.pos[1]); s.gc.push(0, s.c[0], s.c[1]);
+  }
+  function reset() {
+    S.t = 0; S.n = 0; S.done = false; S.next = TAU;
+    var x0 = MODES[P.mode].both ? -S.X + 1.3 : 0;
+    init(I, 1, x0); init(L, 1 / P.M, x0);
+  }
+  function step(n) {
+    if (S.done) reset();
+    for (var i = 0; i < n; i++) {
+      [I, L].forEach(function (s) {
+        var k = Math.max(1, Math.ceil(DT / s.m / 0.12)), h = DT / k;
+        for (var j = 0; j < k; j++) { push(s, S.t + j * h, h); s.pos = screen(s); s.tr.push(s.pos[0], s.pos[1]); }
+        s.pth[0] += MODES[P.mode].v(s) * DT;
+        if (P.mode === 'P') s.pth[1] += vpol(s) * DT;
+      });
+      S.t += DT; S.n++;
+      [I, L].forEach(function (s) { s.c = center(s); if (S.n % 2 === 0) s.gc.push(S.t, s.c[0], s.c[1]); });
+      if (S.t >= S.next) {                                        // раз на оберт іона: виміряна швидкість центра
+        S.next += TAU;
+        [I, L].forEach(function (s) { s.meas = (s.c[0] - s.c0[0]) / S.t; s.measY = s.c[1] - s.c0[1]; });
+      }
+      if (Math.max(Math.abs(I.c[0]), Math.abs(L.c[0])) > S.X - 0.9 || S.t > TMAX) { S.done = true; loop.pause(); return; }
+    }
+  }
+
+  // ---------- малювання ----------
+  function fs(w) { return w > 700 ? 15 : 13; }
+  function arrow(ctx, x0, y0, x1, y1, col, wd, dash) {
+    var a = Math.atan2(y1 - y0, x1 - x0), len = Math.hypot(x1 - x0, y1 - y0), hd = Math.min(10, 0.5 * len + 2);
+    if (len < 1) return;
+    ctx.save(); ctx.strokeStyle = ctx.fillStyle = col; ctx.lineWidth = wd || 2.4; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - 0.7 * hd * Math.cos(a), y1 - 0.7 * hd * Math.sin(a)); ctx.stroke();
+    ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - hd * Math.cos(a - 0.45), y1 - hd * Math.sin(a - 0.45)); ctx.lineTo(x1 - hd * Math.cos(a + 0.45), y1 - hd * Math.sin(a + 0.45));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  // Поле до глядача: кружок із крапкою, розмір пропорційний B.
+  function outOf(ctx, px, py, r) {
+    ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py, 1.1, 0, TAU); ctx.fill();
+  }
+  function Bat(y) { return P.mode === 'G' ? 1 - P.eps * y : P.mode === 'R' ? 1 / (1 + P.eps * y) : 1; }
+
+  function lane(ctx, s, box, f, col, name) {
+    var k = box.k, ox = box.x + box.w / 2, oy = box.y + box.h / 2, H = box.h / (2 * k);
+    var m = { l: box.x, r: box.x + box.w, t: box.y, b: box.y + box.h, X: function (x) { return ox + k * x; }, Y: function (y) { return oy - k * y; } };
+    PSim.clip(ctx, m);
+    ctx.strokeStyle = ctx.fillStyle = PSim.alpha(C.muted, 0.45); ctx.lineWidth = 1;
+    for (var y = -Math.floor(H); y <= H; y++) for (var x = -Math.floor(S.X); x <= S.X; x++) {
+      var b = Bat(y); if (b > 0.05 && b < 4) outOf(ctx, m.X(x), m.Y(y), 4.2 * b);
+    }
+    PSim.curve(ctx, m, [s.c0[0], s.c0[0]], [-H, H], { color: C.muted, width: 1, dash: [2, 4] });
+    PSim.trail(ctx, m, s.tr, 0, 1, { color: PSim.alpha(col, 0.75), width: 1.5 });
+    PSim.trail(ctx, m, s.gc, 1, 2, { color: C.fg, width: 2, dash: [6, 4] });
+    ctx.beginPath(); ctx.arc(m.X(s.pos[0]), m.Y(s.pos[1]), 5, 0, TAU); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = C.bg; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.restore();
+    PSim.label(ctx, name, m.l + 10, m.t + 15, { size: f + 1, bold: true, color: col });
+    // сила, що діє на цю частинку
+    var F = force(s), fx = m.r - 30, up = F.y > 0;
+    if (F.y) {
+      arrow(ctx, fx, oy + (up ? 26 : -26), fx, oy - (up ? 26 : -26), C.accent, 3);
+      PSim.label(ctx, F.label, fx - 10, oy, { size: f, color: C.accent, align: 'right', bold: true });
+    }
+  }
+  function force(s) {
+    return P.mode === 'E' ? { y: s.q, label: s.q > 0 ? 'eE' : '−eE' } : P.mode === 'P' ? { y: s.q, label: s.q > 0 ? 'eE(t)' : '−eE(t)' } :
+      P.mode === 'g' ? { y: 1, label: 'mg' } : P.mode === 'G' ? { y: 1, label: '−μ∇B' } : { y: 1, label: 'відцентрова і −μ∇B' };
+  }
+
+  function drawOrb(ctx, w, h) {
+    var f = fs(w), top = 26, lh = (h - top - 4) / 2, k = Math.min(w / 11, lh / 4.6);
+    S.X = w / (2 * k);
+    PSim.label(ctx, 'Орбіти: масштаб однаковий, B до нас (⊙)' + (P.mode === 'G' || P.mode === 'R' ? ', вгорі слабше' : ''), 10, 14, { size: f, bold: true });
+    lane(ctx, I, { x: 2, y: top, w: w - 4, h: lh, k: k }, f, C.ion, 'іон (+)');
+    ctx.strokeStyle = C.ax; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(2, top + lh); ctx.lineTo(w - 2, top + lh); ctx.stroke();
+    lane(ctx, L, { x: 2, y: top + lh, w: w - 4, h: lh, k: k }, f, C.ele, 'електрон (−)');
+    PSim.label(ctx, '– – дрейфовий центр', 10, h - 14, { size: f - 1 });
+    ctx.strokeStyle = C.fg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(w - 16 - k, h - 12); ctx.lineTo(w - 16, h - 12); ctx.stroke();
+    PSim.label(ctx, 'v_Ti/ω_ci', w - 16 - k / 2, h - 23, { size: f - 1, align: 'center' });
+  }
+
+  function drawGc(ctx, w, h) {
+    var f = fs(w), pol = P.mode === 'P', T = Math.max(4 * TAU, S.t * 1.05), j = pol ? 2 : 1;
+    var lo = 0, hi = 0.5;
+    [I, L].forEach(function (s) { var a = s.gc.minmax(j), c = s.c0[j - 1]; lo = Math.min(lo, a[0] - c); hi = Math.max(hi, a[1] - c); });
+    if (lo < 0) lo = Math.min(lo, -0.2);
+    var d = 0.1 * (hi - lo), m = PSim.frame(ctx, { x: 0, y: 0, w: w, h: h }, { x0: 0, x1: T / TAU, y0: lo - d, y1: hi + d, font: f,
+      xlabel: 'оберти іона, t·ω_ci/2π', title: pol ? 'Зсув центра вздовж E' : 'Зсув дрейфового центра (праворуч +)' });
+    PSim.clip(ctx, m);
+    [[I, C.ion, []], [L, C.ele, [10, 4]]].forEach(function (a) {
+      var s = a[0], xs = [], ys = [], th = [], n = s.gc.len, q = Math.max(1, Math.floor(n / 800));
+      for (var i = 0; i < n; i += q) {
+        var t = s.gc.get(0, i); xs.push(t / TAU); ys.push(s.gc.get(j, i) - s.c0[j - 1]);
+        th.push(pol ? s.m / s.q * P.eps * Math.min(1, t / TR) : MODES[P.mode].v(s) * t);
+      }
+      PSim.curve(ctx, m, xs, ys, { color: a[1], width: 2.4, dash: a[2] });
+      PSim.curve(ctx, m, xs, th, { color: C.fg, width: 1.6, dash: [2, 4] });
+      s.lab = [m.X(xs[xs.length - 1] || 0), m.Y(ys[ys.length - 1] || 0)];
+    });
+    ctx.restore();
+    var same = Math.abs(I.lab[1] - L.lab[1]) < 18, xl = Math.max(m.l + 90, I.lab[0] - 8);
+    PSim.label(ctx, 'іон', xl, I.lab[1] - 12, { size: f, color: C.ion, align: 'right', bold: true });
+    PSim.label(ctx, 'електрон', xl, L.lab[1] + (same ? 14 : lo < 0 && L.lab[1] > m.b - 30 ? -12 : 12), { size: f, color: C.ele, align: 'right', bold: true });
+    PSim.label(ctx, '··· теорія', m.l + 8, m.t + 12, { size: f - 1 });
+  }
+
+  function drawVec(ctx, w, h) {
+    var f = fs(w), pol = P.mode === 'P', cy = h * 0.47, a = Math.min(0.17 * w, 0.24 * h, 70);
+    PSim.label(ctx, !pol ? 'Сила, поле і дрейф' : S.t < TR ? 'Сила інерції та поляризаційний дрейф' : 'Поле стале: лише дрейф v_E', 10, 15, { size: f, bold: true });
+    var vi, ve;
+    if (pol) { vi = S.t < TR ? 1 : 0; ve = -vi / P.M; } else {
+      vi = MODES[P.mode].v(I); ve = MODES[P.mode].v(L); var mx = Math.max(Math.abs(vi), Math.abs(ve), 1e-9); vi /= mx; ve /= mx;
+    }
+    [[I, 0.27, C.ion, 'іон', vi], [L, 0.73, C.ele, 'електрон', ve]].forEach(function (q) {
+      var cx = q[1] * w, s = q[0], F = pol ? { x: -(vi ? 1 : 0) * (s === I ? 1 : 1 / P.M) } : { y: force(s).y * (P.mode === 'g' && s === L ? 1 / P.M : 1) };
+      if (pol) { arrow(ctx, cx, cy, cx + a * F.x, cy, C.accent, 3); if (vi) PSim.label(ctx, 'F', cx + a * F.x - (s === I ? 6 : 8), cy - 11, { size: f, color: C.accent, bold: true, align: 'right' }); }
+      else { arrow(ctx, cx, cy, cx, cy - a * F.y, C.accent, 3); PSim.label(ctx, 'F', cx + 9, cy - Math.max(14, a * Math.abs(F.y)) * Math.sign(F.y) * 0.85, { size: f, color: C.accent, bold: true }); }
+      if (pol) arrow(ctx, cx, cy, cx, cy - a * q[4], q[2], 3.4); else arrow(ctx, cx, cy, cx + a * q[4], cy, q[2], 3.4);
+      if (q[4]) PSim.label(ctx, pol ? 'v_pol' : 'v_d', pol ? cx + 9 : cx + a * q[4] / 2, pol ? cy - Math.max(12, a * Math.abs(q[4])) * Math.sign(q[4]) : cy + 15 * (F.y < 0 ? -1 : 1),
+        { size: f, color: q[2], bold: true, align: pol ? 'left' : 'center' });
+      if (pol && !vi) { arrow(ctx, cx, cy, cx + a, cy, q[2], 3.4); PSim.label(ctx, 'v_E', cx + a / 2, cy + 15, { size: f, color: q[2], bold: true, align: 'center' }); }
+      ctx.strokeStyle = ctx.fillStyle = C.fg; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, TAU); ctx.fillStyle = C.bg; ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 1.8, 0, TAU); ctx.fillStyle = C.fg; ctx.fill();
+      PSim.label(ctx, q[3], cx, 38, { size: f, color: q[2], bold: true, align: 'center' });
+    });
+    var txt = P.mode === 'E' ? ['Дрейф однаковий: струму немає,', 'плазма рухається як ціле'] :
+      pol ? (S.t < TR ? ['Поле росте: поляризаційний', 'струм напрямлений уздовж E'] : ['Поле стале: v_pol = 0, лишився', 'спільний дрейф v_E праворуч']) :
+      ['Дрейф у різні боки: струм', 'праворуч і розділення зарядів'];
+    PSim.label(ctx, txt[0], w / 2, h - 36, { size: f, align: 'center', bold: true });
+    PSim.label(ctx, txt[1], w / 2, h - 17, { size: f, align: 'center', bold: true });
+  }
+
+  // ---------- величини ----------
+  var set = PSim.readout('#s-out', [
+    ['t', 'обертів іона'], ['ri', 'r<sub>L</sub> іона'], ['re', 'r<sub>L</sub> електрона'], ['vi', 'v<sub>d</sub> іона: вимір/теорія'],
+    ['ve', 'v<sub>d</sub> електр.: вимір/теорія'], ['yi', 'зсув іона вздовж E'], ['j', 'струм']
+  ]);
+  function updateOut() {
+    var pol = P.mode === 'P';
+    set('t', fmt(S.t / TAU, 2)); set('ri', fmt(I.rL, 2)); set('re', fmt(L.rL, 2));
+    function pair(s) { return fmt(s.meas, 3) + ' / ' + fmt(pol ? s.pth[0] / Math.max(S.t, 1e-9) : MODES[P.mode].v(s), 3); }
+    set('vi', pair(I)); set('ve', pair(L));
+    set('yi', pol ? fmt(I.c[1] - I.c0[1], 2) + ' / ' + fmt(I.pth[1], 2) : '—');
+    set('j', P.mode === 'E' ? 'немає' : pol ? (S.t < TR ? 'уздовж E' : 'немає') : 'є, праворуч', P.mode === 'E' || (pol && S.t >= TR) ? 'good' : 'bad');
+  }
+  function desc() {
+    document.getElementById('s-desc').innerHTML = '<p>' + MODES[P.mode].html + '</p><p>Повзунок <i class="m">ε</i> тут: ' + MODES[P.mode].sm + '.</p>';
+  }
+
+  // ---------- збирання ----------
+  var views = [PSim.canvas('#v-orb', drawOrb), PSim.canvas('#v-gc', drawGc), PSim.canvas('#v-vec', drawVec)];
+  function draw() { views.forEach(function (v) { v.redraw(); }); updateOut(); }
+  var loop = PSim.loop('#s-loop', { step: step, draw: draw, reset: reset, steps: function () { return P.spf; } });
+
+  PSim.presets('#s-pre', [
+    { name: 'Поле E', values: { mode: 'E', eps: 0.15, vp: 1, vl: 0 } },
+    { name: 'Тяжіння', values: { mode: 'g', eps: 0.15, vp: 1, vl: 0 } },
+    { name: 'Градієнт B', values: { mode: 'G', eps: 0.25, vp: 1, vl: 0 } },
+    { name: 'Викривлене поле', values: { mode: 'R', eps: 0.1, vp: 0.7, vl: 1 } },
+    { name: 'Змінне E', values: { mode: 'P', eps: 0.5, vp: 0.3, vl: 0 } }
+  ], function (v) { Object.assign(P, v); ctl.sync(); desc(); reset(); draw(); loop.start(); }).mark(0);
+
+  var ctl = PSim.controls('#s-ctl', [
+    { key: 'eps', label: 'Сила впливу ε', min: 0.02, max: 0.5, step: 0.01 },
+    { key: 'vp', label: 'Поперечна швидкість v<sub>⊥</sub>/v<sub>T</sub>', min: 0.1, max: 1.5, step: 0.05 },
+    { key: 'vl', label: 'Поздовжня v<sub>∥</sub>/v<sub>T</sub> (для викривленого поля)', min: 0, max: 1.5, step: 0.05 },
+    { key: 'M', label: 'Відношення мас m<sub>i</sub>/m<sub>e</sub>', min: 1, max: 36, step: 1 },
+    { key: 'spf', label: 'Кроків за кадр', min: 1, max: 10, step: 1 }
+  ], P, function (key) { if (key !== 'spf') { reset(); draw(); } });
+
+  window.SIM = { P: P, I: I, L: L, state: function () { return S; }, step: step, reset: reset, draw: draw, loop: loop, MODES: MODES };   // для перевірки ядра з консолі
+  desc(); reset(); draw(); reset(); draw();   // перше малювання визначає видиму ширину S.X
+  loop.start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Орбіти частинок у токамаку</title>
+<script src="shared/theme.js"></script>
+<link rel="stylesheet" href="shared/sim.css">
+<script src="shared/sim.js"></script>
+<script src="shared/physics.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Орбіти в токамаку: навіщо закручувати поле</h1>
+  <span class="ref">Розд. 9, §9.7–9.8, ф-ла (9.4), рис. 9.4–9.5</span>
+  <span id="theme-slot"></span>
+</header>
+<div id="app">
+  <div id="panel">
+    <section id="s-loop"></section>
+    <section><h2>Режими</h2><div id="s-pre"></div></section>
+    <section><h2>Параметри</h2><div id="s-ctl"></div></section>
+    <section><h2>Величини</h2><div id="s-out"></div></section>
+    <details class="observe" open><summary><h2>Що спостерігати</h2></summary>
+      <ol>
+        <li><b>Без закрутки.</b> У чисто тороїдальному полі іон дрейфує вгору, електрон — униз, і обидва доходять до стінки. Насправді розділені заряди ще й створюють поле <i class="m">E</i>, яке виносить усю плазму назовні.</li>
+        <li><b>Із закруткою.</b> Дрейф той самий і весь час в один бік. Але частинка біжить уздовж лінії й по черзі буває вгорі та внизу перерізу: там, де дрейф виводив її назовні, згодом він повертає її всередину. Орбіта замикається.</li>
+        <li><b>Захоплена частинка.</b> Поле сильніше з внутрішнього боку тора, тому це магнітне дзеркало. Частинка з малою <i class="m">v<sub>∥</sub></i> відбивається і описує «банан» із зовнішнього боку.</li>
+        <li><b>Ширина банана.</b> Змініть <i class="m">q</i>: ширина росте пропорційно до <i class="m">q</i>. Оцінка (9.4) дає лише порядок величини: справжня ширина тут у 2–3 рази більша.</li>
+        <li><b>Межа захоплення.</b> На площині швидкостей точка в зафарбованому секторі означає захоплену частинку. При <i class="m">ε = 0,3</i> туди потрапляє близько 0,7 усіх частинок.</li>
+      </ol>
+    </details>
+    <details class="note"><summary><h2>Модель і чисельна схема</h2></summary>
+      <p>Показано рух дрейфового центра без зіткнень і без електричного поля. Магнітні поверхні — концентричні кола, <i class="m">q</i> однаковий на всіх; <i class="m">B<sub>φ</sub> = B<sub>0</sub>R<sub>0</sub>/R</i>, <i class="m">B<sub>θ</sub> = rB<sub>φ</sub>/(qR<sub>0</sub>)</i>. Зсуву Шафранова немає.</p>
+      <p>Рівняння: рух уздовж <b>B</b>, вертикальний дрейф <i class="m">(mc/qBR)(v<sub>∥</sub>² + v<sub>⊥</sub>²/2)</i> і дзеркальна сила <i class="m">−μ∂B/∂s</i>. Метод Рунге–Кутти 4-го порядку. Зберігаються енергія та узагальнений момент імпульсу навколо осі тора (похибка в таблиці).</p>
+      <p>Одиниці: малий радіус <i class="m">a</i> і швидкість частинки. Радіус <i class="m">r<sub>L</sub></i> узято великим (для термоядерної плазми <i class="m">r<sub>L</sub>/a ~ 10<sup>−3</sup></i>), а для електрона — таким самим, як для іона, щоб обидві орбіти було видно.</p>
+    </details>
+  </div>
+  <div id="stage" class="grid3">
+    <div class="view" id="v-pol"></div>
+    <div class="view" id="v-well"></div>
+    <div class="view" id="v-vel"></div>
+  </div>
+</div>
+<script>
+/* Дрейфовий центр у токамаку з круглими поверхнями. Одиниці: a = v = B0 = 1, ρ = r_L(B0)/a, R0 = 1/ε_a.
+   B_φ = R0/R, B_R = −Z·B_φ/(qR0), B_Z = (R − R0)·B_φ/(qR0); це B = ∇ψ×∇φ з ψ = r²/2q, тож div B = 0. У дрейфах |B| ≈ B_φ.
+   dR/dt = v∥ b_R, dZ/dt = v∥ b_Z ± v_d, dv∥/dt = μ b_R B/R; μ = v⊥²/2B.
+   Точні інтеграли цієї системи: v∥²/2 + μB та ψ ± ρRv∥ (момент імпульсу навколо осі тора). */
+(function () {
+  var C = PSim.C, fmt = PSim.fmt, ph = PSim.phys, TAU = 2 * Math.PI;
+  var P = { q: 2, xi: 0.45, r0: 0.6, ea: 0.32, rho: 0.02, twist: true, ion: true, ele: false, spf: 3 };
+  var S = {}, parts = [];
+
+  function R0() { return 1 / P.ea; }
+  function bp() { return P.twist ? 1 / (P.q * R0()) : 0; }          // b_R = −bp·Z, b_Z = bp·(R − R0)
+  function vd(R, vl, mu) { return P.rho * (vl * vl + mu * R0() / R) / R0(); }   // ρ(v∥² + v⊥²/2)/(B R)
+  function deriv(sg) {
+    var b = bp(), r0 = R0();
+    return function (t, y) {                                          // y = [R, Z, v∥]
+      var bR = -b * y[1], bZ = b * (y[0] - r0), B = r0 / y[0];
+      return [y[2] * bR, y[2] * bZ + sg * vd(y[0], y[2], S.mu), S.mu * B / y[0] * bR];
+    };
+  }
+  function inv(p) {
+    var y = p.y, r2 = (y[0] - R0()) * (y[0] - R0()) + y[1] * y[1];
+    return { E: y[2] * y[2] / 2 + S.mu * R0() / y[0], L: p.sg * P.rho * y[0] * y[2] / R0() + r2 * bp() * R0() / (2 * R0()) };
+  }
+
+  function reset() {
+    var Rs = R0() + P.r0, vp2 = 1 - P.xi * P.xi, b = R0() / Rs;
+    S = { t: 0, mu: vp2 / (2 * b), eps: P.r0 * P.ea, done: false };
+    // крок: 1/400 часу полоїдального оберту v∥ ~ 1
+    S.dt = Math.min(0.02 * P.q * R0(), 0.05 * R0());
+    parts = [];
+    if (P.ion) parts.push(mk(1)); if (P.ele) parts.push(mk(-1));
+  }
+  function mk(sg) {
+    var p = { sg: sg, y: [R0() + P.r0, 0, P.xi], tr: PSim.Ring(4000, 2), well: PSim.Ring(4000, 2), th: 0, lost: false, rmin: P.r0, rmax: P.r0, turns: 0, loops: 0, f: deriv(sg), err: 0 };
+    p.I0 = inv(p); rec(p); return p;
+  }
+  function rec(p) {
+    var x = p.y[0] - R0(), z = p.y[1];
+    p.tr.push(x, z); var r = Math.hypot(x, z); p.rmin = Math.min(p.rmin, r); p.rmax = Math.max(p.rmax, r);
+    var th = Math.atan2(z, x), d = th - p.th; d -= TAU * Math.round(d / TAU); p.th += d;
+    p.well.push(p.th, p.y[2]);
+  }
+  function step(n) {
+    if (S.done) reset();
+    for (var i = 0; i < n; i++) {
+      parts.forEach(function (p) {
+        if (p.lost) return;
+        var z0 = p.y[1], v0 = p.y[2], x0 = p.y[0] - R0();
+        p.y = ph.rk4(p.f, S.t, p.y, S.dt); rec(p);
+        var x = p.y[0] - R0(), z = p.y[1];
+        if (v0 * p.y[2] < 0) p.turns++;
+        if (z0 * z < 0) {                                            // перетин екваторіальної площини
+          var a = z0 / (z0 - z), xc = x0 + a * (x - x0);
+          if (xc < 0) p.loops++;
+        }
+        if (Math.hypot(x, z) >= 1) p.lost = true;
+        var I = inv(p); p.err = Math.max(p.err, Math.abs(I.E / p.I0.E - 1), Math.abs((I.L - p.I0.L) / (P.rho + Math.abs(p.I0.L))));
+      });
+      S.t += S.dt;
+      if (parts.length && parts.every(function (p) { return p.lost; })) { S.done = true; loop.pause(); return; }
+    }
+  }
+  function trappedTheory() { var e = S.eps; return P.twist && P.xi * P.xi < 2 * e / (1 + e); }
+  function width(p) { return p.turns < 2 && p.loops < 1 ? NaN : p.rmax - p.rmin; }      // після повного обходу
+
+  // ---------- малювання ----------
+  function fs(w) { return w > 700 ? 15 : 13; }
+  function ttl(w, full, brief) { return w > 480 ? full : brief; }
+  function col(p) { return p.sg > 0 ? C.ion : C.ele; }
+
+  function drawPol(ctx, w, h) {
+    var f = fs(w), k = Math.min((w - 24) / 2.3, (h - 76) / 2.1), cx = w / 2, cy = 28 + (h - 76) / 2;
+    var m = { l: 0, r: w, t: 0, b: h, X: function (x) { return cx + k * x; }, Y: function (z) { return cy - k * z; } };
+    // тінь пропорційна B: сильніше ліворуч, де вісь тора
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, k, 0, TAU); ctx.clip();
+    for (var i = 0; i < 40; i++) {
+      var x = -1 + 2 * i / 40, b = 1 / (1 + P.ea * (x + 0.025)), b0 = 1 / (1 + P.ea), b1 = 1 / (1 - P.ea);
+      ctx.fillStyle = PSim.alpha(C.accent, 0.03 + 0.2 * (b - b0) / (b1 - b0)); ctx.fillRect(m.X(x), cy - k, k / 20 + 0.5, 2 * k);
+    }
+    ctx.restore();
+    ctx.lineWidth = 1;
+    [0.2, 0.4, 0.6, 0.8].forEach(function (r) { ctx.beginPath(); ctx.arc(cx, cy, k * r, 0, TAU); ctx.strokeStyle = PSim.alpha(C.muted, 0.5); ctx.setLineDash(P.twist ? [] : [2, 5]); ctx.stroke(); });
+    ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.arc(cx, cy, k * P.r0, 0, TAU); ctx.strokeStyle = C.fg; ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(cx, cy, k, 0, TAU); ctx.lineWidth = 3; ctx.strokeStyle = C.ax; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(m.X(-1), cy); ctx.lineTo(m.X(1), cy); ctx.lineWidth = 1; ctx.strokeStyle = C.muted; ctx.setLineDash([2, 4]); ctx.stroke(); ctx.setLineDash([]);
+    parts.forEach(function (p) {
+      PSim.trail(ctx, m, p.tr, 0, 1, { color: col(p), width: 2.2, dash: p.sg > 0 ? [] : [8, 4] });
+      var px = m.X(p.y[0] - R0()), py = m.Y(p.y[1]), up = p.sg * 24;
+      ctx.strokeStyle = C.fg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py - up); ctx.lineTo(px - 4, py - up + 7 * p.sg); ctx.moveTo(px, py - up); ctx.lineTo(px + 4, py - up + 7 * p.sg); ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, TAU); ctx.fillStyle = col(p); ctx.fill(); ctx.strokeStyle = C.bg; ctx.lineWidth = 1.5; ctx.stroke();
+      PSim.label(ctx, p.sg > 0 ? 'іон' : 'електрон', px + 10, py + (p.sg > 0 ? 0 : 0), { size: f, color: col(p), bold: true });
+      if (p.lost) PSim.label(ctx, (p.sg > 0 ? 'іон' : 'електрон') + ' на стінці', cx, cy - p.sg * 22, { size: f + 1, bold: true, color: C.warn, align: 'center' });
+    });
+    PSim.label(ctx, ttl(w, 'Полоїдальний переріз: дрейфовий центр', 'Полоїдальний переріз'), 10, 14, { size: f, bold: true });
+    PSim.label(ctx, '← вісь тора, B сильніше', 10, h - 14, { size: f - 1 });
+    PSim.label(ctx, ttl(w, 'зовнішній бік, B слабше', 'B слабше'), w - 10, h - 14, { size: f - 1, align: 'right' });
+    PSim.label(ctx, 'стрілка — v_d', w - 12, 36, { size: f - 1, align: 'right' });
+  }
+
+  // Поле вздовж лінії та рівень відбиття: E = v∥²/2 + μB → v∥ = 0 при B = E/μ.
+  function drawWell(ctx, w, h) {
+    var f = fs(w), e = S.eps, b0 = 1 / (1 + e), hi = 1 / (1 - e), lv = b0 / (1 - P.xi * P.xi);
+    var y1 = Math.max(hi * 1.12, Math.min(lv * 1.08, hi * 1.45)), y0 = b0 - 0.12 * (y1 - b0);
+    var m = PSim.frame(ctx, { x: 0, y: 0, w: w, h: h }, { x0: -180, x1: 180, y0: y0, y1: y1, font: f, nx: 4,
+      xlabel: 'полоїдальний кут θ, ° (0 — зовні)', ylabel: 'B/B₀', title: ttl(w, 'Магнітне дзеркало вздовж силової лінії', 'B уздовж лінії') });
+    var th = ph.linspace(-180, 180, 181), b = th.map(function (t) { return 1 / (1 + e * Math.cos(t * Math.PI / 180)); });
+    PSim.clip(ctx, m);
+    if (P.twist) {
+      PSim.curve(ctx, m, th, b, { color: C.fg, width: 2.2 });
+      PSim.curve(ctx, m, [-180, 180], [lv, lv], { color: C.accent, width: 1.6, dash: [7, 4] });
+      parts.forEach(function (p) {
+        var t = p.th * 180 / Math.PI; t -= 360 * Math.round(t / 360);
+        var B = R0() / p.y[0];
+        ctx.beginPath(); ctx.arc(m.X(t), m.Y(B), 6, 0, TAU); ctx.fillStyle = col(p); ctx.fill(); ctx.strokeStyle = C.bg; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(m.X(t), m.Y(B)); ctx.lineTo(m.X(t), m.Y(lv)); ctx.strokeStyle = col(p); ctx.setLineDash([2, 3]); ctx.stroke(); ctx.setLineDash([]);
+      });
+    }
+    ctx.restore();
+    if (!P.twist) { PSim.label(ctx, 'Без закрутки лінія не обходить', (m.l + m.r) / 2, (m.t + m.b) / 2 - 10, { size: f, align: 'center' }); PSim.label(ctx, 'переріз: B на ній стале', (m.l + m.r) / 2, (m.t + m.b) / 2 + 10, { size: f, align: 'center' }); }
+    else if (lv <= y1) PSim.label(ctx, lv < hi ? 'відбиття: B = B_зовн/sin²θ₀' : 'рівень вищий за B_max: пролітна', (m.l + m.r) / 2, m.Y(lv) + (m.Y(lv) < m.t + 20 ? 13 : -11), { size: f - 1, color: C.accent, align: 'center' });
+    else PSim.label(ctx, 'рівень відбиття вище графіка: пролітна', (m.l + m.r) / 2, m.t + 13, { size: f - 1, color: C.accent, align: 'center' });
+  }
+
+  function drawVel(ctx, w, h) {
+    var f = fs(w), Wi = w - 64, Hi = h - 62, k = Math.max(2.3 / Wi, 1.15 / Hi);
+    var m = PSim.frame(ctx, { x: 0, y: 0, w: w, h: h }, { x0: -Wi * k / 2, x1: Wi * k / 2, y0: 0, y1: Hi * k, font: f, xlabel: 'v∥/v', ylabel: 'v⊥/v',
+      title: ttl(w, 'Площина швидкостей на зовнішньому боці', 'Площина швидкостей') });
+    PSim.clip(ctx, m);
+    var ox = m.X(0), oy = m.Y(0), pr = m.X(1) - ox;
+    if (P.twist) {
+      var a = Math.acos(Math.sqrt(2 * S.eps / (1 + S.eps)));
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.arc(ox, oy, 1.08 * pr, -(Math.PI - a), -a); ctx.closePath();
+      ctx.fillStyle = PSim.alpha(C.c3, 0.18); ctx.fill(); ctx.setLineDash([5, 3]); ctx.strokeStyle = C.c3; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.beginPath(); ctx.arc(ox, oy, pr, -Math.PI, 0); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.restore();
+    // швидкість, приведена до зовнішнього боку, — стала точка; поточна — рухома
+    var v0 = [P.xi, Math.sqrt(1 - P.xi * P.xi)];
+    ctx.beginPath(); ctx.arc(m.X(v0[0]), m.Y(v0[1]), 7, 0, TAU); ctx.strokeStyle = C.fg; ctx.lineWidth = 2; ctx.stroke();
+    parts.forEach(function (p) {
+      var vp = Math.sqrt(Math.max(0, 2 * S.mu * R0() / p.y[0]));
+      ctx.beginPath(); ctx.arc(m.X(p.y[2]), m.Y(vp), 4.5, 0, TAU); ctx.fillStyle = col(p); ctx.fill();
+    });
+    if (P.twist) PSim.label(ctx, 'захоплені', ox, m.Y(0.55), { size: f, color: C.c3, align: 'center', bold: true });
+    PSim.label(ctx, '○ старт, ● зараз', m.l + 6, m.t + 12, { size: f - 1 });
+  }
+
+  // ---------- величини ----------
+  var set = PSim.readout('#s-out', [
+    ['k', 'частинка'], ['th', 'прогноз за §9.8'], ['ft', 'частка захоплених f<sub>t</sub>'], ['lim', 'межа |v<sub>∥</sub>|/v'],
+    ['nb', 'відбиттів'], ['db', 'ширина орбіти Δ/a'], ['de', 'оцінка (9.4): qr<sub>L</sub>/(a√ε)'], ['rl', 'r<sub>L</sub>/a'], ['err', 'похибка інтегралів руху']
+  ]);
+  function updateOut() {
+    var p = parts[0], e = S.eps, lim = Math.sqrt(2 * e / (1 + e)), tr = trappedTheory();
+    if (!p) return;
+    set('k', p.lost ? 'на стінці' : !P.twist ? 'дрейфує до стінки' : p.turns ? 'захоплена' : p.loops ? 'пролітна' : '…', p.lost || !P.twist ? 'bad' : 'good');
+    set('th', !P.twist ? 'не утримується' : tr ? 'захоплена' : 'пролітна');
+    set('ft', P.twist ? fmt(lim, 2) : '—'); set('lim', P.twist ? fmt(lim, 2) : '—');
+    set('nb', String(p.turns));
+    var d = width(p); set('db', P.twist && d === d ? fmt(d, 2) : '—');
+    set('de', P.twist ? fmt(P.q * P.rho / Math.sqrt(e), 2) : '—'); set('rl', fmt(P.rho, 2)); set('err', fmt(p.err, 1));
+  }
+
+  // ---------- збирання ----------
+  var views = [PSim.canvas('#v-pol', drawPol), PSim.canvas('#v-well', drawWell), PSim.canvas('#v-vel', drawVel)];
+  function draw() { views.forEach(function (v) { v.redraw(); }); updateOut(); }
+  var loop = PSim.loop('#s-loop', { step: step, draw: draw, reset: reset, steps: function () { return P.spf; } });
+  var base = { q: 2, r0: 0.6, rho: 0.02, ion: true, ele: false, twist: true };
+  var pre = PSim.presets('#s-pre', [
+    { name: 'Без закрутки', values: { twist: false, xi: 0.45, ele: true, r0: 0.3 } },
+    { name: 'Пролітна', values: { xi: 0.8 } },
+    { name: 'Захоплена: банан', values: { xi: 0.4 } },
+    { name: 'Біля межі', values: { xi: 0.53 }, note: 'v∥ трохи менша за межу захоплення' },
+    { name: 'Іон і електрон', values: { xi: 0.4, ele: true }, note: 'Той самий старт, дрейфи протилежні: банани по різні боки поверхні' }
+  ], function (v) { Object.assign(P, base, v); ctl.sync(); reset(); draw(); loop.start(); });
+  var ctl = PSim.controls('#s-ctl', [
+    { key: 'twist', label: 'поле закручене (є B<sub>θ</sub>)', type: 'check' },
+    { key: 'xi', label: 'Початкова v<sub>∥</sub>/v (зовнішній бік)', min: -0.95, max: 0.95, step: 0.01 },
+    { key: 'q', label: 'Запас стійкості q', min: 1, max: 5, step: 0.1 },
+    { key: 'r0', label: 'Початковий радіус r/a', min: 0.1, max: 0.9, step: 0.01 },
+    { key: 'rho', label: 'Ларморівський радіус r<sub>L</sub>/a', min: 0.002, max: 0.05, step: 0.001 },
+    { key: 'ea', label: 'Обернене аспектне відношення a/R<sub>0</sub>', min: 0.1, max: 0.5, step: 0.01 },
+    { key: 'ele', label: 'показати електрон', type: 'check' },
+    { key: 'spf', label: 'Кроків за кадр', min: 1, max: 20, step: 1 }
+  ], P, function (key) { if (key === 'spf') return; pre.mark(-1); reset(); draw(); });
+
+  window.SIM = { P: P, parts: function () { return parts; }, state: function () { return S; }, step: step, reset: reset, draw: draw, loop: loop, width: width };   // для перевірки ядра з консолі
+  Object.assign(P, base, { twist: false, xi: 0.45, ele: true, r0: 0.3 }); ctl.sync(); pre.mark(0);
+  reset(); draw();
+  loop.start();
+})();
+</script>
+</body>
+</html>

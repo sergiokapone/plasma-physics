@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Загасання Ландау</title>
+<script src="shared/theme.js"></script>
+<link rel="stylesheet" href="shared/sim.css">
+<script src="shared/sim.js"></script>
+<script src="shared/physics.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Загасання Ландау і нестійкість пучка</h1>
+  <span class="ref">Розд. 7, §7.8, ф-ли (7.28)–(7.31); розд. 8, §8.10</span>
+  <span id="theme-slot"></span>
+</header>
+<div id="app">
+  <div id="panel">
+    <section id="s-loop"></section>
+    <section><h2>Режими</h2><div id="s-pre"></div></section>
+    <section><h2>Параметри</h2><div id="s-ctl"></div></section>
+    <section><h2>Величини</h2><div id="s-out"></div></section>
+    <details class="observe" open><summary><h2>Що спостерігати</h2></summary>
+      <ol>
+        <li><b>Мала хвиля.</b> Зіткнень немає, а поле спадає експоненційно. Збурення <i class="m">δf</i> при цьому не зникає: його смуги нахиляються й тоншають (фазове перемішування), і внески різних швидкостей у густину заряду взаємно гасяться.</li>
+        <li><b>Довга хвиля.</b> Енергією з хвилею обмінюються лише частинки, які рухаються майже разом із нею. Тут <i class="m">v<sub>φ</sub> ≈ 4,2v<sub>Te</sub></i>, таких частинок дуже мало, і поле майже не загасає.</li>
+        <li><b>Сильна хвиля.</b> Коли <i class="m">ω<sub>b</sub> ≳ |γ|</i>, частинки захоплюються в яму хвилі й кружляють у ній (вихор між штриховими лініями). На <i class="m">F(v)</i> виникає плато, і загасання припиняється.</li>
+        <li><b>Пучок.</b> На висхідній ділянці <i class="m">F′(v<sub>φ</sub>) &gt; 0</i>, і та сама хвиля росте. Вона насичується, коли вихор розмиває пучок.</li>
+        <li><b>Формула і точний розв'язок.</b> Штрихова лінія — точний корінь (7.28), пунктир — наближення (7.31), виведене для <i class="m">kλ<sub>De</sub> ≪ 1</i>. При 0,3–0,4 воно завищує загасання приблизно в півтора раза.</li>
+      </ol>
+    </details>
+    <details class="note"><summary><h2>Модель і чисельна схема</h2></summary>
+      <p>Рівняння Власова–Пуассона для електронів в одному вимірі, іони — нерухомий фон. Один період хвилі (показано два), періодичні межі. Одиниці: час <i class="m">1/ω<sub>pe</sub></i>, довжина <i class="m">λ<sub>De</sub></i>, швидкість <i class="m">v<sub>Te</sub></i>.</p>
+      <p>Розщеплення Стренга, напівлагранжева схема з кубічною інтерполяцією, сітка 96 × 300, крок 0,1. Схема трохи розмиває найтонші смуги <i class="m">f</i>, тому повна енергія зберігається наближено (похибка в таблиці).</p>
+      <p>Розрахунок зупиняється при <i class="m">t = 150/ω<sub>pe</sub></i>: пізніше смуги <i class="m">f</i> стають тоншими за крок сітки, і поле хибно «відроджується».</p>
+      <p>Початкове збурення — хвиля, що біжить праворуч: збурення концентрації <i class="m">δn/n = α cos kx</i> і відповідний відгук електронів на її поле. Точки — пробні електрони, що не впливають на поле: суцільні спершу повільніші за хвилю, порожні — швидші.</p>
+      <p>Точний корінь <i class="m">ε(ω, k) = 0</i> знайдено методом Ньютона через плазмову дисперсійну функцію <i class="m">Z(ζ)</i>.</p>
+    </details>
+  </div>
+  <div id="stage" class="grid3">
+    <div class="view" id="v-phase"></div>
+    <div class="view" id="v-field"></div>
+    <div class="view" id="v-dist"></div>
+  </div>
+</div>
+<script>
+/* 1D1V Vlasov–Poisson. Одиниці: ω_pe = λ_De = v_Te = 1, заряд електрона −1: dv/dt = −E, dE/dx = 1 − n. */
+(function () {
+  var C = PSim.C, fmt = PSim.fmt, TAU = 2 * Math.PI;
+  var P = { k: 0.4, a: 1e-5, nb: 0, vb: 4.5, vtb: 0.5, spf: 2, view: 'df', field: true, tr: true };
+  var NX = 96, NV = 300, V0 = -6, V1 = 9, DV = (V1 - V0) / NV, DT = 0.1, NT = 36, TEND = 150;
+
+  // ---------- рівноважний розподіл ----------
+  function gauss(v, s) { return Math.exp(-v * v / (2 * s * s)) / (s * Math.sqrt(TAU)); }
+  function F0(v) { return (1 - P.nb) * gauss(v, 1) + (P.nb > 0 ? P.nb * gauss(v - P.vb, P.vtb) : 0); }
+  function vAt(j) { return V0 + (j + 0.5) * DV; }
+
+  // ---------- плазмова дисперсійна функція ----------
+  // Функція Фаддєєвої w(z) за Вейдеманом (1994), N = 32; нижня півплощина — через w(z) = 2e^{−z²} − w(−z).
+  var WN = 32, WL = Math.sqrt(WN / Math.SQRT2), WA = (function () {
+    var M = 2 * WN, M2 = 2 * M, f = [0], a = [], j, n;
+    for (j = -M + 1; j < M; j++) { var t = WL * Math.tan(j * Math.PI / M2); f.push(Math.exp(-t * t) * (WL * WL + t * t)); }
+    for (n = 1; n <= WN; n++) {
+      var s = 0;
+      for (j = 0; j < M2; j++) s += f[j] * Math.cos(TAU * n * (j - M) / M2);
+      a.push(s / M2);
+    }
+    return a;
+  })();
+  function cm(a, b) { return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; }
+  function cd(a, b) { var d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }
+  function wofz(z) {
+    if (z[1] < 0) {
+      var m = wofz([-z[0], -z[1]]), e = Math.exp(z[1] * z[1] - z[0] * z[0]), ph = -2 * z[0] * z[1];
+      return [2 * e * Math.cos(ph) - m[0], 2 * e * Math.sin(ph) - m[1]];
+    }
+    var den = [WL + z[1], -z[0]], Z = cd([WL - z[1], z[0]], den), p = [0, 0];
+    for (var n = WN - 1; n >= 0; n--) { p = cm(p, Z); p[0] += WA[n]; }
+    var q = cd([2 * p[0], 2 * p[1]], cm(den, den)), r = cd([1 / Math.sqrt(Math.PI), 0], den);
+    return [q[0] + r[0], q[1] + r[1]];
+  }
+  // 1 + ζZ(ζ), Z = i√π w(ζ)
+  function G(z) { var w = wofz(z), s = Math.sqrt(Math.PI), t = cm(z, [-s * w[1], s * w[0]]); return [1 + t[0], t[1]]; }
+  function eps(w, k) {
+    var a = G([w[0] / (k * Math.SQRT2), w[1] / (k * Math.SQRT2)]), c = (1 - P.nb) / (k * k), e = [1 + c * a[0], c * a[1]];
+    if (P.nb > 0) {
+      var s = P.vtb, b = G([(w[0] - k * P.vb) / (k * s * Math.SQRT2), w[1] / (k * s * Math.SQRT2)]), d = P.nb / (k * k * s * s);
+      e[0] += d * b[0]; e[1] += d * b[1];
+    }
+    return e;
+  }
+  function newton(w, k) {
+    for (var i = 0; i < 60; i++) {
+      var h = 1e-5, e = eps(w, k), e1 = eps([w[0] + h, w[1]], k), e0 = eps([w[0] - h, w[1]], k);
+      var d = cd(e, [(e1[0] - e0[0]) / (2 * h), (e1[1] - e0[1]) / (2 * h)]), L = Math.hypot(d[0], d[1]);
+      if (!isFinite(L)) return null;
+      if (L > 0.2) { d[0] *= 0.2 / L; d[1] *= 0.2 / L; }
+      w = [w[0] - d[0], w[1] - d[1]];
+      if (L < 1e-10) return Math.hypot.apply(null, eps(w, k)) < 1e-7 ? w : null;
+    }
+    return null;
+  }
+  // Найменш загасна (або найшвидше зростаюча) мода, що біжить праворуч.
+  function solveRoot(k) {
+    var best = null, guesses = [Math.sqrt(1 + 3 * k * k)];
+    if (P.nb > 0) for (var v = 1.5; v < P.vb + 1.5; v += 0.5) guesses.push(k * v);
+    guesses.forEach(function (w) {
+      [0.1, -0.05].forEach(function (g) {
+        var r = newton([w, g], k);
+        if (r && r[0] > 0.2 * k && (!best || r[1] > best[1] + 1e-9)) best = r;
+      });
+    });
+    return best || [Math.sqrt(1 + 3 * k * k), 0];
+  }
+  function gBook(k) { return -Math.sqrt(Math.PI / 8) / (k * k * k) * Math.exp(-1 / (2 * k * k) - 1.5); }
+
+  // ---------- стан ----------
+  var f = new Float64Array(NX * NV), g = new Float64Array(NX * NV), E = new Float64Array(NX), rho = new Float64Array(NX);
+  var Finit = new Float64Array(NV), Fav = new Float64Array(NV), pad = new Float64Array(NX + 4), col = new Float64Array(NV + 8);
+  var H = PSim.Ring(6000, 3), S = {}, tr = [];
+
+  function w4(a) { return [-a * (a - 1) * (a - 2) / 6, (a + 1) * (a - 1) * (a - 2) / 2, -(a + 1) * a * (a - 2) / 2, (a + 1) * a * (a - 1) / 6]; }
+
+  function advX(h) {
+    for (var j = 0; j < NV; j++) {
+      var s = -vAt(j) * h / S.dx, fl = Math.floor(s), c = w4(s - fl), o = j * NX, i;
+      var b = ((fl - 1) % NX + NX) % NX;
+      for (i = 0; i < NX + 4; i++) pad[i] = f[o + (b + i) % NX];
+      for (i = 0; i < NX; i++) g[o + i] = c[0] * pad[i] + c[1] * pad[i + 1] + c[2] * pad[i + 2] + c[3] * pad[i + 3];
+    }
+    var t = f; f = g; g = t;
+  }
+  function advV(h) { // dv/dt = −E, тож f(v, t+h) = f(v + E h, t)
+    for (var i = 0; i < NX; i++) {
+      var s = E[i] * h / DV, fl = Math.floor(s), c = w4(s - fl), j;
+      for (j = 0; j < NV; j++) {
+        var q = j + fl, r = 0;
+        for (var m = 0; m < 4; m++) { var p = q - 1 + m; if (p >= 0 && p < NV) r += c[m] * f[p * NX + i]; }
+        g[j * NX + i] = r;
+      }
+    }
+    var t = f; f = g; g = t;
+  }
+  function solveE() {
+    var i, j, m = 0;
+    for (i = 0; i < NX; i++) rho[i] = 0;
+    for (j = 0; j < NV; j++) { var o = j * NX; for (i = 0; i < NX; i++) rho[i] += f[o + i]; }
+    for (i = 0; i < NX; i++) { rho[i] = 1 - rho[i] * DV; m += rho[i]; }
+    m /= NX;
+    // Перша й вищі гармоніки: інтегруємо Пуассона трапеціями, далі віднімаємо середнє поле.
+    E[0] = 0; var me = 0;
+    for (i = 1; i < NX; i++) { E[i] = E[i - 1] + 0.5 * S.dx * (rho[i - 1] + rho[i] - 2 * m); me += E[i]; }
+    me /= NX;
+    var c = 0, s = 0, e2 = 0;
+    for (i = 0; i < NX; i++) {
+      E[i] -= me; e2 += E[i] * E[i];
+      c += E[i] * Math.cos(TAU * i / NX); s += E[i] * Math.sin(TAU * i / NX);
+    }
+    S.ec = 2 * c / NX; S.es = 2 * s / NX; S.Ea = Math.hypot(S.ec, S.es); S.WE = 0.5 * e2 / NX;
+  }
+  function kinetic() {
+    var K = 0, N = 0;
+    for (var j = 0; j < NV; j++) {
+      var o = j * NX, s = 0, v = vAt(j);
+      for (var i = 0; i < NX; i++) s += f[o + i];
+      Fav[j] = s / NX; K += 0.5 * v * v * Fav[j] * DV; N += Fav[j] * DV;
+    }
+    S.K = K; S.N = N;
+  }
+
+  /* Лінійний відгук δf/F0 = Re[(c + i s)e^{ikx}] ∝ (F0'/F0)/(ω/k − v), нормований на δn/n = α.
+     Для зростаючої моди це точна власна мода; для загасної 1/(1 − v/vφ) розкладено до v³, бо резонансу на початку ще немає. */
+  function response() {
+    var c = new Float64Array(NV), s = new Float64Array(NV), nr = 0, ni = 0, j, x = 1 / S.vph;
+    for (j = 0; j < NV; j++) {
+      var v = vAt(j), F = F0(v), h = 1e-4, L = (F0(v + h) - F0(v - h)) / (2 * h * Math.max(F, 1e-300)), a;
+      if (S.root[1] > 0) a = cd([-L, 0], [S.vph - v, S.root[1] / P.k]);
+      else { var u = v * x; a = [-L * (1 + u + u * u + u * u * u), 0]; }
+      c[j] = a[0]; s[j] = a[1]; nr += a[0] * F * DV; ni += a[1] * F * DV;
+    }
+    for (j = 0; j < NV; j++) { var q = cd([P.a * c[j], P.a * s[j]], [nr, ni]); c[j] = q[0]; s[j] = q[1]; }
+    return { c: c, s: s };
+  }
+
+  function reset() {
+    S = { t: 0, dx: TAU / P.k / NX, n: 0, ph: 0, phPrev: null };
+    S.root = solveRoot(P.k); S.vph = S.root[0] / P.k;
+    var i, j, d = response();
+    for (j = 0; j < NV; j++) {
+      Finit[j] = F0(vAt(j));
+      // tanh: f лишається додатною і для великих амплітуд
+      for (i = 0; i < NX; i++) { var p = TAU * i / NX; f[j * NX + i] = Finit[j] * (1 + Math.tanh(d.c[j] * Math.cos(p) - d.s[j] * Math.sin(p))); }
+    }
+    solveE(); kinetic(); S.W0 = S.K + S.WE;
+    H.clear(); pushH();
+    tr = [];
+    for (i = 0; i < NT; i++) {
+      var slow = i % 2 === 0, x = TAU / P.k * (i + 0.5) / NT;
+      tr.push({ x: x, v: S.vph + (slow ? -1 : 1) * (0.25 + 0.5 * ((i * 7) % 5) / 5), slow: slow });
+    }
+  }
+  function pushH() {
+    var ph = Math.atan2(-S.es, S.ec);           // E ≈ Ea cos(kx + ph), біжуча хвиля: ph = −ωt
+    if (S.phPrev !== null) { var d = ph - S.phPrev; d -= TAU * Math.round(d / TAU); S.ph += d; }
+    S.phPrev = ph;
+    H.push(S.t, Math.max(S.Ea, 1e-14), S.ph);
+  }
+  function Eat(x) {
+    var u = x / S.dx, i = Math.floor(u), a = u - i; i = ((i % NX) + NX) % NX;
+    return E[i] * (1 - a) + E[(i + 1) % NX] * a;
+  }
+  function step(n) {
+    if (S.t > TEND - DT / 2) reset();            // «Старт» після кінця розрахунку повторює його
+    for (var m = 0; m < n; m++) {
+      var i;
+      if (S.t > TEND - DT / 2) { loop.pause(); return; }
+      advX(DT / 2);
+      for (i = 0; i < NT; i++) tr[i].x += tr[i].v * DT / 2;
+      solveE();
+      if (P.field) { advV(DT); for (i = 0; i < NT; i++) tr[i].v -= Eat(tr[i].x) * DT; }
+      S.t += DT / 2; S.n++; pushH(); S.t += DT / 2;
+      advX(DT / 2);
+      for (i = 0; i < NT; i++) tr[i].x += tr[i].v * DT / 2;
+    }
+  }
+
+  // γ і ω за останні W одиниць часу. Спершу усереднення за пів періоду хвилі: воно прибирає биття із залишком зустрічної хвилі.
+  function measure(W) {
+    var n = H.len, q = Math.max(1, Math.round(Math.PI / S.root[0] / DT)), M = Math.round(W / DT);
+    if (n < q + M + 30) return null;
+    function avg(e) { var y = 0, p = 0; for (var m = e - q; m < e; m++) { y += Math.log(H.get(1, m)); p += H.get(2, m); } return [y / q, p / q]; }
+    var u = avg(n), v = avg(n - M);
+    return { g: (u[0] - v[0]) / (M * DT), w: -(u[1] - v[1]) / (M * DT) };
+  }
+
+  // ---------- малювання ----------
+  function fs(w) { return w > 700 ? 15 : 13; }
+  function ttl(w, full, brief) { return w > 480 ? full : brief; }      // короткий заголовок для вузького вікна
+  function rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  var off = document.createElement('canvas'), oc, img;
+  off.width = NX; off.height = NV; oc = off.getContext('2d'); img = oc.createImageData(NX, NV);
+
+  function paint() {
+    var bg = rgb(C.bg), a = rgb(C.c2), b = rgb(C.c1), q = rgb(C.accent), d = img.data, i, j, mx = 1e-30;
+    if (P.view === 'df') for (j = 0; j < NV; j++) for (i = 0; i < NX; i++) mx = Math.max(mx, Math.abs(f[j * NX + i] - Finit[j]));
+    else for (j = 0; j < NV; j++) mx = Math.max(mx, Finit[j]);
+    for (j = 0; j < NV; j++) for (i = 0; i < NX; i++) {
+      var o = ((NV - 1 - j) * NX + i) * 4, v, c;
+      if (P.view === 'df') { v = (f[j * NX + i] - Finit[j]) / mx; c = v > 0 ? a : b; v = Math.pow(Math.abs(v), 0.7); }
+      else { v = Math.pow(Math.max(0, f[j * NX + i]) / mx, 0.33); c = q; }
+      if (v > 1) v = 1;
+      d[o] = bg[0] + (c[0] - bg[0]) * v; d[o + 1] = bg[1] + (c[1] - bg[1]) * v; d[o + 2] = bg[2] + (c[2] - bg[2]) * v; d[o + 3] = 255;
+    }
+    oc.putImageData(img, 0, 0);
+  }
+
+  function drawPhase(ctx, w, h) {
+    var fz = fs(w), y0 = -4, y1 = P.nb > 0 ? 8 : 6.5;
+    var m = PSim.frame(ctx, { x: 0, y: 0, w: w, h: h }, { x0: 0, x1: 2, y0: y0, y1: y1, font: fz, grid: false,
+      xlabel: 'x/λ (два періоди хвилі)', ylabel: 'v/v_Te',
+      title: P.view === 'df' ? ttl(w, 'Фазова площина: збурення δf = f − F₀ (помаранчеве +, синє −)', 'δf = f − F₀ (помаранч. +, синє −)') : ttl(w, 'Фазова площина: f(x, v)', 'Розподіл f(x, v)') });
+    paint();
+    PSim.clip(ctx, m);
+    ctx.imageSmoothingEnabled = true;
+    var top = m.Y(V1), ht = m.Y(V0) - top, wd = (m.r - m.l) / 2;
+    ctx.drawImage(off, m.l, top, wd + 0.5, ht); ctx.drawImage(off, m.l + wd, top, wd + 0.5, ht);
+    // фазова швидкість і межі захоплення
+    PSim.curve(ctx, m, [0, 2], [S.vph, S.vph], { color: C.fg, width: 1.2, dash: [2, 4] });
+    var wb = Math.sqrt(P.k * S.Ea);
+    if (P.field && 2 * wb / P.k > 0.25) {
+      var xs = PSim.phys.linspace(0, 2, 161), ph = Math.atan2(-S.es, S.ec);
+      [1, -1].forEach(function (sg) {
+        PSim.curve(ctx, m, xs, xs.map(function (x) {
+          return S.vph + sg * Math.sqrt(Math.max(0, 2 * S.Ea / P.k * (1 - Math.sin(TAU * x + ph))));
+        }), { color: C.fg, width: 1.6, dash: [7, 4] });
+      });
+    }
+    if (P.tr) tr.forEach(function (p) {
+      var u = p.x * P.k / TAU; u -= 2 * Math.floor(u / 2);
+      ctx.beginPath(); ctx.arc(m.X(u), m.Y(p.v), 3.6, 0, TAU);
+      ctx.lineWidth = 1.6; ctx.strokeStyle = C.fg; ctx.fillStyle = p.slow ? C.fg : C.bg; ctx.fill(); ctx.stroke();
+    });
+    ctx.restore();
+    if (S.t > TEND - DT / 2) PSim.label(ctx, 'Кінець розрахунку: t = 150/ω_pe', (m.l + m.r) / 2, m.t + 16, { size: fz, bold: true, align: 'center' });
+    PSim.label(ctx, 'v_φ = ω/k', m.r - 6, m.Y(S.vph) - 4, { size: fz - 1, align: 'right', base: 'bottom' });
+  }
+
+  function drawField(ctx, w, h) {
+    var fz = fs(w), n = H.len, T = Math.max(40, n ? H.get(0, n - 1) * 1.03 : 40), E0 = H.get(1, 0);
+    var mm = H.minmax(1), hi = Math.pow(10, Math.ceil(Math.log10(mm[1] * 1.3))), lo = Math.pow(10, Math.floor(Math.log10(Math.max(mm[0], E0 * 1e-5))));
+    if (lo > hi / 100) lo = hi / 100;
+    var m = PSim.frame(ctx, { x: 0, y: 0, w: w, h: h }, { x0: 0, x1: T, y0: lo, y1: hi, logy: true, font: fz, padL: 58,
+      xlabel: 't·ω_pe', title: P.field ? ttl(w, 'Амплітуда поля хвилі |E| (лог. шкала)', 'Амплітуда |E|') : ttl(w, 'Поле густини заряду (на частинки не діє)', '|E| без дії на частинки') });
+    PSim.clip(ctx, m);
+    PSim.trail(ctx, m, H, 0, 1, { color: C.c1, width: 2.2 });
+    if (P.field) {
+      var t0 = 0, g1 = S.root[1];
+      PSim.curve(ctx, m, [t0, T], [E0, E0 * Math.exp(g1 * (T - t0))], { color: C.c2, width: 1.6, dash: [8, 5] });
+      if (P.nb === 0) PSim.curve(ctx, m, [t0, T], [E0, E0 * Math.exp(gBook(P.k) * (T - t0))], { color: C.c3, width: 1.6, dash: [2, 4] });
+    }
+    ctx.restore();
+    if (P.field) {
+      var right = S.root[1] > 0, x = right ? m.l + 8 : m.r - 6, al = right ? 'left' : 'right';
+      PSim.label(ctx, '– – точний корінь (7.28)', x, m.t + 12, { size: fz - 1, color: C.c2, align: al });
+      if (P.nb === 0) PSim.label(ctx, '··· формула (7.31)', x, m.t + 30, { size: fz - 1, color: C.c3, align: al });
+    }
+  }
+
+  function drawDist(ctx, w, h) {
+    var fz = fs(w), x1 = P.nb > 0 ? 8 : 6, lo = P.nb > 0 ? 1e-4 : 1e-5;
+    var m = PSim.frame(ctx, { x: 0, y: 0, w: w, h: h }, { x0: 0, x1: x1, y0: lo, y1: 1, logy: true, font: fz, padL: 58,
+      xlabel: 'v/v_Te', title: ttl(w, 'Розподіл F(v), усереднений за x (лог. шкала)', 'Середній F(v)') });
+    var xs = [], a = [], b = [];
+    for (var j = 0; j < NV; j++) { var v = vAt(j); if (v < -0.1) continue; xs.push(v); a.push(Finit[j]); b.push(Math.max(Fav[j], 1e-9)); }
+    PSim.clip(ctx, m);
+    PSim.curve(ctx, m, [S.vph, S.vph], [lo, 1], { color: C.muted, width: 1.3, dash: [2, 4] });
+    PSim.curve(ctx, m, xs, b, { color: C.accent, width: 2.4 });
+    PSim.curve(ctx, m, xs, a, { color: C.fg, width: 1.4, dash: [6, 4] });
+    ctx.restore();
+    PSim.label(ctx, 'v_φ', m.X(S.vph) + 4, m.t + 12, { size: fz - 1 });
+    PSim.label(ctx, '– – початковий', m.l + 8, m.b - 28, { size: fz - 1 });
+    PSim.label(ctx, '— зараз', m.l + 8, m.b - 11, { size: fz - 1, color: C.accent });
+  }
+
+  // ---------- величини ----------
+  var set = PSim.readout('#s-out', [
+    ['t', 't·ω<sub>pe</sub>'], ['vph', 'v<sub>φ</sub>/v<sub>Te</sub>'], ['w', 'ω/ω<sub>pe</sub>: вимір / точно'], ['g', 'γ/ω<sub>pe</sub>: вимір / точно'],
+    ['gb', 'γ/ω<sub>pe</sub> за (7.31)'], ['wb', 'ω<sub>b</sub>/|γ|'], ['st', 'режим'], ['dW', 'похибка повної енергії']
+  ]);
+  function updateOut() {
+    var m = measure(10), gt = S.root[1], wb = Math.sqrt(P.k * S.Ea), r = wb / Math.abs(gt);
+    set('t', fmt(S.t, 3));
+    set('vph', fmt(S.vph, 3));
+    set('w', (m && P.field ? fmt(m.w, 3) : '—') + ' / ' + fmt(S.root[0], 3));
+    set('g', (m && P.field ? fmt(m.g, 2) : '—') + ' / ' + fmt(gt, 2));
+    set('gb', P.nb === 0 ? fmt(gBook(P.k), 2) : 'лише для Максвелла');
+    set('wb', P.field ? fmt(r, 2) : '—');
+    if (!P.field) set('st', 'вільний розліт');
+    else if (gt > 0) set('st', r < 1 ? 'лінійний ріст' : 'насичення: захоплення', r < 1 ? 'bad' : '');
+    else set('st', r < 1 ? 'лінійне загасання' : 'захоплення частинок', r < 1 ? 'good' : 'bad');
+    set('dW', P.field ? fmt(100 * Math.abs((S.K + S.WE) / S.W0 - 1), 2) + ' %' : '—');
+  }
+
+  // ---------- збирання ----------
+  var views = [PSim.canvas('#v-phase', drawPhase), PSim.canvas('#v-field', drawField), PSim.canvas('#v-dist', drawDist)];
+  function draw() { kinetic(); views.forEach(function (v) { v.redraw(); }); updateOut(); }
+  var loop = PSim.loop('#s-loop', { step: step, draw: draw, reset: reset, steps: function () { return P.spf; } });
+
+  var base = { nb: 0, vb: 4.5, vtb: 0.5, field: true };
+  var pre = PSim.presets('#s-pre', [
+    { name: 'Мала хвиля', values: { k: 0.4, a: 1e-5, view: 'df' } },
+    { name: 'Довга хвиля', values: { k: 0.27, a: 1e-5, view: 'df' }, note: 'v_φ ≫ v_Te: резонансних частинок майже немає' },
+    { name: 'Сильна хвиля', values: { k: 0.4, a: 0.1, view: 'f' }, note: 'ω_b > |γ|: захоплення' },
+    { name: 'Пучок на хвості', values: { k: 0.3, a: 0.001, nb: 0.1, view: 'f' } },
+    { name: 'Без поля', values: { k: 0.4, a: 1e-5, field: false, view: 'df' }, note: 'Лише фазове перемішування вільних частинок' }
+  ], function (v) { Object.assign(P, base, v); ctl.sync(); reset(); draw(); loop.start(); });
+
+  var ctl = PSim.controls('#s-ctl', [
+    { key: 'k', label: 'Хвильове число kλ<sub>De</sub>', min: 0.2, max: 0.6, step: 0.01 },
+    { key: 'a', label: 'Початкова амплітуда α = δn/n', min: 1e-5, max: 0.2, log: true, fmt: function (x) { return fmt(x, 2); } },
+    { key: 'nb', label: 'Частка пучка n<sub>b</sub>/n', min: 0, max: 0.2, step: 0.01 },
+    { key: 'vb', label: 'Швидкість пучка v<sub>b</sub>/v<sub>Te</sub>', min: 3, max: 6, step: 0.1 },
+    { key: 'spf', label: 'Кроків за кадр', min: 1, max: 10, step: 1 },
+    { key: 'view', label: 'Фазова площина', type: 'select', options: [['df', 'збурення δf'], ['f', 'повний розподіл f']] },
+    { key: 'field', label: 'поле діє на частинки', type: 'check' },
+    { key: 'tr', label: 'пробні електрони', type: 'check' }
+  ], P, function (key) {
+    if (key === 'spf') return;
+    if (key === 'view' || key === 'tr') { draw(); return; }
+    pre.mark(-1); reset(); draw();
+  });
+
+  window.SIM = { P: P, H: H, state: function () { return S; }, step: step, reset: reset, draw: draw, loop: loop, solveRoot: solveRoot, gBook: gBook, measure: measure, kinetic: kinetic, ctl: ctl };
+  reset(); pre.mark(0); draw();
+  loop.start();
+})();
+</script>
+</body>
+</html>
