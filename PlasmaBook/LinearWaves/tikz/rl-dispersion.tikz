@@ -12,10 +12,14 @@
 		\addplot[very thick, red!70!black, domain=0.03:0.93, samples=100, variable=\w]
 			({\w*sqrt(1+1/(\w*(1-\w)))},{\w});
 		% R-mode, upper branch (omega > omega_R)
-		\addplot[very thick, red!70!black, domain=1.63:3.2, samples=100, variable=\w]
+		\addplot[very thick, red!70!black, domain=1.61804:1.80, samples=80, variable=\w]
+			({\w*sqrt(1-1/(\w*(\w-1)))},{\w});
+		\addplot[very thick, red!70!black, domain=1.80:3.2, samples=80, variable=\w]
 			({\w*sqrt(1-1/(\w*(\w-1)))},{\w});
 		% L-mode
-		\addplot[very thick, blue!70!black, domain=0.625:3.2, samples=100, variable=\w]
+		\addplot[very thick, blue!70!black, domain=0.61804:0.80, samples=80, variable=\w]
+			({\w*sqrt(1-1/(\w*(\w+1)))},{\w});
+		\addplot[very thick, blue!70!black, domain=0.80:3.2, samples=80, variable=\w]
 			({\w*sqrt(1-1/(\w*(\w+1)))},{\w});
 		% light line
 		\addplot[dashed, gray, domain=0:3.2] ({x},{x});
