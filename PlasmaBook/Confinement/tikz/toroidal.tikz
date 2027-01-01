@@ -16,5 +16,6 @@
 	% позначення
 	\draw[->, very thick, blue!70!black] (3,-3.2,0.5) -- ++(1.2,0,0) node[right, font=\footnotesize] {$B_\varphi$};
 	\draw[gray!70!black] (-3.375,0,0.65) -- (-4.2,0,2.4) node[above, font=\footnotesize, red!70!black, fill=white, inner sep=1pt] {гвинтова лінія};
-	\draw[->, very thick, green!45!black] (0,3,1.6) -- ++(0,0.1,0.9) node[above, font=\footnotesize] {$B_\theta$};
+	\draw[->, very thick, green!45!black, domain=-35:55, samples=30, variable=\t]
+		plot ({(3+1.2*cos(\t))*cos(20)}, {(3+1.2*cos(\t))*sin(20)}, {1.2*sin(\t)}) node[above right, font=\footnotesize] {$B_\theta$};
 \end{tikzpicture}
