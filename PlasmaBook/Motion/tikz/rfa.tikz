@@ -13,7 +13,7 @@
 	\draw[very thick] (2.3, 1.42) -- (2.3, 2.15);
 	\draw[thick] (2.3, 2.15) -- (8.3, 2.15);
 	\draw[thick] (2.3, 0.15) -- (8.3, 0.15);
-	\node[above, align=center] at (2.3, 2.20) {Вхідна\\діафрагма};
+	\node[above, align=center] at (1.95, 2.20) {Вхідна\\діафрагма};
 
 	% Сітка 1: відсікання електронів (\varphi_e < 0)
 	\draw[very thick, dashed, blue!75!black] (4.2, 0.25) -- (4.2, 2.05);
@@ -39,7 +39,7 @@
 	% Повільний іон: проходить сітку 1, відбивається від сітки 2
 	\draw[->, blue!60, thick, densely dashed] (1.0, 1.15) -- (5.55, 1.15)
 		.. controls (6.05, 1.15) and (6.05, 0.78) .. (5.55, 0.78) -- (4.65, 0.78);
-	\node[blue!65!black, below] at (5.2, 0.78) {повільні $i^+$};
+	\node[blue!65!black, below, font=\scriptsize, inner sep=1pt] at (5.2, 0.70) {повільні $i^+$};
 
 	% Швидкий іон: долає бар'єр \varphi і потрапляє на колектор
 	\draw[->, blue!80!black, very thick] (1.0, 1.32) -- (7.90, 1.32);
@@ -67,6 +67,6 @@
 
 	% Підписи рівнів потенціалу
 	\node[below, violet!80!black] at (4.2, -2.38) {$\varphi_e<0$ (відсікання $e^-$)};
-	\draw[<->, red!75!black, semithick] (6.45, -1.45) -- (6.45, -0.55)
-		node[pos=0.82, right=2pt, fill=white, inner sep=1pt] {$\varphi$ (змінний)};
+	\draw[<->, red!75!black, semithick] (6.45, -1.45) -- (6.45, -0.55);
+	\node[red!75!black, right, fill=white, inner sep=1pt] at (6.50, -0.36) {$\varphi$ (змінний)};
 \end{tikzpicture}

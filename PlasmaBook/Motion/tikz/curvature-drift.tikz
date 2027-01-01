@@ -10,7 +10,7 @@
 	\fill (0,0) circle (1.5pt) node[below] {центр кривини};
 	\draw[->, thick] (0,0) -- (0,2.4) node[pos=0.5, left] {$\vect R_c$};
 	% частинка
-	\node[circle, ball color=red!70, inner sep=2.2pt, text=white, font=\tiny] at (0,2.4) {$+$};
+	\node[circle, ball color=blue, inner sep=2.2pt, text=white, font=\tiny] at (0,2.4) {$+$};
 	% відцентрова сила
 	\draw[->, orange!80!black, very thick] (0,2.4) -- (0,3.35) node[above] {$\vect F_c$};
 	% B

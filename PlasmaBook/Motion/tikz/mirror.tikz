@@ -33,7 +33,7 @@
     \draw[->] (0,0) -- ++(1, 0.5) node[above, font=\footnotesize, fill=white, inner sep=1pt] {$\vect{v}$};
     \draw[densely dashed] (0,0.5) -- ++(1,0) -- ++(0,-0.5);
     \draw[] (0,0) ++(0.5, 0) arc[start angle=0, delta angle=atan(0.5), radius=0.5]
-        node[pos=0.5, right=1pt, font=\footnotesize] {$\theta_c$};
+        node[pos=0.5, right=1pt, font=\footnotesize] {$\theta$};
     \end{scope}
 
     % Траєкторія: рух до правої горловини (t=0..10, радіус зменшується) і відбиття назад (t=10..18.8, радіус симетрично зростає)
