@@ -3,7 +3,7 @@
     width=\linewidth-6.5mm, height=7cm,
     xmode=log,
     xlabel={$k\lambda_{De}$},
-    ylabel={$S(k)=L\langle|n_k|^2\rangle/n_0$},
+    ylabel={$S(k)=V\langle|n_k|^2\rangle/n_0$},
     xmin=0.2, xmax=10,
     ymin=0, ymax=1.15,
     samples=200,

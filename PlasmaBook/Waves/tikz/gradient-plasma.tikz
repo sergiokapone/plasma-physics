@@ -31,8 +31,8 @@
 		\fill[red!75!black] (\xcr, 1.80) circle (1.4pt);
 
 		% Позначки точок повороту на осі x
-		\node[below, font=\small, fill=white, inner sep=1pt] at (\xb, -0.05) {$x_{\mathrm{п2}}$};
-		\node[below, font=\small, fill=white, inner sep=1pt] at (\xa, -0.05) {$x_{\mathrm{п1}}$};
+		\node[below, font=\small, fill=white, inner sep=1pt] at (\xb, -0.05) {$x_{t2}$};
+		\node[below, font=\small, fill=white, inner sep=1pt] at (\xa, -0.05) {$x_{t1}$};
 		\node[below, font=\small, fill=white, inner sep=1pt] at (\xcr, -0.05) {$x_{\mathrm{кр}}$};
 	\end{scope}
 
@@ -46,9 +46,9 @@
 	\node[above right, font=\small] at (0.05, 2.72) {Градієнтна плазма};
 
 	% Вертикальні проєкції з верхнього графіка точно до точок повороту T_2, T_1, T_0
-	\draw[dotted, red!55!black] (\xb, 4.59) -- (\xb, 1.50);
-	\draw[dotted, red] (\xa, 5.21) -- (\xa, -0.60);
-	\draw[dotted, red!75!black] (\xcr, 5.80) -- (\xcr, -1.85);
+	\draw[dotted, red!55!black] (\xb, 4.59) -- (\xb, 4.00) (\xb, 2.65) -- (\xb, 1.50);
+	\draw[dotted, red] (\xa, 5.21) -- (\xa, 4.00) (\xa, 2.65) -- (\xa, -0.60);
+	\draw[dotted, red!75!black] (\xcr, 5.80) -- (\xcr, 4.00) (\xcr, 2.65) -- (\xcr, -1.85);
 
 	% Нормалі до межі розділу в точках входу променів
 	\draw[dashed, gray!70] (-1.25, 0.75) -- (0.55, 0.75);
@@ -62,7 +62,7 @@
 	\draw[thick, red!55!black, arrowpos={0.58}{0pt}{5pt}] (0, 2.25) -- (-0.95, 2.589);
 	% Кут падіння \theta_2 (візуально 19.6 deg)
 	\draw[red!55!black] (-0.65, 0.75) arc[start angle=180, end angle=199.6, radius=0.65];
-	\node[font=\small, red!55!black, left] at (-0.67, 0.62) {$\theta_2$};
+	\node[font=\small, red!55!black, left] at (-1.25, 0.60) {$\theta_2$};
 
 	% --- Промінь 1: помірний кут падіння \theta_1 (точка повороту T_1 = (2.15, -0.60)) ---
 	% yin = -1.35, hdy = 2*2.15*0.175 = 0.75 -> yt = -0.60, yout = 0.15
@@ -72,7 +72,7 @@
 	\draw[thick, red, arrowpos={0.58}{0pt}{5pt}] (0, 0.15) -- (-1.25, 0.369);
 	% Кут падіння \theta_1 (візуально 9.9 deg)
 	\draw[red] (-0.90, -1.35) arc[start angle=180, end angle=189.9, radius=0.90];
-	\node[font=\small, red, below left=-1pt] at (-0.90, -1.35) {$\theta_1$};
+	\node[font=\small, red, left] at (-1.33, -1.47) {$\theta_1$};
 
 	% --- Промінь 0: нормальне падіння \theta = 0 (точка повороту T_0 = (3.20, -1.85)) ---
 	\draw[thick, red!75!black, arrowpos={0.30}{0pt}{5pt}, arrowpos={0.75}{0pt}{5pt}] (-1.25, -1.85) -- (\xcr, -1.85);
@@ -81,5 +81,5 @@
 	% Точки повороту
 	\fill[red!55!black] (\xb, 1.50) circle (1.6pt) node[right=2pt, font=\small] {$T_2$};
 	\fill[red] (\xa, -0.60) circle (1.6pt) node[right=2pt, font=\small] {$T_1$};
-	\fill[red!75!black] (\xcr, -1.85) circle (1.6pt) node[below right=1pt, font=\small] {$T_0$};
+	\fill[red!75!black] (\xcr, -1.85) circle (1.6pt) node[right=2pt, font=\small] {$T_0$};
 \end{tikzpicture}

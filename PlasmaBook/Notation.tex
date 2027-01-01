@@ -67,6 +67,8 @@ $S$, $r_p$ & площа зонда; його характерний радіус
 Символ & Значення & Одиниця (СГС) & Де \\
 $\omega_{pe}$, $\omega_p$ & електронна плазмова частота $\sqrt{4\pi n_ee^2/m_e}$; часто $\omega_p\equiv\omega_{pe}$ & с$^{-1}$ & \eqref{eq:plasma-frequency} \\
 $\varepsilon$, $N$ & діелектрична проникність $1-\omega_p^2/\omega^2$; показник заломлення $\sqrt\varepsilon$ & --- & \eqref{eq:plasma-permittivity}, §\,\ref{sec:dispersion} \\
+$\chi$, $\sigma(\omega)$ & діелектрична сприйнятливість ($\vect P=\chi\vect E$); високочастотна провідність, без зіткнень $i\omega_p^2/(4\pi\omega)$ & ---; с$^{-1}$ & §\,\ref{sec:plasma-permittivity}, \eqref{eq:sigma-collisionless} \\
+$S(k)$ & статичний структурний фактор флуктуацій концентрації $V\langle|n_k|^2\rangle/n_0$ & --- & §\,\ref{sec:langmuir-waves} \\
 $v_{\mathrm{ф}}$, $v_{\mathrm{гр}}$ & фазова $\omega/k$ та групова $d\omega/dk$ швидкості & см/с & §\,\ref{sec:dispersion}\,(с.\,\pageref{sec:dispersion}) \\
 $\kappa$, $\kappa_0$, $\delta$ & декремент загасання вглиб плазми ($\text{см}^{-1}$); безрозмірне $\kappa c/\omega$; скін-довжина & см$^{-1}$; ---; см & §\,\ref{sec:dispersion}, \ref{sec:reflection} \\
 $n_{\mathrm{кр}}$ & критична концентрація $m_e\omega^2/(4\pi e^2)$, при якій $\omega=\omega_p$ & см$^{-3}$ & \eqref{eq:critical-density} \\
@@ -195,7 +197,7 @@ $\mathrm{Kn}$ & число Кнудсена $\lambda_{\mathrm{пр}}/L$ & --- & 
 	\item $L$~--- характерний масштаб плазми (наскрізь), оболонка Мак-Ілвайна (§\,\ref{sec:dipole}) і~елемент тензора Стікса (§\,\ref{sec:cold-magnetized});
 	\item $Q$~--- густина потоку енергії на~стінку (§\,\ref{sec:bohm-sheath}) і~коефіцієнт підсилення термоядерної плазми (розд.~\ref{sec:fusion});
 	\item $R_m$~--- дзеркальне відношення $B_{\max}/B_{\min}$ (§\,\ref{sec:magnetic-mirror}) і~магнітне число Рейнольдса (розд.~\ref{sec:mhd}, \ref{sec:plasma-scales});
-	\item $S$~--- площа зонда/котушки, елемент тензора Стікса (§\,\ref{sec:cold-magnetized}), число Лундквіста (§\,\ref{sec:reconnection}) і~астрофізичний $S$-фактор (§\,\ref{sec:gamow});
+	\item $S$~--- площа зонда/котушки, структурний фактор $S(k)$ (§\,\ref{sec:langmuir-waves}), елемент тензора Стікса (§\,\ref{sec:cold-magnetized}), число Лундквіста (§\,\ref{sec:reconnection}) і~астрофізичний $S$-фактор (§\,\ref{sec:gamow});
 	\item $\alpha$~--- ступінь іонізації (§\,\ref{sec:saha}), параметр Солпітера $1/(k\lambda_{De})$ (§\,\ref{sec:thomson}), стала тонкої структури (§\,\ref{sec:gamow}) і~коефіцієнт Таунсенда (§\,\ref{sec:townsend});
 	\item $\Gamma$~--- параметр зв'язку~\eqref{eq:Gamma}; з~індексом виду ($\Gamma_i$, $\Gamma_e$)~--- потік частинок;
 	\item $\gamma$~--- показник адіабати (у~\eqref{eq:deltaW} позначено $\gamma_{\mathrm{ad}}$), фактор Лоренца (розд.~\ref{sec:particle-motion}), інкремент/декремент $\operatorname{Im}\omega$ (розд.~\ref{sec:plasma-kinetic}--\ref{sec:instability}) і~коефіцієнт вторинної емісії (§\,\ref{sec:townsend});
@@ -206,7 +208,7 @@ $\mathrm{Kn}$ & число Кнудсена $\lambda_{\mathrm{пр}}/L$ & --- & 
 	\item $\mu$~--- хімічний потенціал (§\,\ref{sec:saha}), магнітний момент орбіти (§\,\ref{sec:magnetic-moment}) і~рухливість $\mu_s$ (§\,\ref{sec:ambipolar});
 	\item $q$~--- пробний заряд (розд.~\ref{sec:plasma-basics}), питома потужність джоулевих втрат (розд.~\ref{sec:plasma-collisions}) і~запас стійкості (розд.~\ref{sec:instability}--\ref{sec:magnetic-confinement});
 	\item $\rho$~--- густина заряду ($\rho_q$ у~розд.~\ref{sec:mhd}), на~відміну від масової густини $\rho_m$ (у~розд.~\ref{sec:fusion} $\rho R$);
-	\item $\sigma$~--- електропровідність (розд.~\ref{sec:plasma-collisions}, \ref{sec:mhd}), поверхнева густина заряду (§\,\ref{sec:debye-layer}) і~переріз реакції/розсіяння ($\sigma_{\mathrm{зіт}}, \sigma_T, \sigma_{iz}$);
-	\item $\chi$~--- безрозмірний потенціал (§\,\ref{sec:bohm-sheath}), магнітна сприйнятливість (§\,\ref{sec:magnetic-moment}) і~температуропровідність $\chi_\perp$ (розд.~\ref{sec:mhd});
+	\item $\sigma$~--- електропровідність (розд.~\ref{sec:plasma-waves}, \ref{sec:plasma-collisions}, \ref{sec:mhd}), поверхнева густина заряду (§\,\ref{sec:debye-layer}) і~переріз реакції/розсіяння ($\sigma_{\mathrm{зіт}}, \sigma_T, \sigma_{iz}$);
+	\item $\chi$~--- безрозмірний потенціал (§\,\ref{sec:bohm-sheath}), діелектрична (§\,\ref{sec:plasma-permittivity}) та~магнітна сприйнятливість (§\,\ref{sec:magnetic-moment}) і~температуропровідність $\chi_\perp$ (розд.~\ref{sec:mhd});
 	\item $\omega_b$~--- частота відбиття в~магнітній пастці (§\,\ref{sec:longitudinal-invariant}), баунс-частота захоплення хвилею (§\,\ref{sec:landau-damping}) і~плазмова частота пучка (§\,\ref{sec:two-stream}).
 \end{itemize}
