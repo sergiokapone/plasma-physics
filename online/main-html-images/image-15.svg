@@ -3387,7 +3387,7 @@
 <g style="fill:rgb(69.999695%,0%,0%);fill-opacity:1;">
   <use xlink:href="#glyph0-3" x="236.858" y="40.177"/>
 </g>
-<path style="fill:none;stroke-width:1.19553;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,69.999695%);stroke-opacity:1;stroke-miterlimit:10;" d="M 0 0 C 0 0 25.6 -.63 35.43 -1.42 C 45.27 -2.2 61.03 -3.41 70.86 -5.67 C 80.7 -7.93 97.94 -15.45 106.3 -17.72 C 114.66 -19.98 124.22 -19.02 131.1 -21.97 C 137.99 -24.92 148.53 -31.21 155.9 -38.98 C 163.28 -46.74 176.88 -67.14 184.25 -77.95 C 191.63 -88.77 209.06 -116.93 209.06 -116.93" transform="matrix(1,0,0,-1,20.401,31.777)"/>
+<path style="fill:none;stroke-width:1.19553;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,69.999695%);stroke-opacity:1;stroke-miterlimit:10;" d="M 0 0 C 0 0 30.23 -.79 42.52 -1.77 C 54.81 -2.75 76.29 -4.88 88.58 -7.09 C 100.87 -9.3 121.76 -13.78 131.1 -17.72 C 140.44 -21.65 148.53 -27.57 155.9 -35.43 C 163.28 -43.3 176.88 -63.1 184.25 -74.41 C 191.63 -85.72 209.06 -116.93 209.06 -116.93" transform="matrix(1,0,0,-1,20.401,31.777)"/>
 <path style="fill:none;stroke-width:0.39851;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-dasharray:2.9888,2.9888;stroke-miterlimit:10;" d="M131.1-127.56l0 141.73" transform="matrix(1,0,0,-1,20.401,31.777)"/>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
   <use xlink:href="#glyph1-7" x="55.859" y="21.297"/>
@@ -3464,7 +3464,7 @@
   <use xlink:href="#glyph1-23" x="169.987591" y="169.221"/>
 </g>
 </g>
-<path style="fill:none;stroke-width:0.39851;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-dasharray:0.39851,1.99254;stroke-miterlimit:10;" d="M0-17.72l106.3 0" transform="matrix(1,0,0,-1,20.401,31.777)"/>
+<path style="fill:none;stroke-width:0.39851;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-dasharray:0.39851,1.99254;stroke-miterlimit:10;" d="M0-17.72l131.1 0" transform="matrix(1,0,0,-1,20.401,31.777)"/>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
   <use xlink:href="#glyph2-3" x="-0.676" y="52.331"/>
 </g>
