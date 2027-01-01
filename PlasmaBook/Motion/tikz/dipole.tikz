@@ -26,14 +26,26 @@
 	\draw[red!45, thin] plot[smooth] coordinates {(2.167,1.218) (2.171,1.219) (2.175,1.221) (2.179,1.225) (2.183,1.229) (2.187,1.235) (2.190,1.241) (2.193,1.249) (2.196,1.258) (2.199,1.267) (2.200,1.278) (2.202,1.289) (2.202,1.301) (2.203,1.313) (2.202,1.326) (2.201,1.339) (2.199,1.352) (2.196,1.366) (2.193,1.379) (2.189,1.393) (2.184,1.406) (2.179,1.419) (2.172,1.432) (2.165,1.444) (2.158,1.456) (2.150,1.467) (2.141,1.477) (2.132,1.487) (2.122,1.496) (2.112,1.503) (2.101,1.510) (2.090,1.516) (2.079,1.520) (2.068,1.524) (2.056,1.526) (2.045,1.527) (2.037,1.528)};
 	\draw[red!45, thin] plot[smooth] coordinates {(1.919,1.252) (1.924,1.253) (1.928,1.255) (1.932,1.258) (1.936,1.262) (1.940,1.267) (1.943,1.272) (1.946,1.279) (1.949,1.287) (1.951,1.295) (1.952,1.304) (1.954,1.314) (1.954,1.324) (1.954,1.334) (1.954,1.345) (1.953,1.356) (1.951,1.367) (1.949,1.379) (1.946,1.390) (1.942,1.402) (1.938,1.413) (1.934,1.424) (1.929,1.434) (1.923,1.444) (1.917,1.454) (1.910,1.463) (1.903,1.471) (1.895,1.479) (1.888,1.486) (1.880,1.492) (1.871,1.497) (1.863,1.501) (1.854,1.504) (1.845,1.507) (1.836,1.508) (1.828,1.509) (1.822,1.508)};
 	\draw[red!45, thin] plot[smooth] coordinates {(1.790,1.256) (1.795,1.257) (1.800,1.259) (1.806,1.262) (1.811,1.265) (1.815,1.270) (1.820,1.276) (1.824,1.282) (1.828,1.289) (1.831,1.297) (1.834,1.305) (1.836,1.314) (1.838,1.323) (1.839,1.333) (1.840,1.343) (1.841,1.354) (1.840,1.364) (1.840,1.375) (1.838,1.385) (1.836,1.396) (1.834,1.406) (1.831,1.417) (1.828,1.426) (1.824,1.436) (1.820,1.445) (1.815,1.453) (1.810,1.461) (1.805,1.469) (1.799,1.475) (1.793,1.481) (1.787,1.486) (1.780,1.490) (1.774,1.493) (1.767,1.495) (1.761,1.497) (1.754,1.497) (1.750,1.497)};
-	% силові лінії диполя
-	\foreach \L in {1.8, 2.6, 3.6} {
+	% силові лінії диполя (від південного до північного географічного полюса: B вгору на екваторі)
+	\foreach \L in {1.8, 2.6} {
 		\pgfmathsetmacro{\lm}{acos(sqrt(1/\L))}
-		\draw[blue!50, thick] plot[domain=-\lm:\lm, samples=60, variable=\t]
+		\draw[blue!50, thick, decoration={markings, mark=at position 0.5 with {\arrow{latex}}}, postaction={decorate}]
+			plot[domain=-\lm:\lm, samples=60, variable=\t]
 			({\L*cos(\t)^3},{\L*cos(\t)^2*sin(\t)});
-		\draw[blue!50, thick] plot[domain=-\lm:\lm, samples=60, variable=\t]
+		\draw[blue!50, thick, decoration={markings, mark=at position 0.5 with {\arrow{latex}}}, postaction={decorate}]
+			plot[domain=-\lm:\lm, samples=60, variable=\t]
 			({-\L*cos(\t)^3},{\L*cos(\t)^2*sin(\t)});
 	}
+	\pgfmathsetmacro{\lmOuter}{acos(sqrt(1/3.6))}
+	\draw[blue!50, thick, decoration={markings,
+			mark=at position 0.10 with {\arrow{latex}},
+			mark=at position 0.90 with {\arrow{latex}}}, postaction={decorate}]
+		plot[domain=-\lmOuter:\lmOuter, samples=60, variable=\t]
+		({3.6*cos(\t)^3},{3.6*cos(\t)^2*sin(\t)});
+	\draw[blue!50, thick, decoration={markings, mark=at position 0.5 with {\arrow{latex}}}, postaction={decorate}]
+		plot[domain=-\lmOuter:\lmOuter, samples=60, variable=\t]
+		({-3.6*cos(\t)^3},{3.6*cos(\t)^2*sin(\t)});
+	\node[blue!70!black, font=\footnotesize, left] at (-3.65, 0.22) {$\vect B$};
 	% передня половина дрейфової оболонки зі стрілками (дрейф іонів)
 	\draw[orange!80!black, thick, decoration={markings,
 			mark=at position 0.2 with {\arrow{latex}},
@@ -64,5 +76,9 @@
 		{гвинтовий рух\\навколо силової лінії};
 	\draw[gray] (3.3,-0.29) -- (4.25,-0.95) node[right, text=black, font=\footnotesize, align=left]
 		{азимутальний дрейф:\\іони~--- на захід,\\електрони~--- на схід};
-	\node[font=\footnotesize] at (0,0.3) {Земля};
+	\node[font=\footnotesize] at (0,0) {Земля};
+	\node[font=\scriptsize, blue!60!black] at (0,0.68) {$S_{\text{магн}}$};
+	\node[font=\scriptsize, red!65!black] at (0,-0.68) {$N_{\text{магн}}$};
+	\node[font=\scriptsize, anchor=east] at (-0.08,1.22) {Пн};
+	\node[font=\scriptsize, anchor=east] at (-0.08,-1.22) {Пд};
 \end{tikzpicture}

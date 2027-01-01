@@ -12,6 +12,14 @@
 	$2\pi/\omega_c\approx2\times10^{-4}$~с, $\tau_b\approx0{,}4$~с, $\tau_d\approx15$~хв.
 	
 \end{Solution}
+\begin{Solution}{3.{4}}
+		(а)~Підсумовуючи $n_sq_s(\vect v_{\nabla B,s}+\vect v_{R,s})$ із~$\vect R_c\times\vect B/R_c^2=(\vect B\times\nabla B)/B$ у~вакуумному полі,
+	отримуємо $\vect j_{\mathrm{др}}=\dfrac{c(p_\perp+p_\parallel)}{B^3}(\vect B\times\nabla B)$.
+	(б)~Оскільки $\nabla\times\vect B=0$, маємо $\vect j_M=c\nabla(-p_\perp/B^2)\times\vect B=\dfrac{c\,\vect B\times\nabla p_\perp}{B^2}-\dfrac{2cp_\perp}{B^3}(\vect B\times\nabla B)$.
+	(в)~Сума дає $\vect j_\perp=\vect j_{\mathrm{др}}+\vect j_M=\dfrac{c\,\vect B\times\nabla p_\perp}{B^2}+\dfrac{c(p_\parallel-p_\perp)}{B^3}(\vect B\times\nabla B)$;
+	при $p_\perp=p_\parallel=p$ другий доданок скорочується, і~лишається $\vect j_\perp=c\,\vect B\times\nabla p/B^2$.
+	
+\end{Solution}
 \begin{Solution}{3.{5}}
 		$v_\perp$ стала, а~вихід настає за $v_\parallel/v_\perp=\cot\theta_c=2$, тобто коли $L$ зменшиться вдвічі:
 	$t\approx2{,}5\times10^8$~с ($\approx8$~років), $\mathcal E\approx2{,}5$~кеВ.
@@ -22,22 +30,39 @@
 	
 \end{Solution}
 \begin{Solution}{3.{7}}
-		$E=v_EB/c\approx33$~СГС $\approx10^4$~В/см; від сорту іонів не залежить.
+		$E=v_EB/c\approx0{,}67$~СГС $\approx200$~В/см; формула~\eqref{eq:ExB} потребує замагніченості ($r_L\ll L$):
+	електрони мають $r_{Le}\sim0{,}5$~мм $\ll L$, тоді як важкі іони $\mathrm{Xe}^+$ мають $r_{Li}\sim1$~м $\gg L$ і~практично не відхиляються полем $\vect B$.
 	
 \end{Solution}
 \begin{Solution}{3.{8}}
-		$\omega=2c\varphi_0/(Ba^2)\approx2\times10^6$~рад/с.
+		$E_r=-\partial_r\varphi=-2\varphi_0 r/a^2\propto r$, тому $\omega=2c\varphi_0/(Ba^2)\approx2{,}0\times10^5$~рад/с
+	не залежить від $r$ (обертання як твердого тіла); $\omega_{ci}(\mathrm H^+)\approx4{,}8\times10^7$~рад/с, тож $\omega/\omega_{ci}\approx4\times10^{-3}\ll1$.
 	
 \end{Solution}
 \begin{Solution}{3.{9}}
-		$v_d\approx2$~км/с, $t\approx1{,}5\times10^{-4}$~с.
+		$\omega_{ci}\approx9{,}6\times10^7~\mathrm{с}^{-1}$, $\omega/\omega_{ci}\approx0{,}066\ll1$;
+	$v_E=cE_0/B\approx1{,}5\times10^5$~см/с, $v_{\mathrm{pol},\max}=(\omega/\omega_{ci})v_E\approx9{,}8\times10^3$~см/с;
+	$\varepsilon_\perp=1+4\pi\rho_mc^2/B^2\approx950$, $v_A\approx9{,}7\times10^8$~см/с.
 	
 \end{Solution}
 \begin{Solution}{3.{10}}
-		$\omega_{ce}=2\pi\cdot126$~ГГц відповідає $B\approx4{,}5$~Тл, $R=R_0\cdot5/4{,}5\approx1{,}83$~м; точка зміщується до $R\approx2{,}0$~м.
+		$v_d\approx2$~км/с, $t\approx1{,}5\times10^{-4}$~с.
 	
 \end{Solution}
 \begin{Solution}{3.{11}}
+		$\omega_{ce}=2\pi\cdot126$~ГГц відповідає $B\approx4{,}5$~Тл, $R=R_0\cdot5/4{,}5\approx1{,}83$~м; точка зміщується до $R\approx2{,}0$~м.
+	
+\end{Solution}
+\begin{Solution}{3.{12}}
 		$T_i=20$~еВ.
+	
+\end{Solution}
+\begin{Solution}{3.{13}}
+		Алгоритм Боріса на кроці $\Delta t$: $\vect v^-=\vect v^n+\frac{q\Delta t}{2m}\vect E$, поворот із~$\vect t=\frac{q\Delta t}{2mc}\vect B$:
+	$\vect v'=\vect v^-+\vect v^-\times\vect t$, $\vect v^+=\vect v^-+\frac{2}{1+t^2}\vect v'\times\vect t$, далі $\vect v^{n+1}=\vect v^++\frac{q\Delta t}{2m}\vect E$
+	і~$\vect r^{n+1}=\vect r^n+\vect v^{n+1}\Delta t$. Метод точно зберігає кінетичну енергію при $\vect E=0$.
+	Очікувані результати: (а)~середня швидкість центра орбіти збігається з~$cE/B$ для обох знаків $q$;
+	(б)~при $r_L\ll L$ дрейф уздовж $\pm\hat{\vect y}$ відповідає~\eqref{eq:gradB-drift} із~протилежними знаками для $q>0$ та $q<0$;
+	(в)~при $\omega_c\Delta t\lesssim0{,}1$ відносні осциляції $\mu(t)$ не перевищують $\sim r_L/L$ без вікового дрейфу.
 	
 \end{Solution}

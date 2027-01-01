@@ -12,7 +12,7 @@
 		\draw[dashed] (axis cs:5.5,-6) -- (axis cs:5.5,1.2);
 		\node[font=\footnotesize, anchor=south west] at (axis cs:5.65,-5.8) {межа лінеаризації};
 		\node[font=\footnotesize, anchor=south] at (axis cs:0.8,-4.9) {шум};
-		\node[font=\footnotesize, anchor=east] at (axis cs:3.4,-2.6) {лінійний ріст $e^{\gamma t}$};
+		\node[font=\footnotesize, anchor=east] at (axis cs:3.4,-2.6) {лінійна стадія ($e^{\gamma t}$)};
 		\node[font=\footnotesize, anchor=south] at (axis cs:8.3,0.35) {насичення};
 	\end{axis}
 \end{tikzpicture}

@@ -1,21 +1,21 @@
 \begin{tikzpicture}[>=latex', scale=1.1]
-	% полоїдальний переріз: магнітні поверхні (зсунуті кола) та вісь
+	% полоїдальний переріз: магнітні поверхні зі зсувом Шафранова до зовнішньої сторони (B_min)
 	\foreach \rr in {0.7,1.4,2.1,2.8} {
-		\draw[blue!35, thick] (0.04*\rr*\rr,0) circle (\rr);
+		\draw[blue!35, thick] ({0.35*(1-(\rr/2.8)*(\rr/2.8))},0) circle (\rr);
 	}
-	\fill (0,0) circle (1.5pt);
+	\fill (0.35,0) circle (1.5pt);
 	\draw[dashed, gray] (-3.2,0) -- (3.4,0);
 	\node[font=\footnotesize, gray!50!black, anchor=west, align=left] at (3.45,0) {екваторіальна\\площина};
 	% напрямок зовнішньої області B_min / внутрішньої B_max
 	\node[font=\footnotesize, anchor=north] at (2.9,-2.9) {зовнішня сторона\ $B_{\min}$};
 	\node[font=\footnotesize, anchor=north] at (-2.3,-2.9) {внутрішня сторона\ $B_{\max}$};
-	% банановий (захоплений) орбіт
+	% бананова (захоплена) орбіта на поверхні r=2.1 (центр x_c = 0.153)
 	\draw[very thick, red!70!black, domain=0:360, samples=120, smooth, variable=\s]
-		plot ({(2.1+0.28*cos(\s))*cos(52*sin(\s))+0.04*2.1*2.1}, {(2.1+0.28*cos(\s))*sin(52*sin(\s))});
-	\draw[gray!70!black] (2.3,1.03) -- (3.2,1.6) node[right, font=\footnotesize, red!70!black] {банан};
-	% пролітна частинка
-	\draw[very thick, green!45!black, ->] (0.12,0) ++(-2.2,0) arc[start angle=180, end angle=500, radius=2.2];
+		plot ({(2.1+0.28*cos(\s))*cos(52*sin(\s))+0.153}, {(2.1+0.28*cos(\s))*sin(52*sin(\s))});
+	\draw[gray!70!black] (2.28,1.03) -- (3.2,1.6) node[right, font=\footnotesize, red!70!black] {банан};
+	% пролітна частинка (r=2.2, центр x_c = 0.134)
+	\draw[very thick, green!45!black, ->] (0.134,0) ++(-2.2,0) arc[start angle=180, end angle=500, radius=2.2];
 	\draw[gray!70!black] (-1.3,1.72) -- (-2.0,2.55) node[left, font=\footnotesize, green!45!black] {пролітна};
-	\draw[<->, thick] (2.15,-0.45) -- (2.55,-0.45);
-	\node[font=\footnotesize, anchor=north west] at (2.6,-0.35) {$\Delta_b$};
+	\draw[<->, thick] (1.97,-0.45) -- (2.53,-0.45);
+	\node[font=\footnotesize, anchor=north west] at (2.56,-0.35) {$\Delta_b$};
 \end{tikzpicture}

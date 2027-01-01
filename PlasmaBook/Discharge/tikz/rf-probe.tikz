@@ -1,0 +1,88 @@
+% Схема ВЧ-компенсованого зонда Ленгмюра з резонансними фільтрами й допоміжним електродом
+\begin{tikzpicture}[>=latex, font=\footnotesize]
+	% камера з ВЧ-плазмою
+	\fill[violet!12] (-0.35,0) rectangle (5.4,4.35);
+	\draw[very thick] (-0.35,0) rectangle (5.4,4.35);
+	\node[font=\scriptsize, violet!65!black, align=center, anchor=north west] at (-0.2,4.22) {ВЧ-плазма\\$V_p+\tilde V\cos\omega t$};
+	\node[font=\scriptsize, anchor=north west, gray!60!black] at (-0.2,0.45) {заземлена стінка};
+
+	% ізолятор зонда
+	\fill[gray!35] (2.4,2.05) rectangle (5.55,2.35);
+	\draw[gray!65!black] (2.4,2.05) rectangle (5.55,2.35);
+	% оголений кінчик зонда
+	\draw[line width=1.6pt, red!70!black] (1.35,2.2) -- (2.4,2.2);
+	\fill[red!70!black] (1.35,2.2) circle (0.06);
+	\node[font=\scriptsize, red!70!black, anchor=north] at (1.85,2.05) {зонд};
+
+	% центральний провідник усередині ізолятора
+	\draw[thick, red!70!black] (2.4,2.2) -- (6.5,2.2);
+
+	% допоміжний електрод великої площі (гільза навколо ізолятора)
+	\fill[blue!22] (2.85,2.35) rectangle (4.35,2.56);
+	\fill[blue!22] (2.85,1.84) rectangle (4.35,2.05);
+	\draw[thick, blue!70!black] (2.85,2.35) rectangle (4.35,2.56);
+	\draw[thick, blue!70!black] (2.85,1.84) rectangle (4.35,2.05);
+	\node[font=\scriptsize, blue!70!black, align=center, anchor=south] at (3.6,2.64) {допоміжний\\електрод};
+	\node[font=\scriptsize, gray!60!black, anchor=north] at (3.6,1.78) {ізолятор};
+
+	% відвід від допоміжного електрода через розділювальний конденсатор C_c до вузла зонда
+	\draw[thick, blue!70!black] (4.35,2.45) -- (4.7,2.45) -- (4.7,3.35) -- (5.95,3.35);
+	% конденсатор C_c
+	\draw[very thick, blue!70!black] (5.95,3.1) -- (5.95,3.6);
+	\draw[very thick, blue!70!black] (6.12,3.1) -- (6.12,3.6);
+	\node[font=\scriptsize, blue!70!black, above] at (6.04,3.62) {$C_c$};
+	\draw[thick, blue!70!black] (6.12,3.35) -- (6.5,3.35) -- (6.5,2.2);
+	\fill (6.5,2.2) circle (0.06);
+
+	% блок резонансних фільтрів (два паралельні LC-контури на f_0 і 2f_0)
+	\draw[dashed, orange!75!black, rounded corners=3pt, fill=orange!5] (6.9,1.45) rectangle (10.55,3.25);
+	\node[font=\scriptsize, orange!75!black, above] at (8.72,3.28) {резонансні фільтри (дроселі)};
+
+	% з'єднання до 1-го контуру
+	\draw[thick] (6.5,2.2) -- (7.15,2.2);
+	% 1-й паралельний контур (f_0)
+	\draw[thick] (7.15,2.2) -- (7.15,2.6) -- (7.3,2.6);
+	\draw[thick, decorate, decoration={coil, amplitude=2.5pt, segment length=3.8pt, aspect=0.6}] (7.3,2.6) -- (8.3,2.6);
+	\draw[thick] (8.3,2.6) -- (8.45,2.6) -- (8.45,2.2);
+	\draw[thick] (7.15,2.2) -- (7.15,1.85) -- (7.72,1.85);
+	\draw[very thick] (7.72,1.65) -- (7.72,2.05);
+	\draw[very thick] (7.88,1.65) -- (7.88,2.05);
+	\draw[thick] (7.88,1.85) -- (8.45,1.85) -- (8.45,2.2);
+	\fill (7.15,2.2) circle (0.045); \fill (8.45,2.2) circle (0.045);
+	\node[font=\scriptsize] at (7.8,2.98) {$f_0$};
+
+	% місток між контурами
+	\draw[thick] (8.45,2.2) -- (8.95,2.2);
+	% 2-й паралельний контур (2f_0)
+	\draw[thick] (8.95,2.2) -- (8.95,2.6) -- (9.1,2.6);
+	\draw[thick, decorate, decoration={coil, amplitude=2.5pt, segment length=3.8pt, aspect=0.6}] (9.1,2.6) -- (10.1,2.6);
+	\draw[thick] (10.1,2.6) -- (10.25,2.6) -- (10.25,2.2);
+	\draw[thick] (8.95,2.2) -- (8.95,1.85) -- (9.52,1.85);
+	\draw[very thick] (9.52,1.65) -- (9.52,2.05);
+	\draw[very thick] (9.68,1.65) -- (9.68,2.05);
+	\draw[thick] (9.68,1.85) -- (10.25,1.85) -- (10.25,2.2);
+	\fill (8.95,2.2) circle (0.045); \fill (10.25,2.2) circle (0.045);
+	\node[font=\scriptsize] at (9.6,2.98) {$2f_0$};
+
+	% зовнішнє коло: амперметр -> джерело розгортки V -> земля (стінка)
+	\draw[thick] (10.25,2.2) -- (11.15,2.2);
+	\draw[thick] (11.45,2.2) circle (0.3) node {A};
+	\node[font=\scriptsize, above] at (11.45,2.55) {$I$};
+	\draw[thick] (11.75,2.2) -- (12.3,2.2) -- (12.3,1.35);
+
+	% джерело змінної постійної напруги V
+	\draw[very thick] (12.02,1.35) -- (12.58,1.35);
+	\draw[very thick] (12.16,1.15) -- (12.44,1.15);
+	\draw[->, thick] (11.9,0.92) -- (12.68,1.58);
+	\node[font=\scriptsize, right] at (12.65,1.25) {$V$};
+
+	% повернення до заземленої стінки камери
+	\draw[thick] (12.3,1.15) -- (12.3,0.45) -- (5.4,0.45);
+	\fill (5.4,0.45) circle (0.06);
+
+	% знак заземлення
+	\draw[thick] (8.7,0.45) -- (8.7,0.1);
+	\draw[thick] (8.45,0.1) -- (8.95,0.1);
+	\draw[thick] (8.55,0.0) -- (8.85,0.0);
+	\draw[thick] (8.63,-0.1) -- (8.77,-0.1);
+\end{tikzpicture}

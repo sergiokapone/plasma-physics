@@ -36,7 +36,7 @@
 \node[red!70!black, font=\footnotesize, anchor=south] at (7,0.35) {$L$};
 \fill[red!70!black] (11,0) circle (1.6pt);
 \draw[red!70!black, thin] (11,0) -- (11,0.35);
-\node[red!70!black, font=\footnotesize, anchor=south] at (11,0.35) {$\lambda_{\rm пр}$};
+\node[red!70!black, font=\footnotesize, anchor=south] at (11,0.35) {$\lambda_{\mathrm{пр}}$};
 \end{scope}
 \begin{scope}[yshift=-3.6cm]
 \node[anchor=west, font=\small\bfseries] at (-0.3,1.7) {Частоти};

@@ -1,0 +1,72 @@
+\begin{tikzpicture}[scale=1.0, >=latex, font=\footnotesize]
+	% =========================================================
+	% 1. ВЕРХНЯ ЧАСТИНА: Схема аналізатора із гальмівним потенціалом (RFA)
+	% =========================================================
+	% Область плазми
+	\fill[orange!14] (0, 0.15) rectangle (2.3, 2.15);
+	\node[font=\small] at (1.1, 1.94) {Плазма};
+	\draw[->, blue!70!black, very thick] (0.30, 1.60) -- (1.65, 1.60)
+		node[right=2pt] {$\vect B$};
+
+	% Корпус аналізатора та вхідна діафрагма
+	\draw[very thick] (2.3, 0.15) -- (2.3, 0.88);
+	\draw[very thick] (2.3, 1.42) -- (2.3, 2.15);
+	\draw[thick] (2.3, 2.15) -- (8.3, 2.15);
+	\draw[thick] (2.3, 0.15) -- (8.3, 0.15);
+	\node[above, align=center] at (2.3, 2.20) {Вхідна\\діафрагма};
+
+	% Сітка 1: відсікання електронів (\varphi_e < 0)
+	\draw[very thick, dashed, blue!75!black] (4.2, 0.25) -- (4.2, 2.05);
+	\node[above, align=center, blue!75!black] at (4.2, 2.20) {Сітка~1\\($\varphi_e<0$)};
+
+	% Сітка 2: гальмівна / аналізувальна (\varphi > 0)
+	\draw[very thick, dashed, red!75!black] (6.2, 0.25) -- (6.2, 2.05);
+	\node[above, align=center, red!75!black] at (6.2, 2.20) {Сітка~2\\($\varphi>0$)};
+
+	% Колектор
+	\draw[line width=2.5pt, black!80] (8.0, 0.35) -- (8.0, 1.95);
+	\node[above] at (8.0, 2.20) {Колектор};
+	\draw[thick] (8.0, 1.15) -- (9.0, 1.15);
+	\node[draw, circle, thick, inner sep=2pt, fill=white] (amp) at (9.35, 1.15) {A};
+	\node[right=3pt] at (amp.east) {$I(\varphi)$};
+
+	% Траєкторії частинок
+	% Електрон: відбивається від сітки 1
+	\draw[->, red!75!black, thick] (1.0, 1.00) -- (3.55, 1.00)
+		.. controls (4.05, 1.00) and (4.05, 0.62) .. (3.55, 0.62) -- (2.65, 0.62);
+	\node[red!75!black, below] at (3.2, 0.62) {$e^-$};
+
+	% Повільний іон: проходить сітку 1, відбивається від сітки 2
+	\draw[->, blue!60, thick, densely dashed] (1.0, 1.15) -- (5.55, 1.15)
+		.. controls (6.05, 1.15) and (6.05, 0.78) .. (5.55, 0.78) -- (4.65, 0.78);
+	\node[blue!65!black, below] at (5.2, 0.78) {повільні $i^+$};
+
+	% Швидкий іон: долає бар'єр \varphi і потрапляє на колектор
+	\draw[->, blue!80!black, very thick] (1.0, 1.32) -- (7.90, 1.32);
+	\node[blue!80!black, above] at (7.1, 1.35) {$i^+$};
+
+	% =========================================================
+	% 2. НИЖНЯ ЧАСТИНА: Профіль потенціалу \varphi(z) уздовж осі
+	% =========================================================
+	% Пунктирні лінії вирівнювання
+	\draw[dotted, gray] (2.3, 0.15) -- (2.3, -1.55);
+	\draw[dotted, gray] (4.2, 0.25) -- (4.2, -2.45);
+	\draw[dotted, gray] (6.2, 0.25) -- (6.2, -0.55);
+	\draw[dotted, gray] (8.0, 0.35) -- (8.0, -1.70);
+
+	% Осі графіка потенціалу
+	\draw[->] (0.6, -2.55) -- (0.6, -0.25) node[left] {$\varphi(z)$};
+	\draw[->, dashed, gray!80] (0.5, -1.45) -- (8.7, -1.45) node[right, text=black] {$z$};
+	\node[left] at (0.55, -1.45) {$0$};
+
+	% Крива потенціалу
+	\draw[very thick, violet!80!black]
+		(0.6, -1.45) -- (2.3, -1.45) -- (4.2, -2.35) -- (6.2, -0.55) -- (8.0, -1.60);
+	\fill[violet!80!black] (4.2, -2.35) circle (1.5pt);
+	\fill[violet!80!black] (6.2, -0.55) circle (1.5pt);
+
+	% Підписи рівнів потенціалу
+	\node[below, violet!80!black] at (4.2, -2.38) {$\varphi_e<0$ (відсікання $e^-$)};
+	\draw[<->, red!75!black, semithick] (6.45, -1.45) -- (6.45, -0.55)
+		node[pos=0.82, right=2pt, fill=white, inner sep=1pt] {$\varphi$ (змінний)};
+\end{tikzpicture}

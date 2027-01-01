@@ -6,7 +6,7 @@
 		every axis x label/.style={at={(current axis.right of origin)},anchor=west},
 		every axis y label/.style={at={(current axis.north west)},above=2mm},
 		xtick=\empty, ytick=\empty, clip=true]
-		% смуга нестійкості (gamma > 0 при k1<k<k2), решта -- затухання
+		% смуга нестійкості (gamma > 0 при k1<k<k2), решта -- загасання
 		\addplot[draw=none, fill=red!12, domain=0.734:2.466, samples=60] {1.0*(1-((x-1.6)/1.0)^2)-0.25} \closedcycle;
 		% дійсна частина
 		\addplot[very thick, blue!70!black, domain=0:3.2, samples=80] {0.8*x};
@@ -14,7 +14,7 @@
 		\addplot[dashed, gray, domain=0:3.2] {0};
 		\node[font=\footnotesize, blue!70!black, anchor=north west] at (axis cs:2.15,1.6) {$\omega_r(k)$ (хвиля)};
 		\node[font=\footnotesize, red!70!black] at (axis cs:1.6,0.33) {$\gamma>0$: нестійка};
-		\node[font=\footnotesize, red!70!black, anchor=west] at (axis cs:0.9,-0.85) {$\gamma<0$: затухаюча};
+		\node[font=\footnotesize, red!70!black, anchor=west] at (axis cs:0.9,-0.85) {$\gamma<0$: загасна};
 		\node[font=\footnotesize, red!70!black, anchor=west] at (axis cs:2.62,0.55) {$\gamma(k)$};
 	\end{axis}
 \end{tikzpicture}

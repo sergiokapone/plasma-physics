@@ -1,0 +1,77 @@
+% Вольт-амперна характеристика газового розряду V(lg I)
+\begin{tikzpicture}[>=latex, x=0.95cm, y=0.95cm, font=\footnotesize]
+	% фонові смуги режимів (x = lg(I/А) + 11, від 10^{-11} до 10^{2} А)
+	\fill[gray!8]    (0.0,0) rectangle (2.2,5.35);
+	\fill[yellow!12] (2.2,0) rectangle (5.0,5.35);
+	\fill[orange!10] (5.0,0) rectangle (6.8,5.35);
+	\fill[violet!10] (6.8,0) rectangle (9.0,5.35);
+	\fill[violet!20] (9.0,0) rectangle (10.7,5.35);
+	\fill[red!8]     (10.7,0) rectangle (11.4,5.35);
+	\fill[red!15]    (11.4,0) rectangle (13.0,5.35);
+
+	% вертикальні межі режимів
+	\foreach \x in {2.2, 5.0, 6.8, 9.0, 10.7, 11.4}
+		\draw[dashed, gray!55, thin] (\x,0) -- (\x,5.35);
+
+	% осі
+	\draw[->, thick] (0,0) -- (13.5,0) node[below right, font=\small] {$I$, А};
+	\draw[->, thick] (0,0) -- (0,5.7) node[left, font=\small] {$V$, В};
+
+	% позначки на осі струму (логарифмічна шкала)
+	\foreach \x/\lbl in {
+		1/10^{-10}, 3/10^{-8}, 5/10^{-6}, 7/10^{-4}, 9/10^{-2}, 11/10^{0}, 13/10^{2}%
+	}{
+		\draw (\x,0.08) -- (\x,-0.08) node[below, font=\scriptsize] {$\lbl$};
+	}
+	% позначки на осі напруги (схематично, ~100 В на одиницю y)
+	\foreach \y/\lbl in {1/100, 2/200, 3/300, 4/400}{
+		\draw (0.08,\y) -- (-0.08,\y) node[left, font=\scriptsize] {$\lbl$};
+	}
+
+	% опорні рівні V_b і V_c (підписи всередині графіка, без накладання на вісь)
+	\draw[dotted, red!60!black] (0,4.15) -- (5.0,4.15);
+	\node[below, font=\scriptsize, red!60!black] at (3.6,4.08) {$V_b$ (пробій)};
+	\draw[dotted, violet!65!black] (0,2.15) -- (7.0,2.15);
+	\node[above, font=\scriptsize, violet!65!black] at (7.9,2.22) {$V_c$};
+
+	% крива ВАХ:
+	% 1. несамостійний + насичення -> пробій
+	\draw[very thick, blue!70!black]
+		(0.0,0.05) .. controls (0.4,0.65) and (0.9,0.75) .. (1.4,0.85)
+		.. controls (1.85,1.05) and (2.05,3.7) .. (2.2,4.15)
+	% 2. темний таунсендівський розряд (плато при V_b)
+		-- (4.85,4.15) .. controls (4.95,4.15) and (5.0,4.08) .. (5.0,4.0);
+	% 3. піднормальний тліючий (перехідна спадна ділянка)
+	\draw[very thick, blue!70!black, dashed]
+		(5.0,4.0) .. controls (5.45,3.3) and (6.1,2.35) .. (6.8,2.15);
+	% 4. нормальний тліючий (плато V_c) -> 5. аномальний тліючий
+	\draw[very thick, blue!70!black]
+		(6.8,2.15) -- (9.0,2.15)
+		.. controls (9.65,2.25) and (10.25,3.45) .. (10.7,4.45);
+	% 6. перехід тліючий -> дуга
+	\draw[very thick, blue!70!black, dashed]
+		(10.7,4.45) .. controls (10.95,2.6) and (11.15,0.95) .. (11.4,0.48);
+	% 7. дуговий розряд (спадна гілка)
+	\draw[very thick, blue!70!black]
+		(11.4,0.48) .. controls (11.95,0.34) and (12.45,0.26) .. (13.0,0.22);
+
+	% ключові точки
+	\fill[red!70!black] (2.2,4.15) circle (1.8pt);
+	\fill[violet!70!black] (6.8,2.15) circle (1.8pt);
+	\fill[red!70!black] (11.4,0.48) circle (1.8pt);
+
+	% підписи режимів
+	\node[align=center, font=\tiny] at (1.1,4.9) {Несамо-\\стійний};
+	\node[align=center, font=\tiny] at (3.6,4.9) {Таунсендівський\\(темний)};
+	\node[align=center, font=\tiny] at (5.9,4.9) {Піднорм.\\тліючий};
+	\node[align=center, font=\tiny] at (7.9,4.9) {Нормальний\\тліючий};
+	\node[align=center, font=\tiny] at (9.85,4.9) {Аном.\\тліючий};
+	\node[align=center, font=\tiny] at (12.2,4.9) {Дуговий\\розряд};
+
+	% пояснювальні підписи біля кривої
+	\node[align=center, font=\scriptsize, gray!55!black] at (7.9,1.55) {$j/p^2=\mathrm{const}$};
+	\node[align=center, font=\scriptsize, red!65!black] at (12.2,1.15) {спадна гілка\\($\sim10$--$50$~В)};
+	\draw[->, thin, red!65!black] (12.1,0.85) -- (12.1,0.36);
+	\node[align=left, font=\scriptsize, red!65!black] at (12.05,2.75) {перехід\\у~дугу};
+	\draw[->, thin, red!65!black] (11.55,2.75) -- (11.05,2.45);
+\end{tikzpicture}

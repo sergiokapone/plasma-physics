@@ -12,12 +12,15 @@
     tdplot_main_coords]
         \coordinate (O) at (0,0,0);
         \coordinate (z) at (0,0,3);
-     		\coordinate (x) at (2,00);
-      		\coordinate (y) at (0,2,0);
+        \coordinate (x) at (2,0,0);
+        \coordinate (y) at (0,2,0);
 
        \draw[->] (O) -- (z) node[anchor=south] {$z$};
        \draw[->] (O) -- (x) node[anchor=south] {$x$};
        \draw[->] (O) -- (y) node[anchor=south] {$y$};
+
+       % Вектор однорідного магнітного поля B уздовж осі z
+       \draw[->, very thick, blue!70!black] (-1.7, -0.3, 0.5) -- (-1.7, -0.3, 2.3) node[right, font=\small] {$\vect{B}$};
 
        \draw[blue, thick, variable=\t, domain=0:6.1*pi, samples=150, ->] plot ({lmx(\t)}, {lmy(\t)}, {z(\t)});
 
@@ -26,14 +29,14 @@
 
        \node[circle, ball color=blue, inner sep=0pt, font=\tiny, text=white] (T) at ({lmx(\k)}, {lmy(\k)}, {z(\k)}) {$+$};
 
-       \draw[->, red] (T) -- ++({lmy(\k)}, {-lmx(\k)}, {0}) coordinate (A) node[below, text=black, font=\footnotesize] {$\vec{v}_\perp$};
+       \draw[->, red] (T) -- ++({lmy(\k)}, {-lmx(\k)}, {0}) coordinate (A) node[below, text=black, font=\footnotesize] {$\vect{v}_\perp$};
 
-       \draw[->, red] (T) -- ++({lmy(\k)}, {-lmx(\k)}, {0.3}) coordinate (B) node[above, text=black, font=\footnotesize] {$\vec{v}$};
+       \draw[->, red] (T) -- ++({lmy(\k)}, {-lmx(\k)}, {0.3}) coordinate (B) node[above, text=black, font=\footnotesize] {$\vect{v}$};
 
-       \draw[->, red] (T) -- ++(0, 0, 0.3) coordinate (C) node[above right=-3pt, text=black, font=\footnotesize] {$\vec{v}_\parallel$};
+       \draw[->, red] (T) -- ++(0, 0, 0.3) coordinate (C) node[above right=-3pt, text=black, font=\footnotesize] {$\vect{v}_\parallel$};
 
        \draw[densely dashed] (A) -- (B) -- (C);
 
-       \draw[canvas is xy plane at z={z(\k)}, ->, blue] (0,0) -- (T) node[above=-2pt, font=\footnotesize, pos=0.4] {$\vec\rho$};
+       \draw[canvas is xy plane at z={z(\k)}, ->, blue] (0,0) -- (T) node[above=-2pt, font=\footnotesize, pos=0.45] {$r_L$};
 
     \end{tikzpicture}

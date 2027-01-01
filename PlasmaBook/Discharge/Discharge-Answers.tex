@@ -1,28 +1,31 @@
 \protect \section *{Розділ~\ref *{sec:discharge}. \nameref *{sec:discharge}}
 \begin{Solution}{11.{1}}
-		$k_{iz}=C\bar v_e(\varepsilon_{iz}+2T_e)e^{-\varepsilon_{iz}/T_e}$; зростання приблизно в~$\approx6$ разів
-	(за апроксимацією з~розд.~\ref{sec:ionization-rate}~--- у~$\approx6{,}5$ раза).
+		$k_{iz}=C\bar v_e(\varepsilon_{iz}+2T_e)\mathrm{e}^{-\varepsilon_{iz}/T_e}$; зростання у~$19$ разів
+	(точніше~$18{,}8$ за~\eqref{eq:kiz}; за апроксимацією з~§\,\ref{sec:ionization-rate}~--- у~$23$ рази, точніше~$23{,}1$).
 	
 \end{Solution}
 \begin{Solution}{11.{2}}
-		$(pd)_{\min}=e\ln(1+1/\gamma)/A\approx0{,}84$~Торр$\,\cdot\,$см, $V_{\min}=B(pd)_{\min}\approx305$~В;
-	при $pd=76$~Торр$\,\cdot\,$см $V_b\approx4{,}6$~кВ.
+		$(pd)_{\min}=\mathrm{e}\ln(1+1/\gamma)/A\approx0{,}84$~Торр$\,\cdot\,$см, $V_{\min}=B(pd)_{\min}\approx305$~В;
+	при $pd=76$~Торр$\,\cdot\,$см $V_b\approx5{,}0$~кВ ($5035$~В).
 	
 \end{Solution}
 \begin{Solution}{11.{3}}
-		$r_D\approx0{,}13$~мм, $s\approx3{,}2$~мм; кінцева швидкість іона $\approx3{,}8\times10^6$~см/с,
-	час прольоту $3s/v\approx0{,}25$~мкс, тобто $\approx3{,}4$ періоду поля.
+		$\lambda_{De}\approx0{,}13$~мм, $s\approx3{,}2$~мм; кінцева швидкість іона $v_f=\sqrt{2eV_0/m_i}\approx3{,}8\times10^6$~см/с,
+	час прольоту $\int_0^s dx/v(x)=3s/v_f\approx0{,}25$~мкс, тобто $\approx3{,}4$ періоду поля.
 	
 \end{Solution}
 \begin{Solution}{11.{4}}
-		$T_e\approx2{,}8$~еВ, $n_0\approx1{,}5\times10^{11}~\mathrm{см}^{-3}$; від потужності
-	$T_e$ не залежить, а~зменшення тиску вдвічі підвищує її до $\approx3{,}3$~еВ; густина зросте менш ніж
-	удвічі, бо зростають $u_B$ і~$\mathcal E_T$ ($A_{\rm eff}$ вважаємо сталою).
+		$T_e\approx2{,}8$~еВ ($c_s\approx2{,}6\times10^5$~см/с); перевівши $\mathcal E_T=80~\text{еВ}\times1{,}6\times10^{-19}~\text{Дж/еВ}\approx1{,}28\times10^{-17}$~Дж,
+	із~\eqref{eq:global-n} маємо $n_0\approx1{,}5\times10^{11}~\mathrm{см}^{-3}$. Від потужності $T_e$ не залежить,
+	а~зменшення тиску вдвічі (за сталої $S_{\mathrm{eff}}$) підвищує її до $\approx3{,}1$~еВ ($3{,}12$~еВ). При зростанні
+	$T_e$ з~$2{,}8$ до~$3{,}1$~еВ швидкість Бома $c_s\propto\sqrt{T_e}$ зростає (на~$\approx6\,\%$), тоді як зіткнювальні
+	втрати $\varepsilon_c(T_e)$ в~аргоні, навпаки, спадають, частково компенсуючи ріст $2T_e+\varepsilon_i$; тому при подвоєнні
+	потужності концентрація $n_0$ зростає майже вдвічі (за сталої $\mathcal E_T$~--- приблизно в~$1{,}9$ раза).
 	
 \end{Solution}
 \begin{Solution}{11.{5}}
-		$B=2\pi fmc/e\approx875$~Гс; $n_c\approx7{,}4\times10^{10}~\mathrm{см}^{-3}$; при $\omega<\omega_{ce}$
-	права хвиля є свистовою і~не має відсічки за густиною.
+		$B=2\pi fm_ec/e\approx875$~Гс; $n_{\mathrm{кр}}\approx7{,}4\times10^{10}~\mathrm{см}^{-3}$; при $\omega<\omega_{ce}$
+	права хвиля є вістлером (свистячою хвилею) і~не має відсікання за концентрацією.
 	
 \end{Solution}
 \begin{Solution}{11.{6}}
@@ -31,6 +34,15 @@
 	
 \end{Solution}
 \begin{Solution}{11.{7}}
-		$\rho_e\approx0{,}15$~мм (замагнічені), $\rho_i\approx7$~см (незамагнічені).
+		$r_{Le}=\sqrt{2m_e\varepsilon_e}\,c/(eB)\approx0{,}20$~мм (замагнічені, $r_{Le}\ll1$~см),
+	$r_{Li}=\sqrt{2m_i\varepsilon_i}\,c/(eB)\approx9{,}6$~см (незамагнічені, $r_{Li}\gg1$~см).
+	
+\end{Solution}
+\begin{Solution}{11.{8}}
+		(а)~$n_{\mathrm{газ}}\approx3{,}22\times10^{16}\times0{,}020\approx6{,}4\times10^{14}~\mathrm{см}^{-3}$,
+	$n_{\mathrm{Ar}}=0{,}05\,n_{\mathrm{газ}}\approx3{,}2\times10^{13}~\mathrm{см}^{-3}$, звідки
+	$n_{\mathrm F}=2{,}0\times0{,}40\,n_{\mathrm{Ar}}\approx2{,}6\times10^{13}~\mathrm{см}^{-3}$ ($\approx4\,\%$ від газу).
+	(б)~Без компенсації $e\tilde V/T_e=5$, $\Delta V_f=-3\ln(27{,}2)\approx-9{,}9$~В (зсув порівнянний із~самим $|\varphi_f|$);
+	після компенсації $e\tilde V_{\mathrm{sh}}/T_e=0{,}5$, $\Delta V_f=-3\ln(1{,}06)\approx-0{,}18$~В (похибка мала).
 	
 \end{Solution}

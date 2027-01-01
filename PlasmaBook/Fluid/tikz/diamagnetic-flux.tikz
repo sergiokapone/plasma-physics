@@ -1,7 +1,12 @@
 \begin{tikzpicture}[>=latex', scale=1.15]
-	% градієнт густини: праворуч частинок більше
+	% градієнт концентрації: праворуч частинок більше
 	\shade[left color=white, right color=blue!25] (-2.2,-1.8) rectangle (2.2,1.8);
-	\draw[->] (-2.4,-1.8) -- (2.6,-1.8) node[right] {$x$};
+	\draw[->] (-2.2,-1.8) -- (2.6,-1.8) node[right] {$x$};
+	\draw[->] (-2.2,-1.8) -- (-2.2,2.05) node[above] {$y$};
+	% магнітне поле B (напрямлене на нас, з площини рисунка)
+	\node[circle, draw, thick, inner sep=2.2pt, fill=white] (Bsym) at (-1.65,1.35) {};
+	\fill (Bsym.center) circle (1.2pt);
+	\node[right=2pt of Bsym, font=\footnotesize] {$\vect B$};
 	% площина x = x0
 	\draw[dashed, thick] (0,-1.8) -- (0,1.9) node[above, font=\footnotesize] {$x=x_0$};
 	% орбіти з центрами праворуч: у площині x0 частинка рухається вгору (за годинниковою стрілкою)

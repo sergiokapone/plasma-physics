@@ -850,7 +850,9 @@ fyz/.style={fill=cyan},yz face/.code={\tikzset{parallelepiped/fyz/.style={#1}}}
 % Знак § перед номером підрозділу (у додатках і відповідях вимкнено: \sectionsign = порожньо)
 \newcommand{\sectionsign}{\S\,}
 \titleformat{\section}
-{\normalsize\bfseries}{\sectionsign\thesection.}{1em}{\hypertarget{s\arabic{chapter}.\arabic{section}}{}#1}
+{\normalsize\bfseries}{\sectionsign\thesection.}{1em}{\ifappendix\hypertarget{app.\thesection}{}\else\hypertarget{s\arabic{chapter}.\arabic{section}}{}\fi#1}
+\titleformat{name=\section,numberless}
+{\normalsize\bfseries}{}{0pt}{#1}
 
 % Заголовок підсекції: у підбір з текстом ("runin"), закінчується крапкою
 \titleformat{\subsection}[runin]

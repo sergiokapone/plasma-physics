@@ -1,17 +1,21 @@
 \protect \section *{Розділ~\ref *{sec:mhd-waves}. \nameref *{sec:mhd-waves}}
 \begin{Solution}{6.{1}}
-		$v_A\approx7{,}7\times10^{8}$~см/с (дейтерій), $c_s\approx1{,}4\times10^{8}$~см/с, $v_{Ti}\sim10^{8}$~см/с~--- $v_A\gg v_{Ti}$; час проходу $a/v_A\approx2{,}6\times10^{-7}$~с.
+		$v_A\approx7{,}7\times10^{8}$~см/с (дейтерій, $m_D\approx3{,}34\times10^{-24}$~г),
+		$c_s=\sqrt{\tfrac53\cdot2T/m_D}\approx1{,}26\times10^{8}$~см/с,
+		$v_{Ti}=\sqrt{T_i/m_D}\approx6{,}9\times10^{7}$~см/с~--- $v_A\gg v_{Ti}$ ($v_A/v_{Ti}\approx11$);
+		$\tau_A=a/v_A\approx2{,}6\times10^{-7}$~с (точніше $a/v_{\mathrm{ms}}\approx2{,}56\times10^{-7}$~с,
+		де $v_{\mathrm{ms}}=\sqrt{v_A^2+c_s^2}\approx7{,}8\times10^8$~см/с).
 	
 \end{Solution}
 \begin{Solution}{6.{2}}
-		при $\theta\to0$ $v_+\to\max(v_A,c_s)$, $v_-\to\min(v_A,c_s)$: для $v_A>c_s$ швидка мода
+		При $\theta\to0$ $v_+\to\max(v_A,c_s)$, $v_-\to\min(v_A,c_s)$: для $v_A>c_s$ швидка мода
 	переходить в~альвенівську, а~повільна~--- у~звук; для $v_A<c_s$~--- навпаки.
 	
 \end{Solution}
 \begin{Solution}{6.{3}}
 		$v_g=2c\sqrt{\omega}\,(\omega_{ce}-\omega)^{3/2}/(\omega_{pe}\omega_{ce})\approx3{,}2\times10^{9}$ і~$3{,}8\times10^{9}$~см/с;
 		час проходу $\approx3{,}1$ і~$2{,}6$~с, $\Delta t\approx0{,}5$~с. Формула $v_g\approx2c\sqrt{\omega\omega_{ce}}/\omega_{pe}$ (границя $\omega\ll\omega_{ce}$) дала б
-		$3{,}8\times10^{9}$ і~$5{,}4\times10^{9}$~см/с, $\Delta t\approx0{,}8$~с, тобто завищує $v_g$ приблизно на $17$ і~$40$~\%.
+		$3{,}8\times10^{9}$ і~$5{,}4\times10^{9}$~см/с, $\Delta t\approx0{,}8$~с, тобто завищує $v_g$ приблизно на $17$ і~$40\,\%$.
 	
 \end{Solution}
 \begin{Solution}{6.{4}}
@@ -25,13 +29,16 @@
 	
 \end{Solution}
 \begin{Solution}{6.{6}}
-		у~короні ($T\sim100$~еВ) спітцерівська $\nu_m\sim10^{4}$~см$^2$/с; для $\omega\sim10^{-2}$~с$^{-1}$
+		У~короні ($T\sim100$~еВ) спітцерівська $\nu_m\sim10^{4}$~см$^2$/с; для $\omega\sim10^{-2}$~с$^{-1}$
 	і~$v_A\sim7\times10^{7}$~см/с довжина загасання $1/\operatorname{Im}k\sim10^{24}$~см$\;\gg R_\odot$. Дисипація
 	можлива лише на дуже малих масштабах (фазове перемішування, турбулентний каскад).
 	
 \end{Solution}
 \begin{Solution}{6.{7}}
-		$f_{pe}\approx90$~ГГц, $f_{ce}\lesssim140$~ГГц $\ll1{,}5$~ТГц; $\psi\approx0{,}53$~рад $\approx30^\circ$.
+		У~СГС $B_0=5\times10^4$~Гс, $B_\parallel=5\times10^3$~Гс, $l=100$~см; звідси $f_{pe}\approx90$~ГГц,
+		$f_{ce}\approx140$~ГГц $\ll1{,}5$~ТГц. За~\eqref{eq:faraday-rotation} маємо
+		$\psi\approx2{,}63\times10^{-17}\cdot(0{,}02)^2\cdot10^{14}\cdot5\times10^3\cdot100\approx0{,}53$~рад $\approx30^\circ$
+		(з~округленим коефіцієнтом $2{,}6\times10^{-17}$ виходить $0{,}52$~рад).
 	
 \end{Solution}
 \begin{Solution}{6.{8}}
@@ -39,7 +46,7 @@
 	
 \end{Solution}
 \begin{Solution}{6.{9}}
-		Вивід за~\cite{chen2016introduction}. Збурення беремо у~вигляді $\propto e^{i(kx-\omega t)}$, тож
+		Виведення за~\cite{chen2016introduction}. Збурення беремо у~вигляді $\propto e^{i(kx-\omega t)}$, тож
 		$\partial_t\to-i\omega$, $\partial_x\to ik$. Незбурена плазма квазінейтральна: $n_{e0}=Zn_{i0}$.
 
 		\emph{Електрони.} Через $\omega\ll kv_{Te}$ вони больцманівські, $n_e=n_{e0}e^{e\varphi/T_e}$, і~після

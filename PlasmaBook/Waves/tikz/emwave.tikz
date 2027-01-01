@@ -1,31 +1,59 @@
 \begin{tikzpicture}[
-    scale=1.5,
+    scale=1.35,
+    >=latex,
 ]
-    \begin{scope}[shift={(1, 0.3)}]
-        \draw[blue, thick, domain=-1.5*pi:0, samples=100] plot (\x, {cos(3*\x r)});
-        \draw[blue, thick, domain=0:3, samples=100] plot (\x, {exp(-0.9*\x)*cos(3*\x r)});
-        \foreach \x in {-1.45, -1.40, ..., 0}{
-        \draw[-latex, red!50] ({pi*\x}, 0) -- ++(0, {cos(3*pi*\x r)});
+    % --- плазма (x >= 0 у системі хвилі, тобто x in [1, 4.2]) ---
+    \fill[cyan!10] (1, -1.45) rectangle (4.2, 1.85);
+    \draw[thick, gray!70!black] (1, -1.45) -- (1, 1.85);
+
+    % розсіяні частинки плазми (відтворюваний генератор)
+    \pgfmathsetseed{42}
+    \foreach \Z in {1,...,110} {
+        \pgfmathsetmacro{\X}{1.08 + 3.04*rnd}
+        \pgfmathsetmacro{\Y}{-1.35 + 3.10*rnd}
+        \fill[red!70!black, opacity=0.45] (\X,\Y) circle (0.75pt);
+    }
+    \foreach \Z in {1,...,35} {
+        \pgfmathsetmacro{\X}{1.12 + 2.96*rnd}
+        \pgfmathsetmacro{\Y}{-1.30 + 3.00*rnd}
+        \fill[blue!65!black, opacity=0.45] (\X,\Y) circle (0.85pt);
+    }
+
+    % підписи областей
+    \node[above, font=\small] at (-1.35, 1.85) {Вакуум};
+    \node[above, font=\small] at (2.6, 1.85) {Плазма ($\omega<\omega_p$)};
+
+    % --- хвиля: вакуум (x < 0) і чисто експоненційне загасання в плазмі (x >= 0) ---
+    \begin{scope}[shift={(1, 0.2)}]
+        \draw[dashed, gray!70] (-4.6, 0) -- (3.15, 0);
+        % падна хвиля у вакуумі
+        \draw[blue!75!black, very thick, domain=-4.5:0, samples=120] plot (\x, {cos(3*\x r)});
+        \foreach \k in {-4.35, -4.15, ..., -0.15} {
+            \draw[->, red!65, thin] (\k, 0) -- (\k, {cos(3*\k r)});
         }
-    \end{scope}
-    \begin{scope}
-        \foreach \Z in {1,...,1234}
-        {
-         \pgfmathsetmacro{\Y}{1.5*pi*(0.5*rand)}
-         \pgfmathsetmacro{\X}{2*rnd}
-         \pgfmathtruncatemacro{\V}{ifthenelse(1*sin(deg(6*\Y))>rand,1,0)}
-         \ifnum\V=1
-            \fill[ball color=red, draw=none] (\X,\Y) circle (1pt);
-         \fi
+        % експоненційне загасання без осциляцій у беззіткнювальній плазмі (omega < omega_p)
+        \draw[blue!75!black, very thick, domain=0:3.0, samples=80] plot (\x, {exp(-0.95*\x)});
+        \foreach \k in {0.15, 0.35, ..., 2.75} {
+            \draw[->, red!65, thin] (\k, 0) -- (\k, {exp(-0.95*\k)});
         }
+        \node[blue!75!black, font=\small, above right] at (0.65, 0.58) {$e^{-\kappa x}$};
+        \node[red!70!black, font=\small, above] at (-2.09, 1.02) {$\vect E$};
     \end{scope}
-    \begin{scope}[shift={(-1.5*pi, -2)}]
-        \draw[-latex] (0, 0) -- ++(1, 0) node[right] {$x$};
-        \draw[-latex] (0, 0) -- ++(0, 1) node[left] {$z$};
+
+    % --- осі координат ---
+    \begin{scope}[shift={(-3.5, -1.45)}]
+        \draw[->] (0, 0) -- ++(0.95, 0) node[right] {$x$};
+        \draw[->] (0, 0) -- ++(0, 0.95) node[above] {$z$};
     \end{scope}
-    \begin{scope}[shift={(3,2.1)}]
-        \node[circle, ball color=red, inner sep=2pt, font=\scriptsize, text=white] (e) at (0,0) {};
-        \node[circle, ball color=blue, inner sep=0, text=white, font=\scriptsize,] (i) at (0,-1) {$+$};
-        \draw[-latex, brown, thick, text=black] (e) -- node[right] {$p_z =  -ez$} (i) node[right=5pt, font=\tiny, gray] {Нерухомий іон};
+
+    % --- врізка: індукований диполь p = -e r проти поля E ---
+    \begin{scope}[shift={(5.0, 0.7)}]
+        \draw[->, red!75!black, thick] (-0.45, -0.9) -- (-0.45, 0.05) node[midway, left, font=\footnotesize] {$\vect E$};
+        \node[circle, ball color=red, inner sep=1.2pt, font=\tiny, text=white] (e) at (0, 0) {$-$};
+        \node[circle, ball color=blue, inner sep=0.5pt, font=\tiny, text=white] (i) at (0, -0.95) {$+$};
+        \draw[->, brown!80!black, very thick] (e) -- (i)
+            node[midway, right=2pt, font=\footnotesize, text=black] {$p_z = -ez$};
+        \node[right=4pt, font=\scriptsize, gray!80!black] at (i) {іон};
+        \node[right=4pt, font=\scriptsize, gray!80!black] at (e) {електрон};
     \end{scope}
 \end{tikzpicture}

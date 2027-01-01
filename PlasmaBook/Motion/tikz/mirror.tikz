@@ -1,15 +1,14 @@
 \begin{tikzpicture}[>=latex',
 	scale=1.6,
     declare function={
-    w=3;
-    v=0.5;
-    a=0.025;
-    R(\t)=1/sqrt(4+5*\t);
-    mrx(\t)=v*\t - a*\t^2;
+    w=3.22;
+    v=0.46;
+    a=0.023;
+    mrx(\t)=v*\t - a*\t*\t;
+    R(\t)=0.44/sqrt(1+1.4*mrx(\t)*mrx(\t));
     mry(\t)=R(\t)*cos(w*\t r);
     },
 ]
-
 
 	\foreach \i in {-1, 1} {
 			\draw[thick, red!20, ultra thick] (\i*2.5,0) [partial ellipse=-40:40:0.15cm and 0.5cm];
@@ -28,16 +27,16 @@
 			] (\i*2.5,0) [partial ellipse=40:320:0.15cm and 0.5cm];
 		}
 
-
     \begin{scope}[shift={(-1.6,0)}]
-    \draw[->] (0,0) -- ++(0, 0.5) node[left, font=\footnotesize, fill=white, inner sep=1pt] {$\vec{v}_\perp$};
-    \draw[->] (0,0) -- ++(1, 0) node[right, font=\footnotesize, fill=white, inner sep=1pt] {$\vec{v}_\parallel$};
-    \draw[->] (0,0) -- ++(1, 0.5) node[above, font=\footnotesize, fill=white, inner sep=1pt] {$\vec{v}$};
+    \draw[->] (0,0) -- ++(0, 0.5) node[left, font=\footnotesize, fill=white, inner sep=1pt] {$\vect{v}_\perp$};
+    \draw[->] (0,0) -- ++(1, 0) node[right, font=\footnotesize, fill=white, inner sep=1pt] {$\vect{v}_\parallel$};
+    \draw[->] (0,0) -- ++(1, 0.5) node[above, font=\footnotesize, fill=white, inner sep=1pt] {$\vect{v}$};
     \draw[densely dashed] (0,0.5) -- ++(1,0) -- ++(0,-0.5);
-    \draw[] (0,0) ++(0.5, 0) arc[start angle=0, delta angle=atan(0.5), radius=0.5] node[pos=0, inner sep=1pt, anchor=north west, font=\footnotesize] {$\theta_{\min}$};
-
+    \draw[] (0,0) ++(0.5, 0) arc[start angle=0, delta angle=atan(0.5), radius=0.5]
+        node[pos=0.5, right=1pt, font=\footnotesize] {$\theta_c$};
     \end{scope}
 
-        \draw[red!80, domain=0:4.9*pi, variable=\t, samples=300, ->] plot ({mrx(\t)}, {mry(\t)} );
+    % Траєкторія: рух до правої горловини (t=0..10, радіус зменшується) і відбиття назад (t=10..18.8, радіус симетрично зростає)
+    \draw[red!80, semithick, domain=0:18.8, variable=\t, samples=480, ->] plot ({mrx(\t)}, {mry(\t)});
 
 \end{tikzpicture}

@@ -14,7 +14,7 @@
     \draw[-latex] (0, 0) -- ++(-135:2) node[below right] {$z$};
     \draw[->, blue] (0, 0) -- ++(-135:1) node[above left, text=blue] {$\vect{B}$};
 
-    \draw[-latex] (0, -1.5) -- ++(2,0) node[right] {$\vect{u} = c\frac{\vect{E}\times\vect{B}}{B^2}$};
+    \draw[-latex] (0, -1.5) -- ++(2,0) node[right] {$\vect{v}_E = c\frac{\vect{E}\times\vect{B}}{B^2}$};
 
     \draw[blue, thick, domain=0:5*pi, variable=\t, samples=150,
     decoration={

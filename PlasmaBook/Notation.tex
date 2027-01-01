@@ -4,18 +4,18 @@
 % !TeX root = main.tex
 
 %% --------------------------------------------------------
-%% Додаток: таблиця позначень (поки що Basics, Waves і розд. «Хвилі в замагніченій плазмі»)
+%% Додаток: таблиця позначень (усі розділи книги, розд. 0--12)
 %% --------------------------------------------------------
 
 \section{Таблиця позначень}\label{sec:notation}\hypertarget{app-notation}{}
 
-Нижче зібрано позначення, що вживаються в~розд.~\ref{sec:plasma-basics}, \ref{sec:plasma-waves}, \ref{sec:mhd-waves} і~\ref{sec:plasma-collisions}, у~порядку
-їхнього введення. Усі формули подано в~системі СГС (гаусовій), як у~розд.~\ref{sec:plasma-basics}; температури $T$
-(у~тому числі $T_e$, $T_i$) записано в~енергетичних одиницях, $k_{\mathrm B}=1$, а~числові значення дають
+Нижче зібрано основні позначення, що вживаються в~усіх розділах книги (розд.~\ref{sec:plasma-nature}--\ref{sec:plasma-scales}), у~порядку
+їхнього введення. Усі формули подано в~системі СГС (гауссовій), як у~розд.~\ref{sec:plasma-nature}--\ref{sec:plasma-basics}; температури $T$
+(зокрема $T_e$, $T_i$) записано в~енергетичних одиницях, $k_{\mathrm B}=1$, а~числові значення дають
 в~електронвольтах: $1~\text{еВ}\approx1{,}16\times10^{4}$~К. Одиниці СГС потенціалу й~поля відповідають
-$300$~В і~$300$~В$/$см. Стовпець «Де» вказує
+$300$~В і~$300$~В$/$см (повна таблиця переведення~--- у~додатку~\ref{sec:SGStoSI}). Стовпець \enquote{Де} вказує
 параграф або формулу, де величину введено; символи, що мають кілька значень залежно від контексту,
-перелічено в~кінці додатка.
+перелічено наприкінці додатка.
 
 {\small
 \DefTblrTemplate{caption}{default}{}% без підпису «Таблиця А.N»
@@ -25,187 +25,188 @@ $300$~В і~$300$~В$/$см. Стовпець «Де» вказує
 \DefTblrTemplate{middlehead}{default}{}
 \DefTblrTemplate{lasthead}{default}{}
 \DefTblrTemplate{contfoot}{default}{}% без «Продовження на наступній сторінці»
-\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Загальні сталі та позначення}\par\nobreak\smallskip
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Загальні сталі та позначення (розд.~\ref{sec:plasma-nature}--\ref{sec:plasma-basics})}\par\nobreak\smallskip
 \noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
 Символ & Значення & Одиниця (СГС) & Де \\
-$e$ & елементарний заряд & $4{,}80\times10^{-10}$~СГСЕ & §\,\ref{sec:debye-screening}\,(с.\,\pageref{sec:debye-screening}) \\
-$m_e$, $m_i$, $m_a$, $m$ & маса електрона, іона, атома; $m$~--- маса частинки (у~формулі Саха~--- електрона) & г & §\,\ref{sec:saha}\,(с.\,\pageref{sec:saha}) \\
+$e$ & елементарний заряд & $4{,}80\times10^{-10}$~СГСЕ & §\,\ref{sec:what-is-plasma}\,(с.\,\pageref{sec:what-is-plasma}) \\
+$m_e$, $m_i$, $m_a$, $m$ & маса електрона, іона, атома; $m$~--- маса частинки & г & §\,\ref{sec:saha}\,(с.\,\pageref{sec:saha}) \\
 $k_{\mathrm B}$ & стала Больцмана (далі $k_{\mathrm B}=1$) & ерг/К & §\,\ref{sec:what-is-plasma}\,(с.\,\pageref{sec:what-is-plasma}) \\
 $\hbar$, $h=2\pi\hbar$ & стала Планка & ерг$\cdot$с & \eqref{eq:saha} \\
 $c$ & швидкість світла & см/с & \eqref{eq:larmor} \\
-$Z$ & кратність іонізації: заряд іона $Ze$ & --- & \eqref{eq:quasineutrality} \\
+$Z$, $A$ & кратність іонізації ($q_i=Ze$); масове число іона в~а.о.м. & --- & \eqref{eq:quasineutrality}, розд.~\ref{sec:particle-motion} \\
 $n$, $n_e$, $n_i$, $n_n$ & концентрація (загальна), електронів, іонів, нейтральних частинок & см$^{-3}$ & \eqref{eq:ionization-degree} \\
 $T$, $T_e$, $T_i$, $T_s$ & температура (в~енергетичних одиницях): загальна, електронів, іонів, сорту $s$ & еВ & §\,\ref{sec:two-temperatures}\,(с.\,\pageref{sec:two-temperatures}) \\
+$z$ & космологічне червоне зміщення & --- & §\,\ref{sec:nature-natural}\,(с.\,\pageref{sec:nature-natural}) \\
 \end{longtblr}
 
-\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Іонізація (формула Саха)}\par\nobreak\smallskip
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Іонізація, екранування та шар біля стінки (розд.~\ref{sec:plasma-basics})}\par\nobreak\smallskip
 \noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
 Символ & Значення & Одиниця (СГС) & Де \\
 $\alpha$ & ступінь іонізації $n_i/(n_i+n_n)$ & --- & \eqref{eq:ionization-degree} \\
 $I$ & енергія іонізації атома (для водню $13{,}6$~еВ) & еВ & \eqref{eq:saha} \\
 $g$, $g_e$, $g_i$, $g_a$ & статистичні ваги & --- & §\,\ref{sec:saha}\,(с.\,\pageref{sec:saha}) \\
 $\mu$ & хімічний потенціал & еВ & §\,\ref{sec:saha}\,(с.\,\pageref{sec:saha}) \\
-$\lambda_T$, $\lambda_{Te}$ & теплова довжина хвилі де~Бройля $h/\sqrt{2\pi mT}$ (для електрона~--- $\lambda_{Te}$) & см & §\,\ref{sec:saha}\,(с.\,\pageref{sec:saha}) \\
-$n_q$ & квантова концентрація $\lambda_{Te}^{-3}=(mT/2\pi\hbar^2)^{3/2}$ & см$^{-3}$ & §\,\ref{sec:saha}\,(с.\,\pageref{sec:saha}) \\
-$\Delta E/E$ & частка енергії, яку електрон передає іону при пружному зіткненні & --- & §\,\ref{sec:two-temperatures}\,(с.\,\pageref{sec:two-temperatures}) \\
-\end{longtblr}
-
-\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Квазінейтральність і дебаївське екранування}\par\nobreak\smallskip
-\noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
-Символ & Значення & Одиниця (СГС) & Де \\
+$\lambda_T$, $\lambda_{Te}$ & теплова довжина хвилі де~Бройля $h/\sqrt{2\pi mT}$ & см & §\,\ref{sec:saha}\,(с.\,\pageref{sec:saha}) \\
+$n_q$ & квантова концентрація $\lambda_{Te}^{-3}=(m_eT/2\pi\hbar^2)^{3/2}$ & см$^{-3}$ & §\,\ref{sec:saha}\,(с.\,\pageref{sec:saha}) \\
 $\rho$ & густина заряду $\sum_sq_sn_s$ & СГСЕ$/$см$^{3}$ & \eqref{eq:quasineutrality} \\
-$\vect E$, $E$ & напруженість електричного поля & СГС (поле) & §\,\ref{sec:quasineutrality}\,(с.\,\pageref{sec:quasineutrality}) \\
-$\delta n$ & локальне відхилення концентрації від середньої & см$^{-3}$ & §\,\ref{sec:quasineutrality}\,(с.\,\pageref{sec:quasineutrality}) \\
-$L$ & розмір плазми (характерний масштаб неоднорідності) & см & \eqref{eq:size-condition} \\
-$\varphi$ & електростатичний потенціал; $\varphi_0=\varphi(0)$~--- потенціал поверхні & СГС (потенціал) & §\,\ref{sec:debye-screening}\,(с.\,\pageref{sec:debye-screening}) \\
-$q$, $q_s$ & пробний заряд; заряд частинки сорту $s$ & СГСЕ & §\,\ref{sec:debye-screening}\,(с.\,\pageref{sec:debye-screening}) \\
-$Q$ & густина потоку енергії на стінку (на відміну від заряду $q$) & ерг$\cdot$см$^{-2}\cdot$с$^{-1}$ & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$L_\mathrm{ps}$ & масштаб передшару (на відміну від розміру плазми $L$) & см & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$n_{s0}$ & незбурена концентрація сорту $s$ & см$^{-3}$ & §\,\ref{sec:debye-screening}\,(с.\,\pageref{sec:debye-screening}) \\
-$\lambda_D$, $\lambda_{De}$, $\lambda_{Di}$ & дебаївська довжина (повна, електронна, іонна); $\lambda_D=\lambda_{De}/\sqrt2$ при $T_e=T_i$ & см & \eqref{eq:poisson-screened}, \eqref{eq:debye-radius} \\
-$\delta(\vect r)$ & дельта-функція (точковий заряд) & см$^{-3}$ & \eqref{eq:poisson-screened} \\
+$\vect E$, $\varphi$ & напруженість електричного поля; електростатичний потенціал & СГС & §\,\ref{sec:quasineutrality}, \ref{sec:debye-screening} \\
+$L$, $L_{\mathrm{ps}}$ & характерний розмір плазми; масштаб передшару & см & \eqref{eq:size-condition}, §\,\ref{sec:bohm-sheath} \\
+$\lambda_D$, $\lambda_{De}$, $\lambda_{Di}$ & дебаївська довжина (повна, електронна, іонна); $\lambda_D=\lambda_{De}/\sqrt2$ при $T_e=T_i$ & см & \eqref{eq:debye-radius} \\
+$E_F$, $\lambda_{TF}$, $a_B$ & енергія Фермі; довжина Томаса--Фермі; борівський радіус $\hbar^2/(m_ee^2)$ & еВ; см; см & \eqref{eq:thomas-fermi} \\
+$N_D$, $a$, $\Gamma$ & число електронів у~дебаївській сфері $\frac{4\pi}{3}n_e\lambda_{De}^3$; $n^{-1/3}$; параметр зв'язку $e^2/(aT)$ & ---; см; --- & \eqref{eq:ND}, \eqref{eq:Gamma} \\
+$p$, $\sigma$ & газокінетичний тиск $\sum_sn_sT_s$; поверхнева густина заряду & дин$/$см$^{2}$; СГСЕ$/$см$^{2}$ & §\,\ref{sec:coupling}, \ref{sec:debye-layer} \\
+$c_s$, $u_0$, $n_{\mathrm{sh}}$ & швидкість Бома $\sqrt{T_e/m_i}$; швидкість іонів і~концентрація на межі шару & см/с; см$^{-3}$ & \eqref{eq:bohm-criterion}, §\,\ref{sec:bohm-sheath} \\
+$\Gamma_i$, $\Gamma_e$ & густина потоку іонів, електронів на стінку & см$^{-2}\cdot$с$^{-1}$ & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
+$\varphi_f$; $V$, $V_f$, $V_p$ & плаваючий потенціал $\varphi_f=V_f-V_p<0$; потенціали зонда та плазми & СГС; В & \eqref{eq:floating-potential}, §\,\ref{sec:bohm-sheath} \\
+$I$, $I_{is}$, $I_{es}$, $I_e$ & струм на зонд; струми іонного й~електронного насичення; електронний струм & мА & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
+$S$, $r_p$ & площа зонда; його характерний радіус & см$^{2}$; см & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
 \end{longtblr}
 
-\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Екранування у виродженому газі}\par\nobreak\smallskip
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Хвилі в незамагніченій плазмі (розд.~\ref{sec:plasma-waves})}\par\nobreak\smallskip
 \noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
 Символ & Значення & Одиниця (СГС) & Де \\
-$E_F$ & енергія Фермі & еВ & \eqref{eq:thomas-fermi} \\
-$\lambda_{TF}$ & довжина Томаса--Фермі & см & \eqref{eq:thomas-fermi} \\
-$\lambda$ & довжина екранування в~загальному випадку $[4\pi e^2\partial n/\partial\mu]^{-1/2}$ & см & \eqref{eq:screening-general} \\
-$a_B$ & борівський радіус $\hbar^2/me^2=0{,}53\times10^{-8}$~см & см & \eqref{eq:thomas-fermi} \\
+$\omega_{pe}$, $\omega_p$ & електронна плазмова частота $\sqrt{4\pi n_ee^2/m_e}$; часто $\omega_p\equiv\omega_{pe}$ & с$^{-1}$ & \eqref{eq:plasma-frequency} \\
+$\varepsilon$, $N$ & діелектрична проникність $1-\omega_p^2/\omega^2$; показник заломлення $\sqrt\varepsilon$ & --- & \eqref{eq:plasma-permittivity}, §\,\ref{sec:dispersion} \\
+$v_{\mathrm{ф}}$, $v_{\mathrm{гр}}$ & фазова $\omega/k$ та групова $d\omega/dk$ швидкості & см/с & §\,\ref{sec:dispersion}\,(с.\,\pageref{sec:dispersion}) \\
+$\kappa$, $\kappa_0$, $\delta$ & декремент загасання вглиб плазми ($\text{см}^{-1}$); безрозмірне $\kappa c/\omega$; скін-довжина & см$^{-1}$; ---; см & §\,\ref{sec:dispersion}, \ref{sec:reflection} \\
+$n_{\mathrm{кр}}$ & критична концентрація $m_e\omega^2/(4\pi e^2)$, при якій $\omega=\omega_p$ & см$^{-3}$ & \eqref{eq:critical-density} \\
+$\nu$ & ефективна частота зіткнень електрона & с$^{-1}$ & \eqref{eq:eps-collisions-waves} \\
+$r_e$, $\Delta\varphi$, $\tau(f)$ & класичний радіус електрона $e^2/(m_ec^2)$; фазовий зсув; групова затримка & см; рад; с & \eqref{eq:interferometer-phase}, §\,\ref{sec:wave-diagnostics} \\
 \end{longtblr}
 
-\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Колективність і зв'язаність}\par\nobreak\smallskip
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Рух зарядженої частинки в полях (розд.~\ref{sec:particle-motion})}\par\nobreak\smallskip
 \noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
 Символ & Значення & Одиниця (СГС) & Де \\
-$N_D$ & число електронів у~дебаївській сфері $\frac{4\pi}{3}n_e\lambda_{De}^3$ & --- & \eqref{eq:ND} \\
-$a$ & середня відстань між частинками $n^{-1/3}$ & см & §\,\ref{sec:debye-sphere}\,(с.\,\pageref{sec:debye-sphere}) \\
-$U_{\mathrm C}$, $U_T$ & енергія кулонівської взаємодії $e^2/a$ та теплова енергія $T$ & еВ & §\,\ref{sec:coupling}\,(с.\,\pageref{sec:coupling}) \\
-$\Gamma$ & параметр зв'язку $e^2/(aT)$ & --- & \eqref{eq:Gamma} \\
-$p$ & тиск ідеального газу $\sum_sn_sT_s$ & дин$/$см$^{2}$ & §\,\ref{sec:coupling}\,(с.\,\pageref{sec:coupling}) \\
-\end{longtblr}
-
-\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Шар біля стінки та зонд Ленгмюра}\par\nobreak\smallskip
-\noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
-Символ & Значення & Одиниця (СГС) & Де \\
-$\sigma$ & поверхнева густина заряду площини & СГСЕ$/$см$^{2}$ & §\,\ref{sec:debye-layer}\,(с.\,\pageref{sec:debye-layer}) \\
-$x$, $y$ & відстань від площини; $y=e\varphi/T$ & см; --- & §\,\ref{sec:debye-layer}\,(с.\,\pageref{sec:debye-layer}) \\
-$c_s$ & іонно-звукова швидкість $\sqrt{T_e/m_i}$ при $T_i\ll T_e$ (загальна~--- розд.~\ref{sec:mhd-waves}) & см/с & \eqref{eq:bohm-criterion} \\
-$u$, $u_0$ & швидкість іонів у~шарі; їхня швидкість на вході в~шар (критерій Бома $u_0\ge c_s$) & см/с & \eqref{eq:bohm-criterion} \\
-$n_0$, $n_\mathrm{sh}$ & концентрація в~незбуреній плазмі; на межі шару ($n_\mathrm{sh}\approx0{,}6\,n_0$) & см$^{-3}$ & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$\chi$ & безрозмірний потенціал $-e\varphi/T_e$ & --- & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$\Gamma_i$, $\Gamma_e$ & потік іонів, електронів на стінку & см$^{-2}\cdot$с$^{-1}$ & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$\bar v_e$, $v_{Te}$, $v_{Ti}$ & середня швидкість електрона $\sqrt{8T_e/\pi m_e}$; теплові швидкості електронів і~іонів & см/с & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$\varphi_f$ & плаваючий потенціал відносно плазми, $\varphi_f=V_f-V_p<0$ & СГС (потенціал) & \eqref{eq:floating-potential} \\
-$V$, $V_f$, $V_p$ & потенціал зонда відносно опорного електрода; плаваючий потенціал; потенціал плазми & В & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$I$ & струм на зонд (не плутати з~енергією іонізації $I$) & мА & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$I_{is}$, $I_{es}$, $I_e$ & струми іонного та електронного насичення; електронний струм & мА & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$S$, $r_p$ & площа зонда; його характерний розмір & см$^{2}$; см & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
-$V_1$, $V_2$, $I_{e1}$, $I_{e2}$ & потенціали й~електронні струми двох електродів подвійного зонда & В; мА & \eqref{eq:double-probe} \\
-$\lambda_{\mathrm{fp}}$ & довжина вільного пробігу (відстань між зіткненнями) & см & §\,\ref{sec:bohm-sheath}\,(с.\,\pageref{sec:bohm-sheath}) \\
 $\vect B$, $B$ & індукція магнітного поля & Гс & \eqref{eq:larmor} \\
-$v_\perp$ & складова швидкості поперек $\vect B$ & см/с & \eqref{eq:larmor} \\
-$r_{Le}$ & ларморівський радіус електрона $m_ecv_\perp/eB$ (розд.~\ref{sec:particle-motion}) & см & \eqref{eq:larmor} \\
+$\omega_c$, $r_L$ & циклотронна частота $|q|B/(mc)$ і~ларморівський радіус $v_\perp/\omega_c$ & с$^{-1}$; см & \eqref{eq:larmor} \\
+$\gamma$ & релятивістський фактор Лоренца $(1-v^2/c^2)^{-1/2}$ & --- & розд.~\ref{sec:particle-motion} \\
+$\vect v_E$, $\vect v_F$, $\vect v_{\nabla B}$, $\vect v_R$ & швидкості $\vect E\times\vect B$-, силового, градієнтного й~відцентрового дрейфів & см/с & \eqref{eq:ExB}--\eqref{eq:total-drift} \\
+$\vect R_c$, $R_c$ & вектор і~радіус кривини силової лінії & см & \eqref{eq:gradB-drift} \\
+$\vect v_{\mathrm{pol}}$, $\varepsilon_\perp$ & поляризаційний дрейф; поперечна діелектрична проникність $1+4\pi\rho_mc^2/B^2$ & см/с; --- & \eqref{eq:polarization-drift} \\
+$\mu$, $\vect M$, $\chi$ & магнітний момент орбіти $mv_\perp^2/(2B)$; намагніченість; магнітна сприйнятливість & ерг/Гс; Гс; --- & \eqref{eq:mu}, §\,\ref{sec:magnetic-moment} \\
+$\theta$, $\theta_c$, $R_m$ & пітч-кут; кут конуса втрат; дзеркальне відношення $B_{\max}/B_{\min}$ & рад; --- & \eqref{eq:mirror-condition} \\
+$J$, $\omega_b$; $\Phi$, $\omega_d$ & поздовжній інваріант $\oint mv_\parallel\,ds$ і~баунс-частота; магнітний потік і~частота дрейфу & г$\cdot$см$^2$/с; Гс$\cdot$см$^2$ & \eqref{eq:J-invariant}, \eqref{eq:Phi-invariant} \\
+$L$, $B_{\mathrm{eq}}$ & оболонка Мак-Ілвайна (у~радіусах Землі $R_E$); поле на екваторі силової лінії & ---; Гс & §\,\ref{sec:dipole}\,(с.\,\pageref{sec:dipole}) \\
 \end{longtblr}
 
-\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Хвилі в плазмі (розд.~\ref{sec:plasma-waves})}\par\nobreak\smallskip
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Зіткнення, провідність і перенесення (розд.~\ref{sec:plasma-collisions})}\par\nobreak\smallskip
 \noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
 Символ & Значення & Одиниця (СГС) & Де \\
-$\omega_{pe}$, $\omega_p$ & електронна плазмова частота $\sqrt{4\pi n_ee^2/m_e}$; далі $\omega_p\equiv\omega_{pe}$ & с$^{-1}$ & \eqref{eq:plasma-frequency} \\
-$\varepsilon$ & діелектрична проникність $1-\omega_p^2/\omega^2$ & --- & \eqref{eq:plasma-permittivity} \\
-$N$ & показник заломлення $\sqrt\varepsilon$ (літеру $n$ зарезервовано для концентрації) & --- & §\,\ref{sec:plasma-permittivity}\,(с.\,\pageref{sec:plasma-permittivity}) \\
-$v_\phi$, $v_g$ & фазова $\omega/k$ та групова $d\omega/dk$ швидкості & см/с & §\,\ref{sec:plasma-permittivity}\,(с.\,\pageref{sec:plasma-permittivity}) \\
-$n_{\mathrm{кр}}$ & критична концентрація $m_e\omega^2/4\pi e^2$, при якій $\omega=\omega_p$ & см$^{-3}$ & \eqref{eq:critical-density} \\
-$\nu$ & ефективна частота зіткнень електрона ($\nu_{ei}$) & с$^{-1}$ & \eqref{eq:eps-collisions-waves} \\
-$\delta$ & товщина скін-шару, глибина проникнення $1/\kappa$ & см & §\,\ref{sec:plasma-permittivity}\,(с.\,\pageref{sec:plasma-permittivity}) \\
+$\sigma_{\mathrm{зіт}}$, $\sigma_{en}$ & переріз зіткнення в~газі; переріз зіткнення електрона з~нейтралом & см$^{2}$ & розд.~\ref{sec:plasma-collisions} \\
+$b$, $b_{90}$, $\theta$ & прицільна відстань; радіус $90^\circ$-розсіяння $Ze^2/(m_ev^2)$; кут розсіяння & см; рад & рис.~\ref{fig:rutherford} \\
+$\ln\Lambda$ & кулонівський логарифм $\ln(\lambda_D/b_{\min})\sim\ln N_D$ & --- & табл.~\ref{tab:coulomb-log} \\
+$\nu_{ei}$, $\nu_{ee}$, $\nu_{ii}$, $\nu_{en}$ & частоти електрон-іонних, $e$--$e$, $i$--$i$ та~$e$--$n$ зіткнень; $\tau_e=1/\nu_{ei}$ & с$^{-1}$; с & \eqref{eq:nu-ei} \\
+$\tau_{eq}$, $\lambda_{\mathrm{пр}}$ & час вирівнювання температур $\frac{m_i}{2m_e}\tau_e$; довжина вільного пробігу $v_T/\nu$ & с; см & \eqref{eq:collisionless}, розд.~\ref{sec:plasma-collisions} \\
+$\sigma_0$, $\sigma_\parallel$, $\sigma_P$, $\sigma_H$ & провідності Друде, Спітцера, Педерсена та~Холла & с$^{-1}$ & \eqref{eq:drude}, \eqref{eq:spitzer} \\
+$\eta_\parallel$, $\eta_\perp$; $Z_{\mathrm{eff}}$ & питомий опір $1/\sigma$ вздовж і~поперек $\vect B$; ефективний заряд іонів & с; --- & §\,\ref{sec:collision-diagnostics} \\
+$E_D$, $v_c$ & поле Драйсера $4\pi e^3n\ln\Lambda/T_e$; критична швидкість втікання $v_{Te}\sqrt{E_D/E}$ & СГС; см/с & \eqref{eq:dreicer} \\
+$\kappa_\parallel$, $\kappa_\perp$; $\eta_{\parallel i}$, $\eta_{\perp i}$ & теплопровідність; динамічна іонна в'язкість вздовж і~поперек $\vect B$ & см$^{-1}\cdot$с$^{-1}$; г$/($см$\cdot$с$)$ & розд.~\ref{sec:plasma-collisions} \\
+$D_s$, $\mu_s$, $D_a$, $D_\perp$, $D_B$ & дифузія й~рухливість сорту $s$; амбіполярна, класична поперечна й~бомівська дифузії & см$^{2}/$с; СГС & \eqref{eq:ambipolar}, §\,\ref{sec:ambipolar} \\
+$\lambda_0$, $\Delta\lambda$ & довжина хвилі спектральної лінії; її повна ширина на~половині висоти (FWHM) & нм & \eqref{eq:doppler-width} \\
+\end{longtblr}
+
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Рідинний опис і МГД (розд.~\ref{sec:mhd})}\par\nobreak\smallskip
+\noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
+Символ & Значення & Одиниця (СГС) & Де \\
+$\rho_m$, $\rho_q$ & масова густина $\sum_sn_sm_s$; густина нескомпенсованого заряду & г$/$см$^{3}$; СГСЕ$/$см$^{3}$ & розд.~\ref{sec:mhd} \\
+$\vect R_{ei}=-\vect R_{ie}$ & сила тертя між електронами й~іонами в~одиниці об'єму & дин$/$см$^{3}$ & розд.~\ref{sec:mhd} \\
+$T_{ij}$, $\beta$ & тензор напружень поля $\bigl(B_iB_j-\tfrac12B^2\delta_{ij}\bigr)/4\pi$; $\beta=8\pi p/B^2$ & дин$/$см$^{2}$; --- & §\,\ref{sec:mhd-equilibrium} \\
+$R_m$, $S$, $\tau_d$ & магнітне число Рейнольдса; число Лундквіста; час дифузії поля $4\pi\sigma L^2/c^2$ & ---; ---; с & §\,\ref{sec:dynamo}, \ref{sec:reconnection} \\
+$M_A$, $\chi_\perp$ & число Альвена $v/v_A$; поперечна температуропровідність $\sim r_{Li}^2\nu_{ii}$ & ---; см$^{2}/$с & розд.~\ref{sec:mhd} \\
+$\vect v_*$, $L_p$ & діамагнітна швидкість $cT/(qBL_p)$; характерний масштаб профілю тиску $|p/p'|$ & см/с; см & §\,\ref{sec:diamagnetism} \\
+$\mathcal V$, $n_c$ & ЕРС у~котушці/поясі Роговського; щільність намотки пояса Роговського & СГСЕ; см$^{-1}$ & §\,\ref{sec:magnetic-diagnostics} \\
 \end{longtblr}
 
 \par\Needspace{7\baselineskip}\medskip\noindent\textbf{Хвилі в замагніченій плазмі (розд.~\ref{sec:mhd-waves})}\par\nobreak\smallskip
 \noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
 Символ & Значення & Одиниця (СГС) & Де \\
 $\vect B_0$, $\theta$ & рівноважне поле (вздовж осі $z$); кут між $\vect k$ і~$\vect B_0$ & Гс; рад & \eqref{eq:magnetosonic-biquad} \\
-$\rho_m$, $\rho_0$, $\delta\rho$ & масова густина, її рівноважне значення й~збурення (не плутати з~густиною заряду $\rho$) & г$/$см$^{3}$ & \eqref{eq:wave-linear-continuity} \\
-$p_e$, $p_i$, $\beta$ & тиск електронів, іонів; $\beta=8\pi p/B^2$ & дин$/$см$^{2}$; --- & розд.~\ref{sec:mhd} \\
-$\gamma$, $\gamma_e$, $\gamma_i$ & показник адіабати: спільний; електронів ($\gamma_e=1$, ізотермічні); іонів ($\gamma_i=3$, одновимірне стискання) & --- & §\,\ref{sec:sound-wave}\,(с.\,\pageref{sec:sound-wave}) \\
-$c_s$ & швидкість звуку $\sqrt{\gamma(p_e+p_i)/\rho_m}$; для іонного звуку $\sqrt{(ZT_e+3T_i)/m_i}$ & см/с & \eqref{eq:wave-sound-equation}, \eqref{eq:ion-acoustic} \\
-$v_A$, $\vect v_A$ & альвенівська швидкість $B_0/\sqrt{4\pi\rho_0}$ (вектор вздовж $\vect B_0$) & см/с & \eqref{eq:wave-alfven-speed} \\
-$v_\pm$ & фазові швидкості швидкої ($+$) і~повільної ($-$) магнітозвукових мод & см/с & \eqref{eq:wave-magnetosonic-general} \\
-$\nu_m$ & магнітна в'язкість $c^2/4\pi\sigma$ (коефіцієнт дифузії поля) & см$^{2}/$с & §\,\ref{sec:linear-mhd}\,(с.\,\pageref{sec:linear-mhd}) \\
-$\omega_{ce}$, $\omega_{ci}$, $\Omega_s$ & циклотронні частоти електрона $eB_0/m_ec$ та~іона $ZeB_0/m_ic$; $\Omega_s=q_sB_0/m_sc$ зі~знаком & с$^{-1}$ & §\,\ref{sec:cold-magnetized}\,(с.\,\pageref{sec:cold-magnetized}) \\
-$\omega_{ps}$ & плазмова частота сорту $s$ ($\omega_{pe}$, $\omega_{pi}$) & с$^{-1}$ & \eqref{eq:stix-RLP} \\
-$\hat\varepsilon$; $S$, $D$, $P$, $R$, $L$ & тензор діелектричної проникності та~його елементи (позначення Стікса) & --- & \eqref{eq:stix-tensor}, \eqref{eq:stix-RLP} \\
-$\omega_R$, $\omega_L$ & частоти відсікання $R$- і~$L$-хвиль вздовж поля & с$^{-1}$ & §\,\ref{sec:cold-magnetized}\,(с.\,\pageref{sec:cold-magnetized}) \\
-$\omega_{UH}$, $\omega_{LH}$ & верхній і~нижній гібридні резонанси & с$^{-1}$ & \eqref{eq:upper-hybrid} \\
-$\psi$ & кут обертання Фарадея & рад & \eqref{eq:faraday-rotation} \\
+$\gamma$, $\gamma_e$, $\gamma_i$ & показник адіабати (електронів $\gamma_e=1$, іонів $\gamma_i=3$ в~іонному звуку) & --- & §\,\ref{sec:sound-wave}, \ref{sec:ion-acoustic} \\
+$c_s$, $v_A$, $v_\pm$ & швидкості звуку, альвенівської та~магнітозвукових (швидкої/повільної) мод & см/с & \eqref{eq:wave-alfven-speed}, \eqref{eq:wave-magnetosonic-general} \\
+$\nu_m$ & магнітна в'язкість $c^2/(4\pi\sigma)$ (коефіцієнт дифузії поля) & см$^{2}/$с & §\,\ref{sec:linear-mhd} \\
+$\Omega_s$, $\omega_{ps}$ & циклотронна частота зі~знаком $q_sB_0/(m_sc)$; плазмова частота сорту $s$ & с$^{-1}$ & \eqref{eq:stix-RLP} \\
+$\hat\varepsilon$; $S,D,P,R,L$ & тензор діелектричної проникності та~його елементи в~позначеннях Стікса & --- & \eqref{eq:stix-tensor}, \eqref{eq:stix-RLP} \\
+$\omega_R$, $\omega_L$; $\omega_{UH}$, $\omega_{LH}$ & частоти відсікання $R$- і~$L$-хвиль; верхній і~нижній гібридні резонанси & с$^{-1}$ & \eqref{eq:upper-hybrid}, §\,\ref{sec:cold-magnetized} \\
+$\psi$ & кут фарадеївського обертання площини поляризації & рад & \eqref{eq:faraday-rotation} \\
 \end{longtblr}
 
-\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Рідинний опис і МГД (розд.~\ref{sec:mhd})}\par\nobreak\smallskip
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Кінетичний опис плазми (розд.~\ref{sec:plasma-kinetic})}\par\nobreak\smallskip
 \noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
 Символ & Значення & Одиниця (СГС) & Де \\
-$\sigma$ & електропровідність плазми (не плутати з~поверхневою густиною заряду) & с$^{-1}$ & розд.~\ref{sec:mhd} \\
-$\rho_q$ & густина нескомпенсованого заряду, $\rho_q=\nabla\cdot\vect E/4\pi$ (у~квазінейтральній плазмі мала) & СГСЕ$/$см$^{3}$ & розд.~\ref{sec:mhd} \\
-$\vect R_{ei}=-\vect R_{ie}$ & сила тертя між електронами й~іонами (передача імпульсу при зіткненнях) & дин$/$см$^{3}$ & розд.~\ref{sec:mhd} \\
-$T_{ij}$ & максвеллівський тензор напружень магнітного поля $\bigl(B_iB_j-\tfrac12B^2\delta_{ij}\bigr)/4\pi$ & дин$/$см$^{2}$ & розд.~\ref{sec:mhd} \\
-$R_m$, $\tau_d$ & магнітне число Рейнольдса $4\pi\sigma Lv/c^2$ і~час дифузії поля $4\pi\sigma L^2/c^2$ & ---; с & розд.~\ref{sec:mhd} \\
-$M_A$ & число Альвена $v/v_A$ & --- & розд.~\ref{sec:mhd} \\
-$\vect v_{*}$, $L_p$ & діамагнітна швидкість іонів $v_{*i}=cT_i/(eBL_p)$ і~характерна довжина профілю тиску $L_p=|p/p'|$ & см/с; см & розд.~\ref{sec:mhd} \\
-$\mathcal V$ & ЕРС у~котушці або поясі Роговського & СГСЕ & розд.~\ref{sec:mhd} \\
-$\eta$ & питомий опір плазми $1/\sigma$ (не в'язкість) & с & розд.~\ref{sec:mhd} \\
-$R_c$ & радіус кривизни силової лінії; сила натягу $B^2/4\pi R_c$ на~одиницю об'єму & см & розд.~\ref{sec:mhd} \\
-$\gamma_\perp$ & ефективний показник адіабати при стисканні поперек $\vect B$ ($=2$) & --- & розд.~\ref{sec:mhd} \\
-$n_c$ & кількість витків на~одиницю довжини пояса Роговського & см$^{-1}$ & розд.~\ref{sec:mhd} \\
+$f_s(\vect r,\vect v,t)$, $f_M$, $F_s$ & функція розподілу; максвеллівський розподіл; одновимірна редукована функція & см$^{-6}\cdot$с$^{3}$ & \eqref{eq:kinetic-density}, \eqref{eq:maxwell-distribution} \\
+$\vect c$, $\mathsf P_s$, $p_\perp$, $p_\parallel$ & хаотична швидкість $\vect v-\vect v_s$; тензор тиску; поперечний і~поздовжній тиски & см/с; дин$/$см$^{2}$ & \eqref{eq:pressure-tensor} \\
+$v_T$, $C_s[f]$, $\vect R_s$ & теплова швидкість $\sqrt{T/m}$; інтеграл зіткнень; обмін імпульсом між сортами & см/с; ---; дин$/$см$^{3}$ & \eqref{eq:thermal-speed-definition}, \eqref{eq:kinetic-collision} \\
+$\varepsilon(\omega,k)$, $\gamma$ & кінетична діелектрична проникність $\varepsilon_r+i\varepsilon_i$; декремент Ландау & ---; с$^{-1}$ & \eqref{eq:eps-kinetic}, \eqref{eq:landau-gamma} \\
+$\omega_b$ & баунс-частота захопленої хвилею частинки $\sqrt{ek^2\varphi_0/m_e}$ & с$^{-1}$ & §\,\ref{sec:landau-damping} \\
+$\sigma_T$, $\alpha$, $\sigma_\lambda$ & томсонівський переріз; параметр Солпітера $1/(k\lambda_{De})$; ширина спектра & см$^{2}$; ---; нм & \eqref{eq:scattering-parameter}, \eqref{eq:thomson-width} \\
 \end{longtblr}
 
-\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Зіткнення, провідність і перенос (розд.~\ref{sec:plasma-collisions})}\par\nobreak\smallskip
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Нестійкості плазми (розд.~\ref{sec:instability})}\par\nobreak\smallskip
 \noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
 Символ & Значення & Одиниця (СГС) & Де \\
-$\sigma_{\mathrm{зіт}}$ & переріз зіткнення в~газі (літеру $\sigma$ без індексу зарезервовано для провідності) & см$^{2}$ & розд.~\ref{sec:plasma-collisions} \\
-$v_T$, $\tau$, $\ell$ & теплова швидкість; час між зіткненнями $\tau=1/(nv_T\sigma_{\mathrm{зіт}})$; довжина вільного пробігу $\ell=v_T\tau$ & см/с; с; см & розд.~\ref{sec:plasma-collisions} \\
-$D$, $\eta$, $\kappa$ & коефіцієнти дифузії, в'язкості й~теплопровідності в~газі (за порядком величини $D\sim v_T^2\tau$, $\eta\sim nT\tau$, $\kappa\sim nT\tau/m$) & см$^{2}/$с; --- ; --- & розд.~\ref{sec:plasma-collisions} \\
-$b$, $b_{90}$ & прицільна відстань; $b_{90}=e^2/m_ev^2\sim e^2/T$~--- відстань, при якій електрон відхиляється на~$\sim\pi/2$ & см & рис.~\ref{fig:rutherford} \\
-$\theta$ & кут розсіяння на~одному іоні, $\operatorname{tg}(\theta/2)=b_{90}/b$ & рад & рис.~\ref{fig:rutherford} \\
-$\ln\Lambda$ & кулонівський логарифм $\ln(\lambda_D/b_{90})\sim\ln N_D$ & --- & табл.~\ref{tab:coulomb-log} \\
-$\nu_{ei}$, $\nu_{ee}$, $\nu_{ii}$ & частоти електрон-іонних, електрон-електронних, іон-іонних зіткнень; $\nu\equiv\nu_{ei}=1/\tau_e$ & с$^{-1}$ & \eqref{eq:nu-ei} \\
-$\tau_e$ & час між електрон-іонними зіткненнями $1/\nu_{ei}$ & с & \eqref{eq:nu-ei} \\
-$\lambda_{\mathrm{пр}}$ & довжина вільного пробігу $v_T/\nu$ ($=\ell$; у~розд.~\ref{sec:plasma-basics} її позначено $\lambda_{\mathrm{fp}}$) & см & \eqref{eq:collisionless} \\
-$\nu_{en}$, $\sigma_{en}$ & частота й~переріз зіткнень електрона з~нейтральним атомом, $\nu_{en}=n_n\sigma_{en}v_{Te}$ & с$^{-1}$; см$^{2}$ & розд.~\ref{sec:plasma-collisions} \\
-$\sigma_0$, $\sigma(\omega)$ & провідність у~сталому полі $n_ee^2/m_e\nu$; частотна провідність $\sigma_0/(1-i\omega/\nu)$ & с$^{-1}$ & \eqref{eq:drude} \\
-$\sigma_\parallel$, $\sigma_\perp$ & провідність вздовж і~поперек $\vect B$ (за Спітцером $\sigma_\parallel\approx1{,}96\,n_ee^2/m_e\nu_{ei}\propto T_e^{3/2}/\ln\Lambda$) & с$^{-1}$ & \eqref{eq:spitzer} \\
-$\eta_\parallel$, $\eta_\perp$ & питомий опір вздовж і~поперек $\vect B$ ($\eta_\perp\approx2\eta_\parallel$ у~повністю іонізованій плазмі) & с & розд.~\ref{sec:plasma-collisions} \\
-$Z_{\mathrm{eff}}$ & ефективний заряд іонів (збільшує опір) & --- & §\,\ref{sec:collision-diagnostics}\,(с.\,\pageref{sec:collision-diagnostics}) \\
-$\vect j$, $q$ & густина струму; питома потужність джоулевих втрат $\tfrac12\operatorname{Re}\sigma E_0^2$ & СГСЕ$/($см$^{2}\cdot$с$)$; ерг$/($см$^{3}\cdot$с$)$ & \eqref{eq:drude} \\
-$E_D$, $v_c$ & поле Драйсера $4\pi e^3n\ln\Lambda/T_e$; критична швидкість втікання $v_{Te}\sqrt{E_D/E}$ & СГС (поле); см/с & \eqref{eq:dreicer} \\
-$\kappa_e$, $\kappa_\parallel$, $\kappa_\perp$ & теплопровідність електронів; вздовж і~поперек $\vect B$, $\kappa_\perp\sim\kappa_\parallel(\nu/\omega_c)^2$ & см$^{-1}\cdot$с$^{-1}$ ($T$ в~енергетичних одиницях) & розд.~\ref{sec:plasma-collisions} \\
-$D_s$, $\mu_s$ & коефіцієнт дифузії й~рухливість сорту $s$, $D_s=\mu_sT_s/e$ (співвідношення Ейнштейна) & см$^{2}/$с; СГС (рухливість) & §\,\ref{sec:ambipolar}\,(с.\,\pageref{sec:ambipolar}) \\
-$D_a$ & амбіполярний коефіцієнт дифузії $\approx D_i(1+T_e/T_i)$ & см$^{2}/$с & \eqref{eq:ambipolar} \\
-$D_\perp$, $D_\parallel$, $D_{a\perp}$ & коефіцієнти дифузії поперек і~вздовж $\vect B$, $D_\perp\sim r_L^2\nu$; амбіполярний поперек $\vect B$ & см$^{2}/$с & §\,\ref{sec:ambipolar}\,(с.\,\pageref{sec:ambipolar}) \\
-$D_B$ & бомівська дифузія $cT/16eB$ & см$^{2}/$с & §\,\ref{sec:ambipolar}\,(с.\,\pageref{sec:ambipolar}) \\
-$M$, $\lambda_0$, $\Delta\lambda$ & маса іона; довжина хвилі лінії; повна ширина лінії на~половині висоти (допплерівська $\Delta\lambda/\lambda_0=\sqrt{8\ln2\,T_i/Mc^2}$) & г; нм; нм & \eqref{eq:doppler-width} \\
+$\omega=\omega_r+i\gamma$, $\tau_{\mathrm{inst}}$ & комплексна частота; інкремент ($\gamma>0$) і~час росту $1/\gamma$ & с$^{-1}$; с & \eqref{eq:instability-complex-frequency}, \eqref{eq:instability-time} \\
+$A$, $g_{\mathrm{eff}}$, $\boldsymbol\kappa$ & число Атвуда $(\rho_2-\rho_1)/(\rho_2+\rho_1)$; ефективна гравітація; вектор кривини & ---; см/с$^{2}$; см$^{-1}$ & \eqref{eq:RT-growth}, \eqref{eq:interchange-growth} \\
+$\vect\xi$, $\vect Q$, $\delta W$, $\gamma_{\mathrm{ad}}$ & зміщення плазми; збурення поля $\nabla\times(\vect\xi\times\vect B)$; потенціальна енергія; показник адіабати & см; Гс; ерг; --- & \eqref{eq:energy-principle}, \eqref{eq:deltaW} \\
+$\omega_*$, $v_*$, $L_n$, $\rho_s$ & дрейфова частота й~швидкість; масштаб концентрації $|n/n'|$; іонно-звуковий гірорадіус & с$^{-1}$; см/с; см & \eqref{eq:drift-wave}, §\,\ref{sec:drift-waves} \\
+$m$, $n$, $r_s$, $\mathcal E$ & полоїдальне й~тороїдальне числа моди; радіус резонансної поверхні; ЕРС котушки Мірнова & ---; см; СГСЕ & \eqref{eq:mirnov}, §\,\ref{sec:instability-diagnostics} \\
+\end{longtblr}
+
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Магнітне утримання плазми (розд.~\ref{sec:magnetic-confinement})}\par\nobreak\smallskip
+\noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
+Символ & Значення & Одиниця (СГС) & Де \\
+$N_1$, $\overline T$, $I$ & погонна концентрація частинок у~пінчі; середня температура; повний струм & см$^{-1}$; еВ; СГСЕ/с (А) & \eqref{eq:Bennett} \\
+$R$, $a$, $\varepsilon=r/R$ & великий і~малий радіуси тора; обернене аспектне відношення & см; --- & §\,\ref{sec:toroidal}, \ref{sec:neoclassical} \\
+$q$, $s$ & запас стійкості $rB_\varphi/(RB_\theta)$; магнітний шир $(r/q)\,dq/dr$ & --- & §\,\ref{sec:toroidal} \\
+$f_t$, $\Delta_b$, $\nu_*$, $D_{\mathrm{neo}}$ & частка захоплених частинок; ширина банана; зіткнювальність; неокласична дифузія & ---; см; ---; см$^{2}/$с & \eqref{eq:banana-width}, \eqref{eq:neoclassical} \\
+$j_{\mathrm{bs}}$, $\Delta$, $\beta_p$, $l_i$ & бутстреп-струм; зсув Шафранова; полоїдальна бета; внутрішня індуктивність & СГСЕ$/($см$^{2}\cdot$с$)$; см; --- & \eqref{eq:shafranov-diagnostic}, §\,\ref{sec:beta-limits} \\
+$\beta_{\max}$, $\beta_N$, $n_G$ & межа Тройона й~нормована бета ($\approx2{,}8$); гранична концентрація Грінвальда & \%; ---; см$^{-3}$ & \eqref{eq:troyon}, §\,\ref{sec:beta-limits} \\
+\end{longtblr}
+
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Керований термоядерний синтез (розд.~\ref{sec:fusion})}\par\nobreak\smallskip
+\noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
+Символ & Значення & Одиниця (СГС) & Де \\
+$\langle\sigma v\rangle$, $E_f$, $E_\alpha$, $E_n$ & швидкість реакції синтезу; повна енергія ($17{,}6$~МеВ), $\alpha$-частинки й~нейтрона & см$^{3}/$с; МеВ & розд.~\ref{sec:fusion} \\
+$m_r$, $E_G$, $E_0$ & зведена маса ядер; енергія Гамова; енергія піка Гамова & г; МеВ; кеВ & \eqref{eq:gamow}, \eqref{eq:gamow-peak} \\
+$\tau_E$, $n\tau_E$, $nT\tau_E$ & час утримання енергії; параметр Лоусона; потрійний добуток & с; см$^{-3}\cdot$с; кеВ$\cdot$с$\cdot$см$^{-3}$ & \eqref{eq:lawson} \\
+$P_f$, $P_\alpha$, $P_{br}$, $P_{\mathrm{aux}}$ & питомі/повні потужності синтезу, $\alpha$-нагрівання, гальмівна та~зовнішнього нагрівання & Вт/см$^{3}$ (МВт) & розд.~\ref{sec:fusion} \\
+$E_{\mathrm{crit}}$, $M$ & критична енергія гальмування $\alpha$-частинок; коефіцієнт підсилення енергії в~бланкеті & кеВ; --- & розд.~\ref{sec:fusion} \\
+$Q$, $G$, $\eta_{\mathrm{th}}$, $\eta_{\mathrm{aux}}$ & коефіцієнти підсилення плазми й~мішені ІТС; термічний ККД і~ККД нагрівання & --- & розд.~\ref{sec:fusion} \\
+$\rho R$, $\Delta E_{\mathrm{FWHM}}$ & параметр інерційного утримання; допплерівська ширина нейтронної лінії & г/см$^{2}$; кеВ & розд.~\ref{sec:fusion}, §\,\ref{sec:fusion-diagnostics} \\
+\end{longtblr}
+
+\par\Needspace{7\baselineskip}\medskip\noindent\textbf{Газові розряди та ієрархія масштабів (розд.~\ref{sec:discharge}--\ref{sec:plasma-scales})}\par\nobreak\smallskip
+\noindent\begin{longtblr}{colspec={X[0.9,c,m]X[3.4,l,m]X[1.5,c,m]X[1.5,c,m]}}
+Символ & Значення & Одиниця (СГС) & Де \\
+$\varepsilon_{iz}$, $\sigma_{iz}$, $k_{iz}$ & енергія, переріз і~константа швидкості іонізації електронним ударом & еВ; см$^{2}$; см$^{3}/$с & \eqref{eq:thomson-iz}, \eqref{eq:kiz} \\
+$\alpha$, $\gamma$, $pd$, $V_b$ & перший і~другий коефіцієнти Таунсенда; параметр Пашена; напруга пробою & см$^{-1}$; ---; Торр$\cdot$см; В & \eqref{eq:townsend-alpha}--\eqref{eq:paschen} \\
+$s$, $V_0$, $\lambda_i$ & товщина й~напруга шару Чайлда--Ленгмюра; довжина вільного пробігу іона & см; В; см & \eqref{eq:sheath-thickness}, §\,\ref{sec:discharge-sheath} \\
+$d_{\mathrm{eff}}$, $S_{\mathrm{eff}}$, $\mathcal E_T$, $P_{\mathrm{abs}}$ & ефективний розмір і~площа втрат; енергетична ціна пари; поглинена потужність & см; см$^{2}$; еВ; Вт & \eqref{eq:global-te}--\eqref{eq:global-n} \\
+$V_{\mathrm{dc}}$, $C_{\mathrm{F,Ar}}$, $g_e(\varepsilon)$ & напруга автозміщення ЄЗП; стала актинометрії; ФРЕЕ за~Дрювестейном & В; ---; см$^{-3}\cdot$ерг$^{-1}$ & §\,\ref{sec:rf-sources}, \eqref{eq:actinometry}, \eqref{eq:druyvesteyn} \\
+$\mathrm{Kn}$ & число Кнудсена $\lambda_{\mathrm{пр}}/L$ & --- & \eqref{eq:plasma-knudsen} \\
 \end{longtblr}
 }
 
-\paragraph{Символи з кількома значеннями.} У~розд.~\ref{sec:plasma-basics}, \ref{sec:mhd-waves} і~\ref{sec:plasma-collisions} деякі літери означають різні величини;
-значення визначається контекстом та індексами.
+\paragraph{Символи з~кількома значеннями.} У~різних розділах книги деякі літери означають різні величини;
+значення визначається контекстом та індексами:
 \begin{itemize}
-	\item $I$~--- енергія іонізації (\S\,\ref{sec:saha}) і~струм на зонд (\S\,\ref{sec:bohm-sheath});
-	\item $\Gamma$~--- параметр зв'язку~\eqref{eq:Gamma} ; з~індексом виду ($\Gamma_i$, $\Gamma_e$)~--- потік частинок (на стінку, при дифузії);
-	\item $n_s$~--- концентрація сорту $s$ (§\,\ref{sec:debye-screening}\,(с.\,\pageref{sec:debye-screening})); концентрацію на межі шару позначено $n_\mathrm{sh}$;
-	\item $a$~--- середня відстань між частинками (розмір зонда позначено $r_p$);
-	\item $\rho$~--- густина заряду; ларморівський радіус позначено $r_{L}$ ($r_{Le}$ для електрона), а~не $\rho$;
-	\item $u$~--- швидкість іонів у~шарі; допоміжна змінна $u=r\varphi$ у~§\,\ref{sec:debye-screening}\,(с.\,\pageref{sec:debye-screening}) вживається лише в~одному виведенні;
-	\item $\lambda$ без індексу~--- довжина екранування в~загальному випадку~\eqref{eq:screening-general}, $\lambda_D$~--- дебаївська;
-	\item $E$~--- напруженість електричного поля, $E_F$~--- енергія Фермі;
-	\item $N$~--- показник заломлення (розд.~\ref{sec:plasma-waves}); у~розд.~\ref{sec:plasma-basics} $N_D$~--- число частинок у~дебаївській сфері, а~$n$~--- завжди концентрація;
-	\item $\delta$~--- товщина скін-шару (розд.~\ref{sec:plasma-waves}) і~дельта-функція $\delta(\vect r)$;
-	\item $S$~--- площа зонда (розд.~\ref{sec:plasma-basics}) і~елемент тензора Стікса (розд.~\ref{sec:mhd-waves});
-	\item $\lambda$~--- довжина екранування (розд.~\ref{sec:plasma-basics}) і~довжина хвилі в~обертанні Фарадея (розд.~\ref{sec:mhd-waves});
-	\item $c_s$~--- $\sqrt{T_e/m_i}$ у~розд.~\ref{sec:plasma-basics} (межа $T_i\ll T_e$) і~загальна швидкість звуку в~розд.~\ref{sec:mhd-waves};
-	\item $\rho_m$~--- масова густина (розд.~\ref{sec:mhd-waves}), на~відміну від густини заряду $\rho$;
-	\item $\sigma$ без індексу~--- провідність (розд.~\ref{sec:mhd}, \ref{sec:plasma-collisions}) і~поверхнева густина заряду (\S\,\ref{sec:debye-layer}); переріз зіткнення позначено $\sigma_{\mathrm{зіт}}$, $\sigma_{en}$;
-	\item $\eta$~--- питомий опір $1/\sigma$ (розд.~\ref{sec:mhd}, \ref{sec:plasma-collisions}); у~вступі розд.~\ref{sec:plasma-collisions} за~порядком величини $\eta\sim nT\tau$~--- в'язкість газу;
-	\item $\theta$~--- кут між $\vect k$ і~$\vect B_0$ (розд.~\ref{sec:mhd-waves}) і~кут розсіяння на~іоні (розд.~\ref{sec:plasma-collisions});
-	\item $\mu$~--- хімічний потенціал (\S\,\ref{sec:saha}) і~рухливість $\mu_s$ (розд.~\ref{sec:plasma-collisions});
-	\item $q$~--- пробний заряд (розд.~\ref{sec:plasma-basics}) і~питома потужність джоулевих втрат (розд.~\ref{sec:plasma-collisions});
-	\item $\nu$ без індексу~--- частота зіткнень електрона з~іонами $\nu_{ei}$; магнітну в'язкість позначено $\nu_m$.
+	\item $A$~--- масове число іона (розд.~\ref{sec:particle-motion}, \ref{sec:fusion}) і~число Атвуда (розд.~\ref{sec:instability});
+	\item $a$~--- середня міжелектронна відстань $n^{-1/3}$ (розд.~\ref{sec:plasma-basics}) і~малий радіус тора чи трубки (розд.~\ref{sec:magnetic-confinement}, \ref{sec:discharge});
+	\item $I$~--- енергія іонізації (§\,\ref{sec:saha}) та~електричний струм (зонд, пінч, токамак);
+	\item $L$~--- характерний масштаб плазми (наскрізь), оболонка Мак-Ілвайна (§\,\ref{sec:dipole}) і~елемент тензора Стікса (§\,\ref{sec:cold-magnetized});
+	\item $Q$~--- густина потоку енергії на~стінку (§\,\ref{sec:bohm-sheath}) і~коефіцієнт підсилення термоядерної плазми (розд.~\ref{sec:fusion});
+	\item $R_m$~--- дзеркальне відношення $B_{\max}/B_{\min}$ (§\,\ref{sec:magnetic-mirror}) і~магнітне число Рейнольдса (розд.~\ref{sec:mhd}, \ref{sec:plasma-scales});
+	\item $S$~--- площа зонда/котушки, елемент тензора Стікса (§\,\ref{sec:cold-magnetized}), число Лундквіста (§\,\ref{sec:reconnection}) і~астрофізичний $S$-фактор (§\,\ref{sec:gamow});
+	\item $\alpha$~--- ступінь іонізації (§\,\ref{sec:saha}), параметр Солпітера $1/(k\lambda_{De})$ (§\,\ref{sec:thomson}), стала тонкої структури (§\,\ref{sec:gamow}) і~коефіцієнт Таунсенда (§\,\ref{sec:townsend});
+	\item $\Gamma$~--- параметр зв'язку~\eqref{eq:Gamma}; з~індексом виду ($\Gamma_i$, $\Gamma_e$)~--- потік частинок;
+	\item $\gamma$~--- показник адіабати (у~\eqref{eq:deltaW} позначено $\gamma_{\mathrm{ad}}$), фактор Лоренца (розд.~\ref{sec:particle-motion}), інкремент/декремент $\operatorname{Im}\omega$ (розд.~\ref{sec:plasma-kinetic}--\ref{sec:instability}) і~коефіцієнт вторинної емісії (§\,\ref{sec:townsend});
+	\item $\varepsilon$~--- діелектрична проникність (розд.~\ref{sec:plasma-waves}, \ref{sec:mhd-waves}, \ref{sec:plasma-kinetic}), обернене аспектне відношення $r/R$ (§\,\ref{sec:neoclassical}) та~енергія частинки (розд.~\ref{sec:discharge});
+	\item $\eta$~--- питомий опір $1/\sigma$ (розд.~\ref{sec:plasma-collisions}, \ref{sec:mhd}), динамічна в'язкість $\eta_{\parallel i}$ (розд.~\ref{sec:plasma-collisions}) і~ККД $\eta_{\mathrm{th}}, \eta_{\mathrm{aux}}$ (розд.~\ref{sec:fusion});
+	\item $\theta$~--- пітч-кут (розд.~\ref{sec:particle-motion}), кут розсіяння (розд.~\ref{sec:plasma-collisions}), кут між $\vect k$ і~$\vect B_0$ (розд.~\ref{sec:mhd-waves}) і~полоїдальний кут (розд.~\ref{sec:magnetic-confinement});
+	\item $\lambda$~--- довжина хвилі, довжина екранування~\eqref{eq:screening-general}, дебаївська довжина $\lambda_D$, довжина вільного пробігу $\lambda_{\mathrm{пр}}$ і~магнітна широта (§\,\ref{sec:dipole});
+	\item $\mu$~--- хімічний потенціал (§\,\ref{sec:saha}), магнітний момент орбіти (§\,\ref{sec:magnetic-moment}) і~рухливість $\mu_s$ (§\,\ref{sec:ambipolar});
+	\item $q$~--- пробний заряд (розд.~\ref{sec:plasma-basics}), питома потужність джоулевих втрат (розд.~\ref{sec:plasma-collisions}) і~запас стійкості (розд.~\ref{sec:instability}--\ref{sec:magnetic-confinement});
+	\item $\rho$~--- густина заряду ($\rho_q$ у~розд.~\ref{sec:mhd}), на~відміну від масової густини $\rho_m$ (у~розд.~\ref{sec:fusion} $\rho R$);
+	\item $\sigma$~--- електропровідність (розд.~\ref{sec:plasma-collisions}, \ref{sec:mhd}), поверхнева густина заряду (§\,\ref{sec:debye-layer}) і~переріз реакції/розсіяння ($\sigma_{\mathrm{зіт}}, \sigma_T, \sigma_{iz}$);
+	\item $\chi$~--- безрозмірний потенціал (§\,\ref{sec:bohm-sheath}), магнітна сприйнятливість (§\,\ref{sec:magnetic-moment}) і~температуропровідність $\chi_\perp$ (розд.~\ref{sec:mhd});
+	\item $\omega_b$~--- частота відбиття в~магнітній пастці (§\,\ref{sec:longitudinal-invariant}), баунс-частота захоплення хвилею (§\,\ref{sec:landau-damping}) і~плазмова частота пучка (§\,\ref{sec:two-stream}).
 \end{itemize}
-

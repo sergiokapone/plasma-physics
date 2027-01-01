@@ -18,6 +18,7 @@
 	\draw[thin, blue!70!black] (-0.74,0.88) -- (-1.45,1.85) node[anchor=south east, inner sep=1pt, font=\footnotesize] {альвенівська};
 	\draw[thin, green!50!black] (0.40,-0.70) -- (1.35,-1.85) node[anchor=north west, inner sep=1pt, font=\footnotesize] {повільна};
 	% кут
-	\draw[dashed] (0,0) -- (35:2.0) ;
-	\draw (0,0.6) arc[start angle=90, end angle=55, radius=0.6] node[midway, above, font=\footnotesize] {$\theta$};
+	\draw[dashed] (0,0) -- (55:2.0);
+	\draw (0,0.6) arc[start angle=90, end angle=55, radius=0.6];
+	\node[font=\footnotesize] at (72.5:0.74) {$\theta$};
 \end{tikzpicture}

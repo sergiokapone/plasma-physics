@@ -46,7 +46,7 @@
 			plot ({\x*\L}, {-1.1*sinh(2*ln((1+0.6351*exp(-\x))/(1-0.6351*exp(-\x))))/10.02});
 		\draw[dashed, gray] (\L,-1.2) -- (\L,0.5);
 		\node[font=\footnotesize, align=left, anchor=west] at (1.9*\L,-0.55)
-			{екрануючий заряд\\ $\int\rho\,dx=-\sigma$};
+			{екранувальний заряд\\ $\int\rho\,dx=-\sigma$};
 	\end{scope}
 	% ---------- (в) потенціал ----------
 	\begin{scope}
@@ -61,7 +61,7 @@
 			plot ({\x*\L}, {0.8*3*exp(-\x)});
 		\draw[very thick, blue!70!black, domain=0:\W, samples=80, smooth]
 			plot ({\x*\L}, {0.8*2*ln((1+0.6351*exp(-\x))/(1-0.6351*exp(-\x)))});
-		\node[font=\footnotesize, blue!70!black, anchor=west] at (1.5*\L,2.1) {Гуї~--- Чепмен};
+		\node[font=\footnotesize, blue!70!black, anchor=west] at (1.5*\L,2.1) {Гуї--Чепмен};
 		\node[font=\footnotesize, red!70!black, anchor=west] at (1.5*\L,1.6) {лінійна теорія};
 		\node[font=\footnotesize, anchor=east] at (0,2.4) {$3$};
 		\draw (-0.05,2.4) -- (0.05,2.4);

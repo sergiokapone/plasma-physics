@@ -1,0 +1,52 @@
+\begin{tikzpicture}[>=latex',
+	carrow/.style={postaction={decorate,
+		decoration={markings, mark=at position #1 with {\arrow{>}}}}}]
+
+	% (а) Im omega > 0
+	\begin{scope}[xshift=0cm]
+		\node[font=\footnotesize] at (0.15,1.65) {(а)~$\operatorname{Im}\omega>0$};
+		\draw[->, black!65] (-1.65,0) -- (2.05,0) node[below, font=\scriptsize] {$\operatorname{Re}v$};
+		\draw[->, black!65] (0,-1.32) -- (0,1.32) node[right, font=\scriptsize] {$\operatorname{Im}v$};
+		% контур уздовж дійсної осі
+		\draw[blue!70!black, very thick, postaction={decorate,
+			decoration={markings, mark=at position 0.28 with {\arrow{>}},
+			mark=at position 0.78 with {\arrow{>}}}}] (-1.52,0) -- (1.82,0);
+		\node[font=\footnotesize, blue!70!black] at (-1.15,0.28) {$C_L$};
+		% полюс у верхній півплощині
+		\fill[red!75!black] (0.78,0.58) circle (1.9pt);
+		\node[font=\scriptsize, red!75!black, above=2pt] at (0.78,0.58) {$\omega/k$};
+	\end{scope}
+
+	% (б) Im omega = 0
+	\begin{scope}[xshift=5.1cm]
+		\node[font=\footnotesize] at (0.15,1.65) {(б)~$\operatorname{Im}\omega=0$};
+		\draw[->, black!65] (-1.65,0) -- (2.05,0) node[below, font=\scriptsize] {$\operatorname{Re}v$};
+		\draw[->, black!65] (0,-1.32) -- (0,1.32) node[right, font=\scriptsize] {$\operatorname{Im}v$};
+		% контур з обходом полюса знизу півколом
+		\draw[blue!70!black, very thick, carrow=0.45] (-1.52,0) -- (0.50,0);
+		\draw[blue!70!black, very thick, carrow=0.52] (0.50,0) arc[start angle=180, end angle=360, radius=0.28];
+		\draw[blue!70!black, very thick, carrow=0.58] (1.06,0) -- (1.82,0);
+		\node[font=\footnotesize, blue!70!black] at (-1.15,0.28) {$C_L$};
+		% полюс на дійсній осі
+		\fill[red!75!black] (0.78,0) circle (1.9pt);
+		\node[font=\scriptsize, red!75!black, above=2pt] at (0.78,0.03) {$\omega/k$};
+	\end{scope}
+
+	% (в) Im omega < 0
+	\begin{scope}[xshift=10.2cm]
+		\node[font=\footnotesize] at (0.15,1.65) {(в)~$\operatorname{Im}\omega<0$};
+		\draw[->, black!65] (-1.65,0) -- (2.05,0) node[below, font=\scriptsize] {$\operatorname{Re}v$};
+		\draw[->, black!65] (0,-1.32) -- (0,1.32) node[right, font=\scriptsize] {$\operatorname{Im}v$};
+		% деформований контур Ландау в нижній півплощині
+		\draw[blue!70!black, very thick, carrow=0.45] (-1.52,0) -- (0.20,0);
+		\draw[blue!70!black, very thick, carrow=0.50]
+			(0.20,0) .. controls (0.46,0) and (0.46,-0.32) .. (0.46,-0.70)
+			arc[start angle=180, end angle=360, radius=0.32]
+			.. controls (1.10,-0.32) and (1.10,0) .. (1.36,0);
+		\draw[blue!70!black, very thick, carrow=0.58] (1.36,0) -- (1.82,0);
+		\node[font=\footnotesize, blue!70!black] at (-1.15,0.28) {$C_L$};
+		% полюс у нижній півплощині
+		\fill[red!75!black] (0.78,-0.70) circle (1.9pt);
+		\node[font=\scriptsize, red!75!black] at (0.78,-0.36) {$\omega/k$};
+	\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,42 @@
+\begin{tikzpicture}
+	\begin{axis}[
+		width=0.88\linewidth, height=0.68\linewidth,
+		axis lines=middle, xmin=0, xmax=4.5, ymin=0, ymax=2.7,
+		xlabel={$kc/\omega_{pe}$}, ylabel={$\omega/\omega_{pe}$},
+		every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+		every axis y label/.style={at={(current axis.north west)},above=2mm},
+		ytick={0.618,1,1.414,1.618},
+		yticklabels={$\omega_L$,$\omega_{pe}$,$\omega_{UH}$,$\omega_R$},
+		xtick=\empty,
+		clip=true]
+		% холодна електронна плазма: omega_pe = omega_ce = 1
+		% зона непрозорості X-моди (omega_UH < omega < omega_R)
+		\fill[red!10] (axis cs:0,1.4142) rectangle (axis cs:4.5,1.6180);
+		% світлова пряма omega = kc
+		\addplot[dashed, gray, domain=0:2.7] ({x},{x});
+		% асимптота верхнього гібридного резонансу та межа відсікання omega_R
+		\draw[dotted, red!60!black] (axis cs:0,1.4142) -- (axis cs:4.5,1.4142);
+		\draw[dotted, red!40!black] (axis cs:0,1.6180) -- (axis cs:4.5,1.6180);
+		% O-мода: k = sqrt(w^2 - 1)
+		\addplot[very thick, blue!70!black, domain=1.00001:1.2, samples=40, variable=\w]
+			({sqrt(max(0,\w^2-1))},{\w});
+		\addplot[very thick, blue!70!black, domain=1.2:2.7, samples=60, variable=\w]
+			({sqrt(max(0,\w^2-1))},{\w});
+		% X-мода, нижня гілка (omega_L < omega < omega_UH)
+		\addplot[very thick, red!70!black, domain=0.61804:1.30, samples=70, variable=\w]
+			({sqrt(max(0,(\w^4-3*\w^2+1)/(\w^2-2)))},{\w});
+		\addplot[very thick, red!70!black, domain=1.30:1.396, samples=80, variable=\w]
+			({sqrt(max(0,(\w^4-3*\w^2+1)/(\w^2-2)))},{\w});
+		% X-мода, верхня гілка (omega > omega_R)
+		\addplot[very thick, red!70!black, domain=1.61804:1.80, samples=50, variable=\w]
+			({sqrt(max(0,(\w^4-3*\w^2+1)/(\w^2-2)))},{\w});
+		\addplot[very thick, red!70!black, domain=1.80:2.7, samples=60, variable=\w]
+			({sqrt(max(0,(\w^4-3*\w^2+1)/(\w^2-2)))},{\w});
+		% підписи гілок і зон
+		\node[font=\footnotesize, blue!70!black, anchor=east] at (axis cs:0.65,1.24) {$O$};
+		\node[font=\footnotesize, red!70!black, anchor=east] at (axis cs:1.45,2.10) {$X$};
+		\node[font=\footnotesize, red!70!black, anchor=west] at (axis cs:2.45,1.10) {$X$};
+		\node[font=\scriptsize, red!70!black] at (axis cs:3.10,1.516) {зона непрозорості $X$};
+		\node[font=\footnotesize, gray, anchor=west] at (axis cs:2.55,2.30) {$\omega=kc$};
+	\end{axis}
+\end{tikzpicture}

@@ -1,6 +1,6 @@
 \protect \section *{Розділ~\ref *{sec:mhd}. \nameref *{sec:mhd}}
 \begin{Solution}{5.{1}}
-		$p=B^2/8\pi=2\pi n^2I^2/c^2$, $B=4\pi nI/c$.
+		$p=B^2/(8\pi)=2\pi n_c^2I^2/c^2$, де $B=4\pi n_cI/c$.
 	
 \end{Solution}
 \begin{Solution}{5.{2}}
@@ -16,28 +16,47 @@
 	
 \end{Solution}
 \begin{Solution}{5.{5}}
-		$B^2/8\pi\approx1{,}1\times10^{8}$~дин/см$^2\approx112$~бар, $\beta\approx3\,\%$.
+		$\partial_jT_{ij}=\frac{1}{4\pi}\bigl[(\partial_jB_i)B_j+B_i(\partial_jB_j)-B_j\partial_iB_j\bigr]
+		=\frac{1}{4\pi}\bigl[(\vect B\cdot\nabla)\vect B-\nabla(B^2/2)\bigr]_i=\frac{1}{4\pi}[(\rot\vect B)\times\vect B]_i=(\vect j\times\vect B/c)_i$
+		(з~урахуванням $\nabla\cdot\vect B=0$ і~закону Ампера).
+		$B^2/(8\pi)\approx1{,}1\times10^{8}$~дин/см$^2\approx112$~бар, $\beta\approx2{,}9\,\%\approx3\,\%$.
 	
 \end{Solution}
 \begin{Solution}{5.{6}}
-		$v_A\approx7{,}7\times10^{8}$~см/с, $t=L/v_A\approx1{,}3\times10^{-7}$~с.
+		Для струни з~натягом $T_{\mathrm{н}}$ і~лінійною густиною $\lambda$ фазова швидкість поперечної хвилі
+		дорівнює $\sqrt{T_{\mathrm{н}}/\lambda}$; у~розрахунку на~одиницю площі перерізу трубки натяг становить
+		$B^2/(4\pi)$, а~масова густина~--- $\rho_m$, звідки $v_A=\sqrt{(B^2/4\pi)/\rho_m}=B/\sqrt{4\pi\rho_m}$.
+		Для дейтерію $v_A\approx7{,}7\times10^{8}$~см/с, $t=L/v_A\approx1{,}3\times10^{-7}$~с.
 	
 \end{Solution}
 \begin{Solution}{5.{7}}
-		$\lambda_{\mathrm{пр}}\sim10^{6}$~см (10~км), $r_{Li}\approx0{,}3$~см, для іонів $D_\perp/D_\parallel\sim(\nu_{ii}/\omega_{ci})^2\sim10^{-13}$, для електронів $(\nu_{ei}/\omega_{ce})^2\sim10^{-17}$.
-	Уздовж поля частинки вільно пролітають $\lambda_{\mathrm{пр}}\gg L$, а~поперек поля гірація з~$r_L\ll L$ локалізує їх: роль довжини пробігу відіграє $r_L$.
+		$\nu_{ei}\approx4{,}9\times10^{3}~\mathrm{с}^{-1}$, $\lambda_{\mathrm{пр}}\approx8{,}5\times10^{5}$~см ($8{,}5$~км), $r_{Li}\approx0{,}29$~см.
+		Класичну дифузію частинок $D_\perp\sim r_{Le}^2\nu_{ei}=r_{Li}^2\nu_{ie}$ визначають лише $e$--$i$ зіткнення
+		(зіткнення однакових частинок $i$--$i$ зберігають центр мас орбіт і~не дають дифузії частинок), тому
+		$D_\perp/D_{\parallel e}\sim(\nu_{ei}/\omega_{ce})^2\approx3{,}2\times10^{-17}$ ($\omega_{ce}\approx8{,}8\times10^{11}~\mathrm{с}^{-1}$).
+		Натомість $i$--$i$ зіткнення ($\nu_{ii}\approx58~\mathrm{с}^{-1}$, $\omega_{ci}\approx2{,}4\times10^{8}~\mathrm{с}^{-1}$) визначають
+		відношення іонної температуропровідності $\chi_{\perp i}/\chi_{\parallel i}\sim(\nu_{ii}/\omega_{ci})^2\approx5{,}8\times10^{-14}$.
+		Уздовж поля частинки вільно пролітають $\lambda_{\mathrm{пр}}\gg L$, а~поперек поля гірація з~$r_L\ll L$ локалізує їх: роль довжини пробігу відіграє~$r_L$.
 	
 \end{Solution}
 \begin{Solution}{5.{8}}
-		$\Gamma_y=c\,T\,n^\prime/(qB)$, $j_y=c\,p^\prime/B$.
+		Із~рівнянь руху $\dot v_x=\omega_cv_y$ і~$\dot v_y=-\omega_cv_x$ випливає $\frac{d}{dt}(x+v_y/\omega_c)=v_x+\dot v_y/\omega_c=0$,
+		тож $x_g=x+v_y/\omega_c=\mathrm{const}$. Розкладаючи $n(x_g)\simeq n(x_0)+n'(x_0)\,v_y/\omega_c$ у~$\Gamma_y=\int v_y\,n(x_g)f_M\,d^3v$,
+		дістаємо $\Gamma_y=(n'/\omega_c)\langle v_y^2\rangle=c\,T\,n'/(qB)$; підсумовуючи внески іонів та~електронів, маємо
+		$j_y=c\,p'/B$, що збігається з~\eqref{eq:diamagnetic-current}.
 	
 \end{Solution}
 \begin{Solution}{5.{9}}
-		у~$10^4$ разів.
+		Із~збереження потоку $BS=\mathrm{const}$ і~маси трубки $M=\rho_mS\ell=\mathrm{const}$: при поперечному стисненні
+		($\ell=\mathrm{const}$) маємо $S\propto1/\rho_m$, звідки $B\propto\rho_m$, тобто $B/\rho_m=\mathrm{const}$;
+		при ізотропному стисненні $S\propto\ell^2$ і~$\rho_m\propto\ell^{-3}$, звідки $B\propto\ell^{-2}\propto\rho_m^{2/3}$.
+		За зростання $\rho_m$ у~$10^6$ разів поле зросте в~$(10^6)^{2/3}=10^4$ разів.
 	
 \end{Solution}
 \begin{Solution}{5.{10}}
-		$\psi\approx45^\circ$.
+		У~системі відліку, що обертається разом із~Сонцем, швидкість плазми має компоненти $v_r=v$ і~$v_\varphi=-\Omega r$;
+		за~вмороженості силові лінії збігаються з~лініями течії в~цій системі, тому $|B_\varphi/B_r|=|v_\varphi/v_r|=\Omega r/v$,
+		звідки $\operatorname{tg}\psi=\Omega r/v\approx1{,}01$ і~$\psi\approx45^\circ$.
 	
 \end{Solution}
 \begin{Solution}{5.{11}}
@@ -45,19 +64,22 @@
 	
 \end{Solution}
 \begin{Solution}{5.{12}}
-		$\dfrac{4\pi n_cS}{c^2}\,I\approx4\times10^{-4}$~СГС$\,=0{,}13$~В$\cdot$с (для $I=10^6$~А~$=3\times10^{15}$~СГС);
-не залежить~--- лише від повного охопленого струму.
+		За~\eqref{eq:rogowski} $\int\mathcal{V}\,dt=-\dfrac{4\pi n_cS}{c^2}\,I$, тож за~модулем
+		$\left|\int\mathcal{V}\,dt\right|=\dfrac{4\pi n_cS}{c^2}\,I\approx4{,}2\times10^{-4}~\text{статВ}\cdot\text{с}\approx0{,}13~\text{В}\cdot\text{с}$
+		(знак залежить від~напрямку намотування й~підключення виводів; тут $I=10^6~\text{А}\approx3\times10^{15}~\text{СГСЕ/с}$, $1~\text{статВ}\approx300~\text{В}$);
+		не залежить~--- лише від повного охопленого струму.
 	
 \end{Solution}
 \begin{Solution}{5.{13}}
 		(а)~$\eta_\parallel=5{,}2\times10^{-5}\cdot15/1000^{3/2}\approx2{,}5\times10^{-8}$~Ом$\cdot$м
-		(близько до~міді, $1{,}7\times10^{-8}$~Ом$\cdot$м), $\eta_\perp=2\eta_\parallel\approx4{,}9\times10^{-8}$~Ом$\cdot$м.
-		(б)~$\nu_{ei}=2{,}91\times10^{-6}\cdot10^{14}\cdot15/1000^{3/2}\approx1{,}4\times10^{5}$~с$^{-1}$,
-		$\omega_{ce}=1{,}76\times10^{7}\cdot5\times10^{4}\approx8{,}8\times10^{11}$~с$^{-1}$, тож
-		$(\omega_{ce}/\nu_{ei})^2\approx4\times10^{13}$ і~$\eta_\perp\sim10^{6}$~Ом$\cdot$м~--- на~13 порядків більше за~реальний; плазма
-		була б практично непровідною поперек поля, що суперечить спостереженню.
-		(в)~Тертя $\vect R_{ei}=en\vect j/\sigma$ залежить лише від відносної швидкості електронів та~іонів, тобто від~$\vect j$.
-		Спільний дрейф $\vect E\times\vect B$ однаковий для обох сортів, відносної швидкості не створює й~тертя не викликає;
-		опір поперек поля визначає лише доданок $\vect j_\perp$, тому $\eta_\perp\sim\eta_\parallel$.
+		(близько до~міді, $1{,}7\times10^{-8}$~Ом$\cdot$м), у~СГС~--- $\eta_\parallel\approx2{,}7\times10^{-18}$~с;
+		$\eta_\perp\approx2\eta_\parallel\approx4{,}9\times10^{-8}$~Ом$\cdot$м.
+		(б)~$\nu_{ei}=2{,}91\times10^{-6}\cdot10^{14}\cdot15/1000^{3/2}\approx1{,}4\times10^{5}~\mathrm{с}^{-1}$,
+		$\omega_{ce}=1{,}76\times10^{7}\cdot5\times10^{4}\approx8{,}8\times10^{11}~\mathrm{с}^{-1}$, тож
+		$(\omega_{ce}/\nu_{ei})^2\approx4{,}1\times10^{13}$, звідки $\sigma_P\approx5{,}0\times10^{-7}$~См/м
+		і~$1/\sigma_P\approx\eta_\perp(\omega_{ce}/\nu_{ei})^2\approx2{,}0\times10^{6}$~Ом$\cdot$м~--- на~$13$--$14$ порядків більше за~$\eta_\perp$.
+		(в)~У~магнітному полі тензор провідності $\hat\sigma$ недіагональний через холлівський струм, тому $\sigma_P=\eta_\perp/(\eta_\perp^2+\eta_H^2)\neq1/\eta_\perp$.
+		Величина $1/\sigma_P$ задає відношення $E'_x/j_x$ лише за~закороченого холлівського поля ($E'_y=0$), коли майже весь відгук іде у~дрейф поперек~$\vect E'$.
+		Натомість у~повному законі Ома $\vect E'=\eta_\parallel\vect j_\parallel+\eta_\perp\vect j_\perp+\vect j\times\vect B/(n_eec)$ холлівський член виділено явно, а~діагональний опір $\eta_\perp$ визначається лише силою тертя $\vect R$ (яка залежить від~$\vect j$, а~не від спільного $\vect E\times\vect B$-дрейфу) і~має порядок~$\eta_\parallel$ (у~повністю іонізованій плазмі $\eta_\perp\approx2\eta_\parallel$).
 	
 \end{Solution}

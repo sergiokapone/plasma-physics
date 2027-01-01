@@ -9,7 +9,7 @@
 	% початкова лінія гвинтового центру та зміщений центр
 	\draw[dashed, gray] (\a,-0.4) -- (\a,6.0);
 	\draw[<->, red!70!black, thick] (0,-0.5) -- (\a,-0.5);
-	\node[font=\scriptsize, red!70!black, below] at (\a/2,-0.5) {$\Delta x_{\rm pol}$};
+	\node[font=\scriptsize, red!70!black, below] at (\a/2,-0.5) {$\Delta x_{\mathrm{pol}}$};
 	% поле E
 	\draw[->, very thick, orange!80!black] (-0.9,3.6) -- (-0.1,3.6);
 	\node[font=\small, orange!80!black, above] at (-0.5,3.6) {$\vect E$};

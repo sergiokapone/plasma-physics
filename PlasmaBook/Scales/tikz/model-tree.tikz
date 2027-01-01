@@ -1,0 +1,59 @@
+% Алгоритм вибору фізичної моделі плазми за співвідношенням масштабів
+\begin{tikzpicture}[
+	>=latex,
+	startbox/.style={rectangle, rounded corners=4pt, draw=themecolordark, fill=themecolordark!10,
+		thick, align=center, font=\footnotesize\bfseries, inner sep=5pt, text width=12.6cm},
+	decision/.style={rectangle, rounded corners=7pt, draw=blue!70!black, fill=blue!7,
+		thick, align=center, font=\footnotesize, inner sep=5pt, text width=5.6cm},
+	outcome/.style={rectangle, rounded corners=3pt, thick, align=center, font=\footnotesize,
+		inner sep=5pt, text width=5.6cm},
+	yesno/.style={font=\scriptsize\bfseries},
+]
+	% Заголовок / вхідні параметри
+	\node[startbox] (start) at (3.5, 1.75)
+		{Оцінка характерних масштабів: $N_D,\; \lambda_D/L,\; \mathrm{Kn}=\lambda_{\mathrm{пр}}/L,\; \nu/\omega,\; r_{Li}/L,\; \omega/\omega_{ci}$};
+
+	% Крок 1: Колективність і квазінейтральність
+	\node[decision] (d1) at (0, 0)
+		{$N_D\gg1$ та~$\lambda_D\ll L$?\\{\scriptsize (колективність і~квазінейтральність)}};
+	\node[outcome, draw=red!65!black, fill=red!6] (m1) at (7.0, 0)
+		{\textbf{Окремі частинки / шар /}\\ \textbf{сильнозв'язана плазма}\\{\scriptsize розд.~\ref{sec:particle-motion}, §\,\ref{sec:coupling}, §\,\ref{sec:bohm-sheath}}};
+
+	% Крок 2: Кінетичні ефекти
+	\node[decision] (d2) at (0, -2.35)
+		{Важлива форма $f(\vect r,\vect v,t)$?\\{\scriptsize ($\mathrm{Kn}\gtrsim1$, $\nu\ll\omega$: пучки, резонанси, Ландау)}};
+	\node[outcome, draw=violet!70!black, fill=violet!8] (m2) at (7.0, -2.35)
+		{\textbf{Кінетичний опис}\\(рівняння Власова--Максвелла)\\{\scriptsize розд.~\ref{sec:plasma-kinetic}, \ref{sec:instability}}};
+
+	% Крок 3: Слабкоіонізований розряд
+	\node[decision] (d3) at (0, -4.75)
+		{$\nu_{en}\gg\nu_{ei}$ і~$T_e\gg T_i$?\\{\scriptsize (слабкоіонізована нерівноважна плазма)}};
+	\node[outcome, draw=orange!80!black, fill=orange!8] (m3) at (7.0, -4.75)
+		{\textbf{Моделі газового розряду}\\(амбіполярна дифузія, глобальна модель)\\{\scriptsize розд.~\ref{sec:discharge}}};
+
+	% Крок 4: Масштаб гірації і частота
+	\node[decision] (d4) at (0, -7.25)
+		{$r_{Li}\ll L$ та~$\omega\ll\omega_{ci}$?\\{\scriptsize (повільна макроскопічна динаміка)}};
+	\node[outcome, draw=blue!70!black, fill=blue!8] (m4) at (7.0, -7.25)
+		{\textbf{Дворідинна модель / холодні хвилі}\\(ефект Холла, інерція електронів, $R,L,O,X$)\\{\scriptsize розд.~\ref{sec:plasma-waves}, \ref{sec:mhd}, \ref{sec:mhd-waves}}};
+
+	% Крок 5: Однорідинна МГД
+	\node[outcome, draw=green!50!black, fill=green!8, text width=12.6cm] (m5) at (3.5, -9.65)
+		{\textbf{Однорідинна МГД} (розд.~\ref{sec:mhd}, \ref{sec:magnetic-confinement})\\
+		{\scriptsize за~$R_m\gg1$ і~малих холлівського, інерційного та~тискового членів~--- ідеальна МГД; за~$\mathrm{Kn}\gtrsim1$ уздовж~$\vect B$~--- кінетика перенесення}};
+
+	% Стрілки
+	\draw[->, thick] (start.south -| d1.north) -- (d1.north);
+
+	\draw[->, thick] (d1.east) -- node[above, yesno, red!65!black] {Ні} (m1.west);
+	\draw[->, thick] (d1.south) -- node[right, yesno, green!45!black] {Так} (d2.north);
+
+	\draw[->, thick] (d2.east) -- node[above, yesno, violet!70!black] {Так} (m2.west);
+	\draw[->, thick] (d2.south) -- node[right, yesno, blue!70!black] {Ні} (d3.north);
+
+	\draw[->, thick] (d3.east) -- node[above, yesno, orange!80!black] {Так} (m3.west);
+	\draw[->, thick] (d3.south) -- node[right, yesno, blue!70!black] {Ні} (d4.north);
+
+	\draw[->, thick] (d4.east) -- node[above, yesno, blue!70!black] {Ні} (m4.west);
+	\draw[->, thick] (d4.south) -- node[right, yesno, green!45!black] {Так} (m5.north -| d4.south);
+\end{tikzpicture}

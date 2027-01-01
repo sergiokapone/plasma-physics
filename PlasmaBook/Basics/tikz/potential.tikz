@@ -5,7 +5,7 @@
             axis equal,
             xmin=0,
 			xlabel=$r$,
-			ylabel=$\phi$,
+			ylabel=$\varphi$,
 			axis lines=middle,
 			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
 			every axis y label/.style={at={(current axis.north west)},above=2mm},
@@ -46,8 +46,8 @@
             % -----------
         };
 
-		\node[coordinate,pin={[pin edge={anchor=west}]45:{$\dfrac{e}{r}\,e^{-r/\lambda_D}$} } ] at (axis cs:\xb, {\q/\xb*exp(-\xb/\D)}) {};
-		\node[coordinate, pin={[pin edge={anchor=west}]45:{$\dfrac{e}{r}$} }]
+		\node[coordinate,pin={[pin edge={anchor=west}]45:{$\dfrac{q}{r}\,e^{-r/\lambda_D}$} } ] at (axis cs:\xb, {\q/\xb*exp(-\xb/\D)}) {};
+		\node[coordinate, pin={[pin edge={anchor=west}]45:{$\dfrac{q}{r}$} }]
 		at (axis cs:\xa, {\q/\xa}) {};
 
 	\end{axis}

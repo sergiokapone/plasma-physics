@@ -15,7 +15,7 @@
 		\draw[dashed] (axis cs:4,0) -- (axis cs:4,5);
 		\node[font=\small, anchor=east] at (axis cs:-3,-1) {$-I_{is}$};
 		\node[font=\footnotesize, align=center] at (axis cs:-1.5,-0.5) {іонне насичення};
-		\node[font=\footnotesize, align=center] at (axis cs:0.6,3.4) {гальмівна\\область};
+		\node[font=\footnotesize, align=center] at (axis cs:1.7,2.8) {гальмівна\\область};
 		\node[font=\footnotesize, align=center] at (axis cs:6,3.2) {електронне\\насичення};
 	\end{axis}
 \end{tikzpicture}
