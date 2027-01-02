@@ -21,7 +21,7 @@
 
 	% Крок 2: Кінетичні ефекти
 	\node[decision] (d2) at (0, -2.35)
-		{Важлива форма $f(\vect r,\vect v,t)$?\\{\scriptsize ($\mathrm{Kn}\gtrsim1$, $\nu\ll\omega$: пучки, резонанси, Ландау)}};
+		{Важлива форма $f(\vect r,\vect v,t)$?\\{\scriptsize (пучки, резонанси $\omega\sim kv_T$, загасання Ландау)}};
 	\node[outcome, draw=violet!70!black, fill=violet!8] (m2) at (7.0, -2.35)
 		{\textbf{Кінетичний опис}\\(рівняння Власова--Максвелла)\\{\scriptsize розд.~\ref{sec:plasma-kinetic}, \ref{sec:instability}}};
 
@@ -32,13 +32,13 @@
 		{\textbf{Моделі газового розряду}\\(амбіполярна дифузія, глобальна модель)\\{\scriptsize розд.~\ref{sec:discharge}}};
 
 	% Крок 4: Масштаб гірації і частота
-	\node[decision] (d4) at (0, -7.25)
-		{$r_{Li}\ll L$ та~$\omega\ll\omega_{ci}$?\\{\scriptsize (повільна макроскопічна динаміка)}};
-	\node[outcome, draw=blue!70!black, fill=blue!8] (m4) at (7.0, -7.25)
-		{\textbf{Дворідинна модель / холодні хвилі}\\(ефект Холла, інерція електронів, $R,L,O,X$)\\{\scriptsize розд.~\ref{sec:plasma-waves}, \ref{sec:mhd}, \ref{sec:mhd-waves}}};
+	\node[decision] (d4) at (0, -7.5)
+		{$r_{Li},\,d_i\ll L$ та~$\omega\ll\omega_{ci}$?\\{\scriptsize (повільна макроскопічна динаміка)}};
+	\node[outcome, draw=blue!70!black, fill=blue!8] (m4) at (7.0, -7.5)
+		{\textbf{Дворідинна модель /}\\ \textbf{холодні хвилі}\\{\scriptsize (ефект Холла, інерція електронів, $R,L,O,X$; за~$r_{Li}\gtrsim L$~--- кінетика)}\\{\scriptsize розд.~\ref{sec:plasma-waves}, \ref{sec:mhd}, \ref{sec:mhd-waves}}};
 
 	% Крок 5: Однорідинна МГД
-	\node[outcome, draw=green!50!black, fill=green!8, text width=12.6cm] (m5) at (3.5, -9.65)
+	\node[outcome, draw=green!50!black, fill=green!8, text width=12.6cm] (m5) at (3.5, -10.1)
 		{\textbf{Однорідинна МГД} (розд.~\ref{sec:mhd}, \ref{sec:magnetic-confinement})\\
 		{\scriptsize за~$R_m\gg1$ і~малих холлівського, інерційного та~тискового членів~--- ідеальна МГД; за~$\mathrm{Kn}\gtrsim1$ уздовж~$\vect B$~--- кінетика перенесення}};
 
