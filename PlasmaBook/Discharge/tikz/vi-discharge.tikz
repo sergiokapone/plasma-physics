@@ -70,8 +70,8 @@
 
 	% пояснювальні підписи біля кривої
 	\node[align=center, font=\scriptsize, gray!55!black] at (7.9,1.55) {$j/p^2=\mathrm{const}$};
-	\node[align=center, font=\scriptsize, red!65!black] at (12.2,1.15) {спадна гілка\\($\sim10$--$50$~В)};
-	\draw[->, thin, red!65!black] (12.1,0.85) -- (12.1,0.36);
-	\node[align=left, font=\scriptsize, red!65!black] at (12.05,2.75) {перехід\\у~дугу};
-	\draw[->, thin, red!65!black] (11.55,2.75) -- (11.05,2.45);
+	\node[align=center, font=\scriptsize, red!65!black] at (12.28,1.35) {спадна\\гілка\\$10$--$50$~В};
+	\draw[->, thin, red!65!black] (12.2,0.72) -- (12.2,0.38);
+	\node[align=left, font=\scriptsize, red!65!black] at (12.25,2.85) {перехід\\у~дугу};
+	\draw[->, thin, red!65!black] (11.6,2.85) -- (11.05,2.45);
 \end{tikzpicture}

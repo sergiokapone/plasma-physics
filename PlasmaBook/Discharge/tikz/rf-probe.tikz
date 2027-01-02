@@ -4,7 +4,7 @@
 	\fill[violet!12] (-0.35,0) rectangle (5.4,4.35);
 	\draw[very thick] (-0.35,0) rectangle (5.4,4.35);
 	\node[font=\scriptsize, violet!65!black, align=center, anchor=north west] at (-0.2,4.22) {ВЧ-плазма\\$V_p+\tilde V\cos\omega t$};
-	\node[font=\scriptsize, anchor=north west, gray!60!black] at (-0.2,0.45) {заземлена стінка};
+	\node[font=\scriptsize, anchor=north west, gray!60!black] at (-0.2,0.58) {заземлена стінка};
 
 	% ізолятор зонда
 	\fill[gray!35] (2.4,2.05) rectangle (5.55,2.35);
@@ -22,7 +22,7 @@
 	\fill[blue!22] (2.85,1.84) rectangle (4.35,2.05);
 	\draw[thick, blue!70!black] (2.85,2.35) rectangle (4.35,2.56);
 	\draw[thick, blue!70!black] (2.85,1.84) rectangle (4.35,2.05);
-	\node[font=\scriptsize, blue!70!black, align=center, anchor=south] at (3.6,2.64) {допоміжний\\електрод};
+	\node[font=\scriptsize, blue!70!black, align=center, anchor=south] at (3.5,2.64) {допоміжний\\електрод};
 	\node[font=\scriptsize, gray!60!black, anchor=north] at (3.6,1.78) {ізолятор};
 
 	% відвід від допоміжного електрода через розділювальний конденсатор C_c до вузла зонда
