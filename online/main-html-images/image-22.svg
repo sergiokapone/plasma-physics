@@ -78,7 +78,7 @@
 <path style="stroke:none;" d="M-2.94-5.91l-.61 0l0 5.35l.61 0zM-1.11-5.91l-.59 0l0 5.35l.59 0zM-1.11-5.91"/>
 </symbol>
 <symbol overflow="visible" id="glyph3-6">
-<path style="stroke:none;" d="M -1.75 -4.86 L -1.75 -4.56 C -.7 -4.02 -.34 -3.83 -.34 -2.69 L -.34 -2.27 C -.34 -1.73 -.44 -1.59 -.83 -1.67 L -4.84 -2.5 C -5.48 -2.62 -5.62 -2.92 -5.62 -3.56 L -5.89 -3.61 L -5.89 -1.06 L -5.62 -1 C -5.62 -1.78 -5.44 -1.83 -4.86 -1.69 L -1.11 -.92 C -.39 -.77 -.27 -.62 -.27 .06 L 0 .11 L 0 -4.31 Z M -1.75 -4.86"/>
+<path style="stroke:none;" d="M -1.12 -2.48 L -1.12 -2.44 L -2.17 -2.38 L -4.73 -2.11 C -4.8 -2.11 -4.98 -2.08 -5.05 -2.08 C -5.45 -2.05 -5.62 -2.34 -5.62 -2.8 L -5.89 -2.83 L -5.89 -.62 L -5.62 -.61 C -5.62 -1.08 -5.41 -1.23 -4.81 -1.31 L .05 -1.81 L .05 -2.11 L -4.66 -5.41 C -5.48 -5.95 -5.62 -6.12 -5.62 -6.61 L -5.89 -6.62 L -5.89 -4.69 L -5.62 -4.67 C -5.62 -5.08 -5.56 -5.2 -5.39 -5.2 C -5.25 -5.2 -5.05 -5.09 -4.8 -4.94 Z M -1.12 -2.48"/>
 </symbol>
 <symbol overflow="visible" id="glyph3-7">
 <path style="stroke:none;" d="M-6.59-2.69l0 .35l4.07 1.98l.19 0l4.1-1.98l0-.35l-4.19 1.69zM-6.59-2.69"/>
@@ -218,40 +218,42 @@
 </g>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph3-1" x="7.352" y="112.6725"/>
+  <use xlink:href="#glyph3-1" x="7.352" y="113.4395"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph3-2" x="7.352" y="107.615462"/>
-  <use xlink:href="#glyph3-3" x="7.352" y="104.414464"/>
+  <use xlink:href="#glyph3-2" x="7.352" y="108.382462"/>
+  <use xlink:href="#glyph3-3" x="7.352" y="105.181464"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph3-4" x="7.352" y="99.590552"/>
+  <use xlink:href="#glyph3-4" x="7.352" y="100.357552"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph3-5" x="7.352" y="93.905867"/>
+  <use xlink:href="#glyph3-5" x="7.352" y="94.672867"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph3-6" x="7.352" y="84.957419"/>
-  <use xlink:href="#glyph3-7" x="7.352" y="79.855549"/>
-  <use xlink:href="#glyph3-8" x="7.352" y="76.815946"/>
-  <use xlink:href="#glyph3-9" x="7.352" y="74.421923"/>
+  <use xlink:href="#glyph3-6" x="7.352" y="85.724419"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph4-1" x="9.235" y="69.3505"/>
+  <use xlink:href="#glyph3-7" x="7.352" y="79.089298"/>
+  <use xlink:href="#glyph3-8" x="7.352" y="76.049695"/>
+  <use xlink:href="#glyph3-9" x="7.352" y="73.655672"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph3-8" x="7.352" y="64.8555"/>
+  <use xlink:href="#glyph4-1" x="9.235" y="68.5845"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph4-2" x="4.125" y="62.4615"/>
+  <use xlink:href="#glyph3-8" x="7.352" y="64.0895"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph3-10" x="7.352" y="58.7615"/>
-  <use xlink:href="#glyph3-11" x="7.352" y="55.721897"/>
-  <use xlink:href="#glyph3-9" x="7.352" y="52.260874"/>
+  <use xlink:href="#glyph4-2" x="4.124" y="61.6955"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph4-3" x="9.235" y="47.1945"/>
+  <use xlink:href="#glyph3-10" x="7.352" y="57.9955"/>
+  <use xlink:href="#glyph3-11" x="7.352" y="54.955897"/>
+  <use xlink:href="#glyph3-9" x="7.352" y="51.494874"/>
+</g>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#glyph4-3" x="9.235" y="46.4285"/>
 </g>
 </g>
 </svg>

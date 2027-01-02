@@ -9,7 +9,7 @@
 \end{Solution}
 \begin{Solution}{7.{3}}
 		(а)~$\lambda_{De}\approx2{,}35\times10^{-3}$~см, $k\lambda_{De}\approx0{,}148$, $\omega\approx1{,}03\,\omega_{pe}$,
-$v_\varphi\approx9{,}3\times10^8$~см/с, $v_\varphi/v_{Te}\approx7{,}0$, $|\gamma|/\omega_{pe}\approx4{,}8\times10^{-9}$ ($\gamma<0$)~--- загасання дуже слабке;
+$v_{\mathrm{ф}}\approx9{,}3\times10^8$~см/с, $v_{\mathrm{ф}}/v_{Te}\approx7{,}0$, $|\gamma|/\omega_{pe}\approx4{,}8\times10^{-9}$ ($\gamma<0$)~--- загасання дуже слабке;
 (б)~$|\gamma|/\omega\approx1/(2\pi\cdot10)\approx0{,}016$ дає $k\lambda_{De}\approx0{,}30$, тобто $\lambda\approx2\pi\lambda_{De}/0{,}30\approx0{,}5$~мм.
 	
 \end{Solution}
@@ -20,29 +20,29 @@ $v_\varphi\approx9{,}3\times10^8$~см/с, $v_\varphi/v_{Te}\approx7{,}0$, $|\ga
 \end{Solution}
 \begin{Solution}{7.{5}}
 		$\delta f=-i\,(q/m)\,E\,F'/(\omega-kv+i\nu)$, тобто $\omega\to\omega+i\nu$.
-У~холодній границі ($kv_{Te}\ll|\omega+i\nu|$) інтеграл у~\eqref{eq:eps-kinetic} зводиться до $\varepsilon=1-\omega_{pe}^2/[\omega(\omega+i\nu)]$,
-що точно відтворює зіткнювальну проникність~\eqref{eq:eps-collisions-waves} із~розд.~\ref{sec:plasma-waves}.
+У~холодній границі ($kv_{Te}\ll|\omega+i\nu|$) з~\eqref{eq:eps-kinetic} виходить $\varepsilon=1-\omega_{pe}^2/(\omega+i\nu)^2$: при $\nu\ll\omega$ поглинання вдвічі більше,
+ніж за~\eqref{eq:eps-collisions-waves}, бо~проста форма не~зберігає число частинок. Якщо ж узяти струм $\int qv\,\delta f\,dv=\sigma E$ і~$\varepsilon=1+4\pi i\sigma/\omega$, вийде саме~\eqref{eq:eps-collisions-waves}.
 	
 \end{Solution}
 \begin{Solution}{7.{6}}
 		Електронний внесок сталий і~дорівнює $\sqrt{\pi m_e/(8m_i)}\approx0{,}0146$.
 Іонний доданок за~\eqref{eq:ion-acoustic-landau} дає сумарно $|\gamma|/\omega_r\approx0{,}143$ ($T_e/T_i=5$),
-$0{,}044$ ($T_e/T_i=10$) і~$0{,}0152$ ($T_e/T_i=20$, де вже переважає електронне загасання).
-При $T_e/T_i=1$ фазова швидкість $c_s\sim v_{Ti}$ потрапляє в~ядро іонного розподілу, де розклад слабкого загасання $|\gamma|\ll\omega_r$
-порушується (точний кінетичний розрахунок дає $|\gamma|/\omega_r\sim0{,}4$--$0{,}6$: хвиля загасає за один період).
+$0{,}044$ ($T_e/T_i=10$) і~$0{,}0152$ ($T_e/T_i=20$, де вже переважає електронне загасання); точні корені $0{,}088$, $0{,}027$ і~$0{,}0135$, тобто формула завищує загасання до~$1{,}6$ раза.
+При $T_e/T_i=1$ формула дала б лише $0{,}10$, але фазова швидкість $c_s\sim v_{Ti}$ потрапляє в~ядро іонного розподілу, і~розклад слабкого загасання $|\gamma|\ll\omega_r$
+порушується (точний кінетичний розрахунок дає $|\gamma|/\omega_r\approx0{,}43$: хвиля загасає за один період).
 	
 \end{Solution}
 \begin{Solution}{7.{7}}
-		$1=\dfrac{\omega_p^2}2\Bigl[\dfrac1{(\omega-ku)^2}+\dfrac1{(\omega+ku)^2}\Bigr]$.
+		$1=\dfrac{\omega_p^2}2\Bigl[\dfrac1{(\omega-ku)^2}+\dfrac1{(\omega+ku)^2}\Bigr]$, де $\omega_p$ обчислено за~повною $n$; у~задачі~\ref{prb:SymmetricTwoStream} $\omega_p$~--- частота кожного потоку, тож $\omega_p^2/2\to\omega_p^2$.
 	
 \end{Solution}
 \begin{Solution}{7.{8}}
-		$\omega_b\approx0{,}01\,\omega_{pe}$, $|\gamma|\approx0{,}02\,\omega_{pe}$: хвиля загасає швидше, ніж
-починається захоплення.
+		$\omega_b\approx0{,}01\,\omega_{pe}$, $|\gamma|\approx0{,}013\,\omega_{pe}$ (за~\eqref{eq:landau-gamma} $0{,}02\,\omega_{pe}$). Період коливань $2\pi/\omega_b\approx660/\omega_{pe}$ набагато
+довший за час загасання $1/|\gamma|\approx80/\omega_{pe}$, тож захоплення не встигає відбутися.
 	
 \end{Solution}
 \begin{Solution}{7.{9}}
-		$F_b'\sim n_b/\Delta v^2$ максимальна на~висхідному схилі пучка, при $v\approx v_b-\Delta v$.
+		$F_b'\sim n_b/\Delta v^2$ максимальна на~висхідному схилі пучка, при $v\approx v_b-\Delta v$; підставивши її та~$k\approx\omega_{pe}/v_b$ в~\eqref{eq:landau-general}, дістаємо цю оцінку.
 	
 \end{Solution}
 \begin{Solution}{7.{10}}

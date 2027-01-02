@@ -859,7 +859,7 @@ MathJax = {
 
 <p>
 <a href="instability.html#autosec-555" class="tocsection" >
-<span class="sectionnumber">8.14</span><span class="toctitle">&#x2003;Від загального принципу до конкретних нестійкостей</span></a>
+<span class="sectionnumber">8.14</span><span class="toctitle">&#x2003;Загальна схема аналізу нестійкостей</span></a>
 </p>
 
 
@@ -2388,7 +2388,8 @@ k^2=4\pi n_0e^2\left [\frac {k^2}{m_i\omega ^2}-\frac 1{T_e}\right ] =\frac {\om
 </p>
 
 <p>
-Знаменник має ясний зміст: електрони, що перерозподілилися за&nbsp;Больцманом, екранують поле, яке тягне іони, і&nbsp;тим послаблюють відновлювальну силу.
+У&nbsp;вигляді \(\omega ^2=\omega _{pi}^2/(1+1/k^2\lambda _{De}^2)\) зміст ясний: електрони, що перерозподілилися за&nbsp;Больцманом, екранують поле, яке тягне іони, і&nbsp;тим послаблюють відновлювальну силу; при \(k\lambda
+_{De}\gg 1\) екранування зникає.
 </p>
 
 <p>
@@ -2420,9 +2421,9 @@ k^2=4\pi n_0e^2\left [\frac {k^2}{m_i\omega ^2}-\frac 1{T_e}\right ] =\frac {\om
 \(3T_i\). При \(T_i\ll T_e\) \(c_s\) збігається з&nbsp;граничною швидкістю іонів в&nbsp;критерії Бома (§&#x202f;<a href="basics.html#sec:bohm-sheath">1.8</a>), і&nbsp;це не випадковість: іони мають входити в&nbsp;шар
 зі&nbsp;швидкістю не меншою за \(c_s\), щоб потенціал у&nbsp;шарі спадав монотонно, без осциляцій. При \(k\lambda _{De}\ll 1\) хвиля&nbsp;— звичайний звук, швидкість якого визначає <em>електронна</em> температура (\(T_e\gg
 T_i\)) і&nbsp;<em>іонна</em> маса; при \(k\lambda _{De}\gg 1\) у&nbsp;межі холодних іонів (\(T_i=0\), або в&nbsp;діапазоні \(1\ll k\lambda _{De}\ll \sqrt {T_e/(3T_i)}\)) частота прямує до \(\omega _{pi}\) (при \(k\lambda _{De}=1\)
-вона вже \(\omega _{pi}/\sqrt 2\)). Така хвиля існує вже в&nbsp;дворідинному описі, а&nbsp;кінетика (§&#x202f;<a href="kinetics.html#sec:landau-damping">7.8</a>) визначає лише її <em>загасання</em>. Декремент (для \(Z=1\)
-і&nbsp;\(k\lambda _{De}\ll 1\))&nbsp;[<a href="bibliography.html#LWR-ht-cite.0@chen2016introduction">7</a>] \(\operatorname {Im}\omega /\omega \approx -\sqrt {\pi /8}\bigl [\sqrt
-{m_e/m_i}+(T_e/T_i)^{3/2}e^{-T_e/(2T_i)-3/2}\bigr ]\) малий лише за \(T_e\gg T_i\); при \(T_e\sim T_i\) хвиля сильно загасає на іонах, і&nbsp;її не спостерігають.
+вона вже \(\omega _{pi}/\sqrt 2\)). Така хвиля існує вже в&nbsp;дворідинному описі, а&nbsp;кінетика (§&#x202f;<a href="kinetics.html#sec:landau-damping">7.8</a>) визначає лише її <em>загасання</em>. Декремент (для \(Z=1\), \(T_e\gg
+T_i\) і&nbsp;\(k\lambda _{De}\ll 1\))&nbsp;[<a href="bibliography.html#LWR-ht-cite.0@chen2016introduction">7</a>] \(\operatorname {Im}\omega /\omega \approx -\sqrt {\pi /8}\bigl [\sqrt
+{m_e/m_i}+(T_e/T_i)^{3/2}e^{-T_e/(2T_i)-3/2}\bigr ]\) малий; при \(T_e\sim T_i\) маємо \(c_s\sim v_{Ti}\), хвилю сильно гасять іони, що рухаються разом із&nbsp;нею, і&nbsp;її не спостерігають.
 </p>
 
 
@@ -2676,8 +2677,8 @@ B_0\) не змінюється.
 <li>
 
 <p>
-<span class="listmarker">•</span> вона поперечна: \(\vect v\perp \vect B_0\) і&nbsp;\(\vect v\perp \vect k\); для хвилі, що біжить вздовж \(+\vect B_0\), \(\delta \vect v_\perp =-\delta \vect B_\perp /\sqrt {4\pi \rho _0}\)
-(співвідношення Валена&nbsp;<a id="main-html-autopage-413"></a>[<a href="bibliography.html#LWR-ht-cite.0@walen1944sunspots">32</a>]); енергія розподілена порівну між кінетичною та магнітною;
+<span class="listmarker">•</span> вона поперечна: \(\vect v\perp \vect B_0\) і&nbsp;\(\vect v\perp \vect k\); для хвилі, що біжить вздовж \(+\vect B_0\), \(\vect v=-\delta \vect B/\sqrt {4\pi \rho _0}\) (співвідношення
+Валена&nbsp;<a id="main-html-autopage-413"></a>[<a href="bibliography.html#LWR-ht-cite.0@walen1944sunspots">33</a>]); енергія розподілена порівну між кінетичною та магнітною;
 </p>
 
 </li>
@@ -2864,7 +2865,7 @@ k=v_A\hat {\vect b}\), \(\hat {\vect b}=\vect B_0/B_0\), спрямована <e
 
 <p>
 У&nbsp;реальній замагніченій плазмі магнітний натяг не є єдиною відновлювальною силою. Якщо збурення стискає плазму, воно змінює не лише густину та тиск, а&nbsp;й&nbsp;величину магнітного поля. З&nbsp;рівняння&nbsp;<span
-class="textup">(<a href="linearwaves.html#eq:magnetosonic-biquad">6.7</a>)</span>
+class="textup">(<a href="linearwaves.html#eq:magnetosonic-biquad">6.7</a>)</span> випливає
 </p>
 
 <span class="hidden"> \(\seteqnumber{0}{6.}{9}\)</span>
@@ -2916,15 +2917,15 @@ href="linearwaves.html#fig:magnetosonic-wave">6.3</a>).
 <li>
 
 <p>
-<span class="listmarker">•</span> \(\theta =0^\circ \) (уздовж поля): швидкості \(v_A\) і&nbsp;\(c_s\); швидка мода є тією з&nbsp;них, що більша. Магнітозвукова хвиля при цьому вироджується в&nbsp;альвенівську (якщо
-\(v_A&gt;c_s\)) чи звукову (якщо \(c_s&gt;v_A\)).
+<span class="listmarker">•</span> \(\theta =0^\circ \) (уздовж поля): швидкості \(v_A\) і&nbsp;\(c_s\); швидка мода збігається зі&nbsp;швидшою хвилею: альвенівською (якщо \(v_A&gt;c_s\)) чи звуковою (якщо \(c_s&gt;v_A\)),
+повільна&nbsp;— з&nbsp;іншою.
 </p>
 </li>
 </ul>
 
 <p>
-Фізична різниця між швидкою та повільною модою: у&nbsp;швидкій \(\delta p\) і&nbsp;\(\delta B^2/8\pi \) змінюються <em>у&nbsp;фазі</em> (сумарний тиск стискається найсильніше), у&nbsp;повільній&nbsp;—
-<em>в&nbsp;протифазі</em>, так що за&nbsp;\(\beta \ll 1\) повний тиск \(p+B^2/8\pi \) майже не змінюється, а&nbsp;рух відбувається переважно вздовж поля. Обидві моди <em>стисливі</em>.
+Фізична різниця між швидкою та повільною модою: у&nbsp;швидкій \(\delta p\) і&nbsp;\(\delta (B^2/8\pi )\) змінюються <em>у&nbsp;фазі</em> (збурення тисків додаються), у&nbsp;повільній&nbsp;— <em>в&nbsp;протифазі</em>,
+причому повний тиск \(p+B^2/8\pi \) майже не змінюється лише при \(\theta \to 90^\circ \). За&nbsp;\(\beta \ll 1\) рух у&nbsp;ній відбувається переважно вздовж поля. Обидві моди <em>стисливі</em>.
 </p>
 
 <figure id="autoid-180" class="figure ">
@@ -2947,7 +2948,7 @@ href="linearwaves.html#fig:magnetosonic-wave">6.3</a>).
                                   𝑥
 --><img
    src="main-html-images/image-56.svg"
-   alt="Рис. 6.3. Швидка магнітозвукова хвиля, що поширюється поперек B_0: стискання плазми супроводжується згущенням силових ліній, тому тиск плазми й магнітний тиск діють узгоджено."
+   alt="Рис. 6.3. Швидка магнітозвукова хвиля, що поширюється поперек B_0: силові лінії згущуються там, де стиснута плазма, тому збурення поля, густини й тиску (червона крива) змінюються у фазі, а обидва тиски діють узгоджено."
    style=""
    class="lateximage"
 ></span>
@@ -2955,7 +2956,8 @@ href="linearwaves.html#fig:magnetosonic-wave">6.3</a>).
 
 
 <div class="figurecaption">
-Рис.&nbsp;6.3. Швидка магнітозвукова хвиля, що поширюється поперек \(\vect B_0\): стискання плазми супроводжується згущенням силових ліній, тому тиск плазми й&nbsp;магнітний тиск діють узгоджено.
+Рис.&nbsp;6.3. Швидка магнітозвукова хвиля, що поширюється поперек \(\vect B_0\): силові лінії згущуються там, де стиснута плазма, тому збурення поля, густини й&nbsp;тиску (червона крива) змінюються у&nbsp;фазі, а&nbsp;обидва тиски
+діють узгоджено.
 
 </div>
 
@@ -3206,9 +3208,9 @@ href="https://sergiokapone.github.io/plasma-physics/PlasmaBook/sims/waves_mhd_ps
 </p>
 
 <p>
-Таблиця&nbsp;<a href="linearwaves.html#tab:plasma-wave-modes">6.2</a> дає корисну фізичну карту, але її не слід сприймати як остаточну класифікацію всіх плазмових хвиль. Ми розглядали лише МГД-моди&nbsp;— тобто довгохвильові та повільні
-процеси, для яких рідинний опис є достатнім. У&nbsp;термоядерній плазмі \(\beta \) становить від 1 до 3&#x202f;&percnt;, тому \(v_A\gg c_s\) (\(v_A\approx 7{,}7\times 10^8\) проти \(c_s\sim 10^8\)&nbsp;см/с), і&nbsp;швидка мода
-практично збігається з&nbsp;хвилею, що поширюється зі&nbsp;швидкістю \(v_A\) в&nbsp;усіх напрямках.
+Таблиця&nbsp;<a href="linearwaves.html#tab:plasma-wave-modes">6.2</a> дає корисну фізичну карту, але її не слід сприймати як остаточну класифікацію всіх плазмових хвиль. До&nbsp;неї ввійшли лише МГД-моди&nbsp;— довгохвильові та повільні
+процеси, для яких рідинний опис є достатнім. У&nbsp;плазмі токамака \(\beta \) становить кілька відсотків, тому \(v_A\gg c_s\) (\(v_A\approx 7{,}7\times 10^8\) проти \(c_s\sim 10^8\)&nbsp;см/с), і&nbsp;швидка мода практично
+збігається з&nbsp;хвилею, що поширюється зі&nbsp;швидкістю \(v_A\) в&nbsp;усіх напрямках.
 </p>
 <!--
 ...... section Високочастотні хвилі в-замагніченій плазмі ......
@@ -3265,7 +3267,7 @@ _{pe}^2/\omega ^2\) (розд.&nbsp;<a href="waves.html#sec:plasma-waves">2</a>)
 </p>
 
 <p>
-Складемо колові комбінації \(v_\pm =v_x\pm iv_y\), \(E_\pm =E_x\pm iE_y\)&nbsp;— вони розв’язують систему окремо:
+Складемо колові комбінації \(v_\pm =v_x\pm iv_y\), \(E_\pm =E_x\pm iE_y\) (тут \(\pm \)&nbsp;— напрям обертання, а&nbsp;не швидка й&nbsp;повільна моди): для кожної з&nbsp;них рівняння окреме:
 </p>
 
 <p>
@@ -3357,7 +3359,7 @@ href="waves.html#sec:plasma-waves">2</a>&nbsp;— рівняння&nbsp;<span cl
 <span class="listmarker">•</span> <em>З&nbsp;магнітним полем</em> \(\hat \varepsilon \)&nbsp;— тензор&nbsp;<span class="textup">(<a href="linearwaves.html#eq:stix-tensor">6.12</a>)</span>: з’являється ще один виділений напрям,
 \(\vect B_0\). Звідси три наслідки. (1)&nbsp;Виродження знімається: праве й&nbsp;ліве обертання поля відрізняються (\(R\ne L\)), тож дві поперечні гілки розходяться. (2)&nbsp;Вектор \(\vect E\) уже не ділиться на «вздовж» і&nbsp;«впоперек»
 \(\vect k\): гілки змішуються, їхня форма залежить від кута \(\theta \) між \(\vect k\) і&nbsp;\(\vect B_0\). (3)&nbsp;Іони, що обертаються навколо \(\vect B_0\), додають низькочастотні гілки: іонно-циклотронну, альвенівську
-й&nbsp;магнітозвукові (в&nbsp;межі \(\omega \ll \omega _{ci}\)&nbsp;— це МГД-хвилі).
+й&nbsp;швидку магнітозвукову (в&nbsp;межі \(\omega \ll \omega _{ci}\)&nbsp;— це МГД-хвилі; повільної немає, бо вона потребує тиску).
 </p>
 </li>
 </ul>
@@ -3372,7 +3374,7 @@ _s\omega _{ps}^2/(\omega ^2-\Omega _s^2)\) маємо \(S\to 1+\omega _{pe}^2/\o
 </div>
 
 <p>
-Хвильове рівняння для \(\vect E\) у&nbsp;змінних \(\vect N=\vect k c/\omega \) має вигляд \(\vect N\times (\vect N\times \vect E)+\hat \varepsilon \vect E=0\). Зручні два граничних кути.
+Хвильове рівняння із&nbsp;цієї врізки найпростіше розв’язати для двох граничних кутів.
 </p>
 <!--
 ...... subsection Поширення вздовж поля () ......
@@ -3399,8 +3401,8 @@ href="motion.html#sec:particle-motion">3</a>). Для \(L\)-хвилі так с
 <li>
 
 <p>
-<span class="listmarker">•</span> <em>відсікання</em>: \(N^2=0\) при \(\omega _{R,L}=\tfrac 12\bigl [\sqrt {\omega _{ce}^2+4\omega _{pe}^2}\pm \omega _{ce}\bigr ]\) (для електронної плазми); \(L\)-хвиля не поширюється нижче
-\(\omega _L\), а&nbsp;\(R\)-хвиля&nbsp;— у&nbsp;проміжку від \(\omega _{ce}\) до \(\omega _R\) (нижче \(\omega _{ce}\) вона є вістлером);
+<span class="listmarker">•</span> <em>відсікання</em>: \(N^2=0\) при \(\omega _{R,L}=\tfrac 12\bigl [\sqrt {\omega _{ce}^2+4\omega _{pe}^2}\pm \omega _{ce}\bigr ]\) (для електронної плазми); \(L\)-хвиля не поширюється між
+\(\omega _{ci}\) і&nbsp;\(\omega _L\) (нижче \(\omega _{ci}\) вона є іонно-циклотронною), а&nbsp;\(R\)-хвиля&nbsp;— між \(\omega _{ce}\) і&nbsp;\(\omega _R\) (нижче \(\omega _{ce}\) вона є вістлером);
 </p>
 
 </li>
@@ -3413,20 +3415,21 @@ href="motion.html#sec:particle-motion">3</a>). Для \(L\)-хвилі так с
 <span class="hidden"> \(\seteqnumber{0}{6.}{13}\)</span>
 <!--
 
-                                                                                                          𝑘2 𝑐2 𝜔𝑐𝑒
-                                                                                                     𝜔=             cos 𝜃   (біля 𝜃 = 0).                                                       (6.14)--><a id="eq:whistler"></a><!--
-                                                                                                            𝜔2𝑝𝑒
+                                                                                                                𝑘2 𝑐2 𝜔𝑐𝑒
+                                                                                                           𝜔=             cos 𝜃 .                                                               (6.14)--><a id="eq:whistler"></a><!--
+                                                                                                                  𝜔2𝑝𝑒
 -->
 <p>
 
 \begin{equation}
-\label {eq:whistler} \tcbhighmath {\omega =\frac {k^2c^2\,\omega _{ce}}{\omega _{pe}^2}\ \cos \theta }\quad (\text {біля}\ \theta =0).
+\label {eq:whistler} \tcbhighmath {\omega =\frac {k^2c^2\,\omega _{ce}}{\omega _{pe}^2}\ \cos \theta }.
 \end{equation}
 
 </p>
 <p>
-Дисперсія квадратична: \(v_g=2v_\varphi \propto \sqrt \omega \)&nbsp;[<a href="bibliography.html#LWR-ht-cite.0@bittencourt2004fundamentals">5</a>], тож високі частоти біжать швидше за низькі. Саме це створює «падаючий свист», який
-чують радіоаматори після блискавки, коли імпульс поширюється магнітосферою вздовж силової лінії.
+(Множник \(\cos \theta \) враховує похиле поширення; його подано без виведення.) Дисперсія квадратична: \(v_{\mathrm {гр}}=2v_{\mathrm {ф}}\propto \sqrt \omega \)&nbsp;[<a
+href="bibliography.html#LWR-ht-cite.0@bittencourt2004fundamentals">5</a>], тож високі частоти біжать швидше за низькі. Саме це створює «падаючий свист», який чують радіоаматори після блискавки, коли імпульс поширюється магнітосферою
+вздовж силової лінії.
 </p>
 </li>
 </ul>
@@ -3494,9 +3497,7 @@ href="motion.html#sec:particle-motion">3</a>). Для \(L\)-хвилі так с
 
 
 <p>
-Тут моди розділяються за напрямком \(\vect E\) щодо \(\vect B_0\). Геометрично: в&nbsp;\(O\)-моді електрони рухаються вздовж поля й&nbsp;«не відчувають» його; в&nbsp;\(X\)-моді рух еліптичний, з’являється складова \(E_x\parallel
-\vect k\) (хвиля частково поздовжня). Верхній гібридний резонанс \(\omega _{UH}^2=\omega _{pe}^2+\omega _{ce}^2\) зрозумілий як сума двох відновлювальних сил (поле розділення зарядів і&nbsp;сила Лоренца), як дві пружини; для
-нижнього гібридного резонансу так само, але з&nbsp;участю іонів.
+Тут моди розділяються за напрямком \(\vect E\) щодо \(\vect B_0\).
 </p>
 <ul class="itemize" style="list-style-type:none">
 
@@ -3505,8 +3506,8 @@ href="motion.html#sec:particle-motion">3</a>). Для \(L\)-хвилі так с
 <span class="listmarker">•</span> <em><span
     class="textcolor"
     style="color:#990000"
->Звичайна (\(O\)) мода</span></em>, \(\vect E\parallel \vect B_0\): поле не змушує електрони обертатися, тому \(N^2=P=1-\omega _{pe}^2/\omega ^2\) (відсікання на \(\omega =\omega _{pe}\), як без поля). Цю моду використовують для
-зондування концентрації в&nbsp;токамаках.
+>Звичайна (\(O\)) мода</span></em>, \(\vect E\parallel \vect B_0\): електрони рухаються вздовж поля й&nbsp;«не відчувають» його, тому \(N^2=P=1-\omega _{pe}^2/\omega ^2\) (відсікання на \(\omega =\omega _{pe}\), як без поля). Цю
+моду використовують для зондування концентрації в&nbsp;токамаках.
 </p>
 
 </li>
@@ -3522,18 +3523,19 @@ href="motion.html#sec:particle-motion">3</a>). Для \(L\)-хвилі так с
 <span class="hidden"> \(\seteqnumber{0}{6.}{14}\)</span>
 <!--
 
-                                                                                                             𝜔2𝑈𝐻 = 𝜔2𝑝𝑒 + 𝜔2𝑐𝑒 ,                                                            (6.15)--><a id="eq:upper-hybrid"></a><!--
+                                                                                                           𝜔2𝑈𝐻 = 𝜔2𝑝𝑒 + 𝜔2𝑐𝑒                                                              (6.15)--><a id="eq:upper-hybrid"></a><!--
 -->
 <p>
 
 \begin{equation}
-\label {eq:upper-hybrid} \omega _{UH}^2=\omega _{pe}^2+\omega _{ce}^2,
+\label {eq:upper-hybrid} \omega _{UH}^2=\omega _{pe}^2+\omega _{ce}^2
 \end{equation}
 
 </p>
 <p>
-а&nbsp;при \(\omega \sim \sqrt {\omega _{ci}\omega _{ce}}\)&nbsp;— <em>нижній гібридний</em>: \(\omega _{LH}^{-2}\simeq \omega _{pi}^{-2}+(\omega _{ci}\omega _{ce})^{-1}\). Хвилі нижнього гібридного резонансу
-застосовують для керування струмом у&nbsp;токамаках.
+(дві відновлювальні сили, поле розділення зарядів і&nbsp;сила Лоренца, додаються, як дві пружини), а&nbsp;при \(\omega \lesssim \sqrt {\omega _{ci}\omega _{ce}}\)&nbsp;— <em>нижній гібридний</em>: \(\omega _{LH}^{-2}\simeq
+\omega _{pi}^{-2}+(\omega _{ci}\omega _{ce})^{-1}\). Це коливання іонів, поле яких послаблює поляризація замагнічених електронів, тому додаються обернені квадрати частот. Хвилі нижнього гібридного резонансу застосовують для
+керування струмом у&nbsp;токамаках.
 </p>
 </li>
 </ul>
@@ -3596,10 +3598,10 @@ href="motion.html#sec:particle-motion">3</a>). Для \(L\)-хвилі так с
 
 <p>
 На рис.&nbsp;<a href="linearwaves.html#fig:ox-dispersion">6.6</a> видно ключову особливість <em>доступності \(X\)-моди</em>: вона має дві гілки поширення (\(\omega _L&lt;\omega &lt;\omega _{UH}\) і&nbsp;\(\omega &gt;\omega _R\)),
-розділені <em>зоною непрозорості</em> \(\omega _{UH}&lt;\omega &lt;\omega _R\). У&nbsp;токамаку поле спадає назовні як \(B(R)\propto 1/R\), тому \(X\)-хвиля з&nbsp;частотою \(\omega =\omega _{ce}(R_0)\), запущена
-з&nbsp;зовнішнього боку (з&nbsp;боку слабкого поля, де \(\omega _{ce}&lt;\omega \)), натрапляє на відсікання \(\omega =\omega _R\) і&nbsp;відбивається від зони непрозорості, не дійшовши до&nbsp;центру. Натомість за&nbsp;запуску
-з&nbsp;внутрішнього боку (з&nbsp;боку сильного поля, \(\omega _{ce}&gt;\omega \)) вона поширюється вздовж нижньої гілки \(\omega _L&lt;\omega &lt;\omega _{UH}\) безпосередньо до&nbsp;резонансу (задача&nbsp;<a
-href="linearwaves.html#prb:HybridResonances">6.4</a>).
+розділені <em>зоною непрозорості</em> \(\omega _{UH}&lt;\omega &lt;\omega _R\). У&nbsp;токамаку поле спадає назовні як \(B(R)\propto 1/R\) (\(R\)&nbsp;— відстань від&nbsp;осі тора), тому \(X\)-хвиля з&nbsp;частотою, рівною \(\omega
+_{ce}\) у&nbsp;центрі плазми, запущена з&nbsp;зовнішнього боку (з&nbsp;боку слабкого поля, де \(\omega _{ce}&lt;\omega \)), натрапляє на відсікання \(\omega =\omega _R\) і&nbsp;відбивається від зони непрозорості, не дійшовши
+до&nbsp;центру. Натомість за&nbsp;запуску з&nbsp;внутрішнього боку (з&nbsp;боку сильного поля, \(\omega _{ce}&gt;\omega \)) вона в&nbsp;холодній моделі йде нижньою гілкою крізь центр до&nbsp;верхнього гібридного резонансу, якщо
+скрізь \(\omega &gt;\omega _L\) (у&nbsp;центрі це \(\omega _{pe}^2&lt;2\omega ^2\); задача&nbsp;<a href="linearwaves.html#prb:HybridResonances">6.4</a>).
 </p>
 
 
@@ -3612,10 +3614,10 @@ href="linearwaves.html#prb:HybridResonances">6.4</a>).
 
 <p>
 Мікрохвильове нагрівання на частоті \(140\)&nbsp;ГГц (її дає гіротрон&nbsp;— потужний генератор НВЧ на електронах, що обертаються в&nbsp;магнітному полі) здійснюють на ЕЦР; його називають ЕЦР-нагріванням (англ. <em>electron cyclotron
-resonance heating</em>, ECRH)&nbsp;<a id="main-html-autopage-435"></a>[<a href="bibliography.html#LWR-ht-cite.0@prater2004heating">33</a>, <a href="bibliography.html#LWR-ht-cite.0@bornatici1983electron">34</a>]: \(O\)-мода основної
+resonance heating</em>, ECRH)&nbsp;<a id="main-html-autopage-435"></a>[<a href="bibliography.html#LWR-ht-cite.0@prater2004heating">34</a>, <a href="bibliography.html#LWR-ht-cite.0@bornatici1983electron">35</a>]: \(O\)-мода основної
 гармоніки поширюється в&nbsp;плазмі, бо \(\omega _{pe}&lt;\omega \). Альтернатива&nbsp;— \(X\)-мода другої гармоніки (\(\omega =2\omega _{ce}\)): вона дозволяє застосувати гіротрон цієї частоти при вдвічі меншому полі, але її
 відсікання настає вже при \(\omega _{pe}^2=\omega ^2/2\), тобто при вдвічі меншій концентрації, ніж для \(O\)-моди&nbsp;[<a href="bibliography.html#LWR-ht-cite.0@chen2016introduction">7</a>]. Оскільки в&nbsp;токамаку \(B\propto 1/R\),
-шар \(\omega =\omega _{ce}(R)\)&nbsp;— вузька поверхня на певному радіусі, що дозволяє локалізувати нагрівання (задача&nbsp;<a href="linearwaves.html#prb:ECRHRadius">6.8</a>). Повну діаграму Клеммова–Муллалі–Елліса (CMA), яка показує,
+шар \(\omega =\omega _{ce}(R)\)&nbsp;— вузька поверхня на певному радіусі, що дозволяє локалізувати нагрівання (задача&nbsp;<a href="linearwaves.html#prb:ECRHRadius">6.8</a>). Повну діаграму Клеммова–Муллалі–Алліса (CMA), яка показує,
 куди хвиля може дійти за заданих \(n\) і&nbsp;\(B\), ми опускаємо; її можна знайти в&nbsp;монографії Стікса&nbsp;[<a href="bibliography.html#LWR-ht-cite.0@stix1992waves">19</a>] та в&nbsp;курсі Чена&nbsp;[<a
 href="bibliography.html#LWR-ht-cite.0@chen2016introduction">7</a>] (§&#x202f;4.21).
 </p>
@@ -3638,10 +3640,10 @@ href="bibliography.html#LWR-ht-cite.0@bittencourt2004fundamentals">5</a>]. Дл�
 
 <!--
 
-                                                                       ˆ                                ˆ                               ˆ
-                                                                  𝜔                           𝑒3 𝜆2
-                                                             𝜓=            (𝑁𝐿 − 𝑁𝑅 ) 𝑑𝑙 =                  𝑛𝑒 𝐵∥ 𝑑𝑙 ≈ 2,6 × 10−17 𝜆2       𝑛𝑒 𝐵∥ 𝑑𝑙                                  (6.16)--><a id="eq:faraday-rotation"></a><!--
-                                                                  2𝑐                         2𝜋𝑚2𝑒 𝑐4
+                                                                      ˆ                                ˆ                               ˆ
+                                                                 𝜔                           𝑒3 𝜆2
+                                                            𝜓=            (𝑁𝐿 − 𝑁𝑅 ) 𝑑𝑙 =                  𝑛𝑒 𝐵∥ 𝑑𝑙 ≈ 2,6 × 10−17 𝜆2       𝑛𝑒 𝐵∥ 𝑑𝑙                               (6.16)--><a id="eq:faraday-rotation"></a><!--
+                                                                 2𝑐                         2𝜋𝑚2𝑒 𝑐4
 
 -->
 
@@ -3655,11 +3657,11 @@ href="bibliography.html#LWR-ht-cite.0@bittencourt2004fundamentals">5</a>]. Дл�
 </p>
 
 <p>
-(СГС: \(\lambda \) і&nbsp;\(l\) у&nbsp;см, \(n_e\) у&nbsp;\(\mathrm {см}^{-3}\), \(B_\parallel \) у&nbsp;Гс; \(\psi \) у&nbsp;радіанах). Оскільки \(\psi \propto \int nB_\parallel \,dl\), поєднання з&nbsp;інтерферометром (фаза
-\(\propto \int n\,dl\), §&#x202f;<a href="waves.html#sec:wave-diagnostics">2.7</a>) дає \(\int B_\parallel \,dl\), тобто інформацію про поле <em>всередині</em> плазми, зокрема про полоїдальне поле й&nbsp;розподіл струму
-в&nbsp;токамаку. В&nbsp;астрофізиці той самий ефект (\(\psi \propto \lambda ^2\)) дає магнітне поле міжзоряного середовища за пульсарами. Числову оцінку для токамака див. у&nbsp;задачі&nbsp;<a
-href="linearwaves.html#prb:FaradayRotation">6.7</a>. Метод вимагає \(\omega \gg \omega _{pe},\omega _{ce}\); для косих променів до обертання Фарадея додається ефект Коттона–Мутона (двопроменезаломлення при \(\vect k\perp \vect
-B_0\)).
+(СГС: \(\lambda \) і&nbsp;\(l\) у&nbsp;см, \(n_e\) у&nbsp;\(\mathrm {см}^{-3}\), \(B_\parallel \)&nbsp;— проєкція поля на&nbsp;промінь, у&nbsp;Гс; \(\psi \) у&nbsp;радіанах). Поділивши \(\psi \) на&nbsp;фазу інтерферометра
+(\(\propto \int n_e\,dl\), §&#x202f;<a href="waves.html#sec:wave-diagnostics">2.7</a>), дістають середнє за&nbsp;концентрацією поле \(\int n_eB_\parallel \,dl/\int n_e\,dl\), тобто інформацію про поле <em>всередині</em> плазми,
+зокрема про полоїдальне поле й&nbsp;розподіл струму в&nbsp;токамаку. В&nbsp;астрофізиці той самий ефект (\(\psi \propto \lambda ^2\)) дає магнітне поле міжзоряного середовища за пульсарами. Числову оцінку для токамака див.
+у&nbsp;задачі&nbsp;<a href="linearwaves.html#prb:FaradayRotation">6.7</a>. Метод вимагає \(\omega \gg \omega _{pe},\omega _{ce}\); для косих променів до обертання Фарадея додається ефект Коттона–Мутона (двопроменезаломлення при
+\(\vect k\perp \vect B_0\)).
 </p>
 <!--
 ...... section Межі застосовності МГД-хвиль ......
@@ -3906,7 +3908,7 @@ B_0\)).
 <span class="paragraph" id="autosec-444">Чи взаємодіють хвилі?</span>
 <a id="main-html-autopage-444"></a>
 Поки амплітуда мала (\(\delta B/B_0\ll 1\), \(\delta n/n\ll 1\)), рівняння лінійні, і&nbsp;власні моди <em>незалежні</em>: збурення розкладається за гілками, і&nbsp;кожна еволюціонує сама (принцип суперпозиції). Тому в&nbsp;лінійній
-теорії альвенівська й&nbsp;магнітозвукова хвилі не «відчувають» одна одну, а&nbsp;ленгмюрівські коливання не збуджуються МГД-хвилею. Взаємодія виникає двома шляхами.
+теорії альвенівська й&nbsp;магнітозвукова хвилі не «відчувають» одна одну. Взаємодія виникає двома шляхами.
 </p>
 <ul class="itemize" style="list-style-type:none">
 
@@ -4043,9 +4045,9 @@ class="textup">(<a href="linearwaves.html#eq:mhd-dispersion-vector">6.6</a>)</sp
 <li>
 <p>
 <span class="listmarker"> <span class="theoremheaderplain"> 6.3.</span></span> <a id="autoid-192" ></a ><a id="LWR-ht-problem:6.{3}"></a><a id="prb:Whistler"></a>★★☆ Вістлерний імпульс від блискавки проходить уздовж
-силової лінії довжиною \(L\approx 10^{10}\)&nbsp;см. Для \(f_{ce}=1\)&nbsp;МГц, \(f_{pe}=5\)&nbsp;МГц знайдіть групову швидкість на частотах \(0{,}1\,f_{ce}\) і&nbsp;\(0{,}2\,f_{ce}\) і&nbsp;різницю часів приходу. Порівняйте
-наближення вістлера&nbsp;<span class="textup">(<a href="linearwaves.html#eq:whistler">6.14</a>)</span> із&nbsp;точною \(R\)-модою&nbsp;<span class="textup">(<a href="linearwaves.html#eq:stix-RLP">6.13</a>)</span>
-та&nbsp;з&nbsp;реальним свистом (секунди). <a href="answers.html#LWR-ht-solution:6.{3}">[відповідь]</a>
+силової лінії довжиною \(L\approx 10^{10}\)&nbsp;см. Для \(f_{ce}=1\)&nbsp;МГц, \(f_{pe}=5\)&nbsp;МГц знайдіть групову швидкість на чутних частотах \(10\) і&nbsp;\(20\)&nbsp;кГц і&nbsp;різницю часів приходу. Порівняйте наближення
+вістлера&nbsp;<span class="textup">(<a href="linearwaves.html#eq:whistler">6.14</a>)</span> із&nbsp;точною \(R\)-модою&nbsp;<span class="textup">(<a href="linearwaves.html#eq:stix-RLP">6.13</a>)</span> та&nbsp;з&nbsp;реальним свистом
+(секунди). <a href="answers.html#LWR-ht-solution:6.{3}">[відповідь]</a>
 </p>
 
 
